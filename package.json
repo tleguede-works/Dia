@@ -1,0 +1,50 @@
+{
+  "name": "dia",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@emotion/cache": "^11",
+    "@emotion/react": "^11",
+    "@emotion/styled": "^11",
+    "@hookform/resolvers": "^7",
+    "@marsidev/react-turnstile": "^1",
+    "@mui/material": "^9",
+    "@mui/material-nextjs": "^9",
+    "@mui/x-date-pickers": "^9",
+    "@reduxjs/toolkit": "^2",
+    "@supabase/ssr": "~0.12",
+    "@supabase/supabase-js": "^2",
+    "dayjs": "^1",
+    "libphonenumber-js": "^1",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-hook-form": "^7",
+    "react-redux": "^9",
+    "server-only": "0.0.1",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "@testing-library/react": "^16",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "eslint-plugin-boundaries": "^7",
+    "prettier": "^3",
+    "supabase": "^3",
+    "typescript": "~5.9",
+    "vitest": "^5"
+  }
+}
