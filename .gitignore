@@ -9,3 +9,6 @@ playwright-report/
 supabase/.temp/
 supabase/.branches/
 coverage/
+
+# Copies des polices de design/fonts (scripts/copy-fonts.mjs)
+/public/fonts/
