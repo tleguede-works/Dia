@@ -2,6 +2,25 @@ export const fr = {
   common: {
     close: "Fermer",
   },
+  pagination: {
+    label: "Pagination",
+    previous: "Page précédente",
+    next: "Page suivante",
+    page: (n: number) => `Page ${n}`,
+    range: (from: number, to: number, total: number) => `${from}–${to} sur ${total}`,
+  },
+  filters: {
+    title: "Filtres",
+    clear: "Tout effacer",
+    apply: (count: number) => (count === 1 ? "Afficher 1 résultat" : `Afficher ${count} résultats`),
+  },
+  stepper: {
+    label: "Étapes",
+    step: (current: number, total: number) => `Étape ${current} sur ${total}`,
+  },
+  menu: {
+    open: "Ouvrir le menu",
+  },
   field: {
     showPassword: "Afficher le mot de passe",
     hidePassword: "Masquer le mot de passe",
