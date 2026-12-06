@@ -1,6 +1,21 @@
 export const fr = {
   common: {
     close: "Fermer",
+    notProvided: "Non renseigné",
+    unavailable: "non disponible",
+    back: "Retour",
+    breadcrumb: "Fil d'Ariane",
+  },
+  property: {
+    areaUnit: "m²",
+    beds: (n: number) => (n === 1 ? "1 chambre" : `${n} chambres`),
+    baths: (n: number) => (n === 1 ? "1 salle de bain" : `${n} salles de bain`),
+    photoCount: (n: number) => (n === 1 ? "Voir la photo" : `Voir les ${n} photos`),
+    photoOf: (n: number, total: number) => `Photo ${n} sur ${total}`,
+  },
+  contact: {
+    call: "Appeler",
+    whatsapp: "Écrire sur WhatsApp",
   },
   pagination: {
     label: "Pagination",

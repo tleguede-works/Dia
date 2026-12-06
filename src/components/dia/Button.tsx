@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes } from "react";
-import { styled } from "@mui/material/styles";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
+import { styled, type CSSObject, type Theme } from "@mui/material/styles";
 import { v } from "@/theme/vars";
 import { PRESS_SCALE, TOUCH_TARGET_PX } from "@/theme/constants";
 import { Icon, type IconName } from "./Icon";
@@ -20,7 +20,8 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 // `sm` reste une cible de 44 px : seule la hauteur visuelle diminue (accessibility.md).
 const HEIGHTS: Record<ButtonSize, number> = { sm: 36, md: TOUCH_TARGET_PX, lg: 52 };
 
-const Root = styled("button")(({ theme }) => ({
+// Un seul jeu de styles pour le bouton et pour le lien qui a son apparence.
+const buttonStyles = (theme: Theme): CSSObject => ({
   ...theme.typography.label,
   position: "relative",
   display: "inline-flex",
@@ -32,6 +33,7 @@ const Root = styled("button")(({ theme }) => ({
   border: "1px solid transparent",
   borderRadius: v("radius-pill"),
   cursor: "pointer",
+  textDecoration: "none",
   whiteSpace: "nowrap",
   transition: `background-color ${v("duration-fast")} ${v("ease-out")}, transform ${v("duration-fast")} ${v("ease-out")}`,
   "&:active": { transform: `scale(${PRESS_SCALE})` },
@@ -63,7 +65,10 @@ const Root = styled("button")(({ theme }) => ({
   },
   "&[data-variant='danger']": { background: v("negative"), color: v("on-negative") },
   "&:disabled, &[aria-disabled='true']": { opacity: 0.45, pointerEvents: "none" },
-}));
+});
+
+const Root = styled("button")(({ theme }) => buttonStyles(theme));
+const LinkRoot = styled("a")(({ theme }) => buttonStyles(theme));
 
 const Spinner = styled("span")({
   width: 16,
@@ -103,5 +108,34 @@ export function Button({
       {children}
       {iconRight && !loading && <Icon name={iconRight} size={18} />}
     </Root>
+  );
+}
+
+export type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
+  Pick<ButtonProps, "variant" | "size" | "icon" | "iconRight" | "full">;
+
+/** Un lien qui a l'apparence d'un bouton (appel, WhatsApp, navigation) : une vraie balise `<a>`. */
+export function ButtonLink({
+  variant = "primary",
+  size = "md",
+  icon,
+  iconRight,
+  full = false,
+  children,
+  style,
+  ...rest
+}: ButtonLinkProps) {
+  return (
+    <LinkRoot
+      data-variant={variant}
+      data-size={size}
+      data-full={full}
+      style={{ ...style, height: HEIGHTS[size], display: "inline-flex" }}
+      {...rest}
+    >
+      {icon && <Icon name={icon} size={18} />}
+      {children}
+      {iconRight && <Icon name={iconRight} size={18} />}
+    </LinkRoot>
   );
 }
