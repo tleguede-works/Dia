@@ -91,6 +91,17 @@ export const fr = {
       title: "Vous êtes hors connexion",
       text: "Vérifiez votre réseau, puis réessayez.",
     },
+    reference: (digest: string) => `Référence de l'incident : ${digest}`,
+    expiredLink: {
+      title: "Ce lien n'est plus valide",
+      text: "Il a expiré ou a déjà été utilisé. Demandez-en un nouveau pour continuer.",
+    },
+    actions: {
+      home: "Retourner à l'accueil",
+      retry: "Réessayer",
+      login: "Aller à la connexion",
+      newLink: "Demander un nouveau lien",
+    },
   },
   auth: { aside: "Gérez vos biens, vos demandes et vos visites au même endroit." },
   toast: { region: "Notifications" },
