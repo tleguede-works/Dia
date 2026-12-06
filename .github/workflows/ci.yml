@@ -40,18 +40,39 @@ jobs:
 
   database:
     runs-on: ubuntu-latest
-    # Sans migration (avant E4), il n'y a rien à tester : le job passe en le disant.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Base locale, migrations et seed
+        run: |
+          supabase start
+          supabase db reset
+      - name: pgTAP (RLS, droits, triggers, public_api)
+        run: supabase test db
+      - name: Types générés à jour
+        run: npm run types:check
+
+  # T-28 : à chaque fusion sur main, les migrations partent vers la base de démonstration.
+  # Désactivé tant que la variable de dépôt SUPABASE_DEMO_PROJECT_ID n'existe pas ; le jeton
+  # SUPABASE_ACCESS_TOKEN et le mot de passe SUPABASE_DB_PASSWORD sont des secrets de dépôt.
+  deploy-demo:
+    needs: [checks, database]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SUPABASE_DEMO_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Migrations et pgTAP
-        run: |
-          if ls supabase/migrations/*.sql >/dev/null 2>&1; then
-            supabase start
-            supabase db reset
-            supabase test db
-          else
-            echo "Aucune migration : job pgTAP sans objet avant E4."
-          fi
+      - run: supabase link --project-ref "${{ vars.SUPABASE_DEMO_PROJECT_ID }}"
+      - run: supabase db push
