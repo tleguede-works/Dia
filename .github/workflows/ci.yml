@@ -27,7 +27,8 @@ jobs:
         run: npx prettier --check .
       - name: Tests unitaires
         run: npm test
-      # La couverture (80 %) s'active avec T-27 : avant, aucun fichier de logique n'existe.
+      - name: Couverture (80 %)
+        run: npm run test:coverage
       - name: Duplication
         run: npm run duplication
       - name: Vulnérabilités
@@ -37,6 +38,36 @@ jobs:
         env:
           DIA_DATA_SOURCE: mock
           NEXT_PUBLIC_APP_HOST: app.localhost:3000
+
+  performance:
+    # P-03 sous le budget de TRA-04 : LCP < 3 s, score >= 80, JavaScript initial <= 200 Ko (+ 20 %).
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          DIA_DATA_SOURCE: mock
+          NEXT_PUBLIC_APP_HOST: app.localhost:3000
+      - name: Démarrer l'application
+        run: |
+          npm run start &
+          npx --yes wait-on -t 60000 tcp:3000
+        env:
+          DIA_DATA_SOURCE: mock
+          NEXT_PUBLIC_APP_HOST: app.localhost:3000
+      - name: Lighthouse mobile sur P-03
+        run: >
+          npx --yes lighthouse@12 http://demo-habitat.localhost:3000/biens/DHA-0002/appartement-lumineux-a-tokoin
+          --only-categories=performance --form-factor=mobile --output=json --output-path=p03.json
+          --chrome-flags="--headless=new --no-sandbox" --quiet
+      - name: Budget de performance
+        run: node scripts/lighthouse-check.mjs p03.json
 
   database:
     runs-on: ubuntu-latest
