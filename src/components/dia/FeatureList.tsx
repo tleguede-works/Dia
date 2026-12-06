@@ -1,6 +1,7 @@
 import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";
 import { v } from "@/theme/vars";
+import { VISUALLY_HIDDEN } from "./visually-hidden";
 import { Icon, type IconName } from "./Icon";
 
 export type FeatureItem = { label: string; icon?: IconName; off?: boolean };
@@ -20,14 +21,7 @@ const Root = styled("ul")(({ theme }) => ({
   "& li": { display: "flex", alignItems: "center", gap: theme.spacing(3) },
   // Un équipement absent reste visible, barré et annoncé « non disponible ».
   "& li[data-off='true']": { color: v("ink-subtle"), textDecoration: "line-through" },
-  "& .sr": {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    clip: "rect(0 0 0 0)",
-    whiteSpace: "nowrap",
-  },
+  "& .sr": VISUALLY_HIDDEN,
 }));
 
 export function FeatureList({ items, columns = DEFAULT_COLUMNS }: FeatureListProps) {

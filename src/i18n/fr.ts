@@ -13,6 +13,32 @@ export const fr = {
     photoCount: (n: number) => (n === 1 ? "Voir la photo" : `Voir les ${n} photos`),
     photoOf: (n: number, total: number) => `Photo ${n} sur ${total}`,
   },
+  nav: {
+    main: "Navigation principale",
+    settings: "Réglages",
+    site: "Menu",
+    openMenu: "Ouvrir le menu",
+    siteMenuTitle: "Navigation",
+    topBar: "Barre de titre",
+  },
+  footer: {
+    poweredBy: "Propulsée par DIA",
+    legal: "Informations légales",
+  },
+  table: {
+    photoColumn: "Photo",
+  },
+  uploader: {
+    add: "Ajouter des photos",
+    cover: "Photo principale",
+    remove: (n: number) => `Retirer la photo ${n}`,
+    uploading: "Envoi en cours",
+    failed: "L'envoi a échoué. Retirez la photo et recommencez.",
+    formats: "JPEG, PNG ou WebP, 10 Mo au plus par photo.",
+    count: (n: number, max: number) => `${n} sur ${max} photos`,
+    rejectedType: "Ce format n'est pas accepté. Choisissez une photo JPEG, PNG ou WebP.",
+    rejectedSize: "Cette photo dépasse 10 Mo. Choisissez une photo plus légère.",
+  },
   contact: {
     call: "Appeler",
     whatsapp: "Écrire sur WhatsApp",
