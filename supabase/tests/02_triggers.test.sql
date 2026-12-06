@@ -113,7 +113,7 @@ select is(public.test_throws($$update public.contact_event set type = 'note' whe
 select is(public.test_throws($$update public.membership set is_active = false where id = '11111111-0000-0000-0000-0000000000a1'$$), 'last_manager', 'le dernier gestionnaire actif ne se désactive pas');
 insert into public.visit (id, agency_id, property_id, contact_id, starts_at, agent_id)
 values ('ffffffff-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000002',
-  (select id from public.contact limit 1), now() + interval '3 days', '11111111-0000-0000-0000-0000000000a4');
+  (select id from public.contact where agency_id = 'aaaaaaaa-0000-0000-0000-000000000001' limit 1), now() + interval '3 days', '11111111-0000-0000-0000-0000000000a4');
 update public.membership set is_active = false where id = '11111111-0000-0000-0000-0000000000a4';
 select is((select status::text from public.visit where id = 'ffffffff-0000-0000-0000-000000000002'), 'to_reassign', 'un agent désactivé : sa visite à venir passe à réaffecter');
 select ok(exists (select 1 from public.notification where event_type = 'visit.to_reassign' and recipient_user_id = '00000000-0000-0000-0000-0000000000a1'), 'les membres qui affectent sont prévenus');
@@ -123,7 +123,7 @@ select is(public.test_throws($$delete from public.audit_log$$), 'audit_log_appen
 -- Gardes d'un jeton : un agent n'annule ni ne réaffecte ; on ne se désactive pas soi-même.
 insert into public.visit (id, agency_id, property_id, contact_id, starts_at, agent_id)
 values ('ffffffff-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000002',
-  (select id from public.contact limit 1), now() + interval '10 days', '11111111-0000-0000-0000-0000000000a3');
+  (select id from public.contact where agency_id = 'aaaaaaaa-0000-0000-0000-000000000001' limit 1), now() + interval '10 days', '11111111-0000-0000-0000-0000000000a3');
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a3', true) is not null as _;
 select is(public.test_throws($$update public.visit set status = 'cancelled', cancel_reason = 'agency' where id = 'ffffffff-0000-0000-0000-000000000003'$$), 'forbidden_cancel', 'un agent n''annule pas une visite');
@@ -139,6 +139,8 @@ select is((select deactivated_by_user_id::text from public.membership where id =
 
 -- Fraîcheur : J+30 puis J+45, une seule fois chacun.
 update public.property set availability_confirmed_at = now() - interval '31 days' where id = 'cccccccc-0000-0000-0000-000000000002';
+-- Le seed (T-26) contient ses propres biens périmés : on les marque déjà notifiés pour ne compter que ceux du test.
+update public.property set freshness_notified_at = now(), hidden_notified_at = now() where agency_id <> 'aaaaaaaa-0000-0000-0000-000000000001';
 select is(private.run_freshness(), 1, 'J+30 : une notification de fraîcheur');
 select is(private.run_freshness(), 0, 'J+30 : une seule fois');
 update public.property set availability_confirmed_at = now() - interval '46 days' where id = 'cccccccc-0000-0000-0000-000000000002';
