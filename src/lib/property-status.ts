@@ -7,4 +7,5 @@ type PropertyStatus = Database["public"]["Enums"]["property_status"];
 export const PROPERTY_STATUS = {
   published: "published",
   reserved: "reserved",
+  archived: "archived",
 } as const satisfies Record<string, PropertyStatus>;

@@ -1,4 +1,6 @@
 import { getSeed } from "@/lib/demo/seed";
+import { PROPERTIES } from "@/server/public/fixtures-properties";
+import { propertyId } from "@/lib/demo/ids";
 import { isHiddenSince, isStaleSince } from "@/lib/freshness";
 import { scopeOf } from "@/lib/permissions";
 import type { Tables } from "@/lib/supabase/types";
@@ -26,6 +28,7 @@ function view(ctx: Ctx, p: Tables<"property">): PropertyListItem {
     typeName: catalog.types.find((t) => t.id === p.property_type_id)?.name ?? "",
     neighborhoodName: catalog.neighborhoods.find((n) => n.id === p.neighborhood_id)?.name ?? "",
     agentName: agentProfile?.full_name ?? null,
+    agentId: p.agent_id,
     photo: null,
     isFeatured: Boolean(p.featured_until && p.featured_until.slice(0, 10) >= today && !stale),
     isStale: stale,
@@ -78,6 +81,24 @@ export const mockCatalog: CatalogData = {
           ? { address: location.address_text, accessNotes: location.access_notes }
           : null,
       features: [],
+      formValues: {
+        title: p.title ?? "",
+        transaction: p.transaction ?? "",
+        propertyType: p.property_type_id ?? "",
+        neighborhood: p.neighborhood_id ?? "",
+        price: p.price ?? "",
+        period: p.period ?? "",
+        description: p.description ?? "",
+        advanceMonths: p.advance_months ?? "",
+        depositMonths: p.deposit_months ?? "",
+        commissionKind: p.commission_kind,
+        commissionValue: p.commission_value ?? "",
+        visitFee: p.visit_fee ?? "",
+        photos: PROPERTIES.find((x) => propertyId(x) === p.id)?.photos ?? 0,
+        landmark: p.landmark_text ?? "",
+        exactAddress: allowed ? (location?.address_text ?? "") : "",
+        accessNotes: allowed ? (location?.access_notes ?? "") : "",
+      },
     };
     return detail;
   },

@@ -1,10 +1,11 @@
-import { boTexts } from "./backoffice";
+import { boTexts, formTexts } from "./backoffice";
 import { labels } from "./labels";
 import { siteTexts } from "./site";
 
 export const fr = {
   site: siteTexts,
   bo: boTexts,
+  defForm: formTexts,
   labels,
   common: {
     close: "Fermer",

@@ -40,3 +40,12 @@ export const Filters = styled("nav")(({ theme }) => ({
   flexWrap: "wrap",
   gap: theme.spacing(2),
 }));
+
+/** Cartes de biens : une colonne sur téléphone, deux dès 600 px, trois dès 900 px. */
+export const CardGrid = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(5),
+  gridTemplateColumns: "minmax(0, 1fr)",
+  [theme.breakpoints.up("sm")]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+  [theme.breakpoints.up("lg")]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
+}));

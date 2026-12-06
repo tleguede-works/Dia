@@ -13,6 +13,7 @@ export type PropertyListItem = {
   typeName: string;
   neighborhoodName: string;
   agentName: string | null;
+  agentId: string | null;
   photo: string | null;
   isFeatured: boolean;
   isStale: boolean;
@@ -31,6 +32,8 @@ export type PropertyDetailView = PropertyListItem & {
   /** Adresse exacte : absente sans `property.exact_address` (TRA-03). */
   exactAddress: { address: string; accessNotes: string | null } | null;
   features: { name: string; value: string }[];
+  /** Valeurs de départ du formulaire de modification (B-13). */
+  formValues: Record<string, string | number | boolean>;
 };
 
 export type PropertyFilters = { status?: Status; page?: number };

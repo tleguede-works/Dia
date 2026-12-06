@@ -130,6 +130,7 @@ export const siteTexts = {
       notFound: "Ce bien n'est plus proposé.",
       unknown: "L'envoi a échoué. Votre saisie est conservée : réessayez.",
       unauthorized: "L'envoi a échoué. Votre saisie est conservée : réessayez.",
+      forbidden: "L'envoi a échoué. Votre saisie est conservée : réessayez.",
     },
     sent: {
       questionTitle: "Votre question est envoyée",

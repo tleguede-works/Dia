@@ -1,4 +1,26 @@
 // Textes du back-office (B-01 à B-68). Vouvoiement, phrases courtes, sans point d'exclamation.
+export const formTexts = {
+  errors: {
+    required: "Ce champ est obligatoire.",
+    tooLong: (max: number) => `Ce texte dépasse ${max} caractères.`,
+    number: "Entrez un nombre valide.",
+    email: "Cette adresse e-mail est incomplète.",
+    phone: "Ce numéro est incomplet. Exemple : 90 00 00 00.",
+    color: "Choisissez une couleur au format #RRGGBB.",
+    choice: "Choisissez une valeur dans la liste.",
+    photos: (min: number) =>
+      min === 1 ? "Ajoutez au moins 1 photo." : `Ajoutez au moins ${min} photos.`,
+  },
+  next: "Étape suivante",
+  previous: "Étape précédente",
+  step: (n: number, total: number) => `Étape ${n} sur ${total}`,
+  forbidden: "Votre rôle ne permet pas cette action.",
+  demoSaved: "Enregistré (démonstration : rien n'est encore écrit en base).",
+  failed: "L'opération a échoué. Votre saisie est conservée : réessayez.",
+  photoAdd: "Ajouter des photos",
+  photoAlt: (n: number) => `Photo ${n} du bien`,
+} as const;
+
 export const boTexts = {
   roles: { manager: "Gestionnaire", secretary: "Secrétariat", agent: "Agent" },
   nav: {
@@ -100,7 +122,115 @@ export const boTexts = {
   properties: {
     title: "Biens",
     create: "Nouveau bien",
+    createTitle: "Créer un bien",
+    editTitle: "Modifier le bien",
     toConfirmTitle: "Biens à confirmer",
+    toConfirmText:
+      "Ces biens n'ont pas été confirmés depuis plus de 30 jours : confirmez leur disponibilité pour qu'ils restent bien classés.",
+    emptyList: {
+      title: "Aucun bien pour l'instant",
+      text: "Créez votre premier bien pour le publier sur votre site.",
+    },
+    emptyFilter: {
+      title: "Aucun bien dans ce statut",
+      text: "Choisissez un autre statut ou effacez le filtre.",
+      clear: "Effacer le filtre",
+    },
+    emptyToConfirm: {
+      title: "Tous vos biens sont à jour",
+      text: "Aucun bien ne demande de confirmation.",
+    },
+    filterAll: "Tous",
+    filterLabel: "Filtrer par statut",
+    reference: (ref: string) => `Réf. ${ref}`,
+    agent: "Agent",
+    unassigned: "Non attribué",
+    publishedOn: "Publié le",
+    confirmedOn: "Confirmé le",
+    neverConfirmed: "Jamais confirmé",
+    exactAddressTitle: "Adresse exacte (jamais publiée)",
+    photos: (n: number) => (n === 1 ? "1 photo" : `${n} photos`),
+    actions: {
+      edit: "Modifier",
+      publish: "Publier",
+      feature: "Mettre en avant",
+      confirm: "Confirmer la disponibilité",
+      archive: "Archiver",
+      reserve: "Marquer réservé",
+    },
+    publishSheet: {
+      title: "Publier ce bien ?",
+      text: "Il sera visible sur votre site tout de suite.",
+      confirm: "Publier le bien",
+    },
+    archiveSheet: {
+      title: "Archiver ce bien ?",
+      text: "Il disparaît de votre site. Vous pourrez le retrouver dans la liste des biens archivés.",
+      confirm: "Archiver le bien",
+    },
+    hidden: {
+      title: "Ce bien est masqué du site",
+      text: "Il n'a pas été confirmé depuis plus de 45 jours. Confirmez sa disponibilité pour le republier sur le site.",
+    },
+    stale: {
+      title: "Ce bien est à reconfirmer",
+      text: "Il n'a pas été confirmé depuis plus de 30 jours : il est classé après les autres sur le site.",
+    },
+    publishRules:
+      "Pour publier : un prix, au moins 3 photos dont une couverture, un type, une transaction, une ville et un quartier.",
+    publishRefused: (reasons: string) => `Ce bien ne peut pas être publié : ${reasons}.`,
+    missing: {
+      price: "un prix",
+      photos: "au moins 3 photos",
+      type: "un type",
+      transaction: "une transaction",
+      neighborhood: "un quartier",
+    },
+    form: {
+      steps: {
+        info: "Informations",
+        conditions: "Conditions",
+        features: "Caractéristiques",
+        photos: "Photos",
+        location: "Localisation",
+      },
+      title: "Titre de l'annonce",
+      transaction: "Transaction",
+      type: "Type de bien",
+      neighborhood: "Quartier",
+      price: "Prix",
+      period: "Périodicité",
+      description: "Description",
+      advance: "Avance",
+      deposit: "Caution",
+      commissionKind: "Frais d'agence",
+      commissionValue: "Valeur des frais d'agence",
+      visitFee: "Frais de visite",
+      visitFeeHint: "Laissez vide pour reprendre les frais par défaut de l'agence.",
+      photos: "Photos du bien",
+      photosHint: "3 photos au moins pour publier ; la première est la photo de couverture.",
+      landmark: "Point de repère public",
+      landmarkHint: "Affiché sur le site, à la place de l'adresse exacte.",
+      exactAddress: "Adresse exacte",
+      exactAddressHint: "Jamais publiée : visible seulement des membres autorisés.",
+      accessNotes: "Notes d'accès",
+      saveDraft: "Enregistrer le bien",
+    },
+    feature: {
+      title: "Mettre en avant",
+      until: "Jusqu'au",
+      hint: (max: number) =>
+        `Jusqu'à ${max} biens à la fois ; la mise en avant s'arrête à la date choisie.`,
+      submit: "Mettre en avant ce bien",
+      limit: (max: number) => `Le plafond de ${max} biens mis en avant est atteint.`,
+    },
+    confirm: {
+      title: "Confirmer la disponibilité",
+      legend: "Ce bien est-il toujours disponible ?",
+      available: "Oui, toujours disponible",
+      availableHint: "La date de confirmation passe à aujourd'hui.",
+      submit: "Enregistrer la réponse",
+    },
   },
   inquiries: {
     title: "Demandes",
