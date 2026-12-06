@@ -1,3 +1,5 @@
+"use client";
+
 import type { InputHTMLAttributes } from "react";
 import { styled } from "@mui/material/styles";
 import { v } from "@/theme/vars";

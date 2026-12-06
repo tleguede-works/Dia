@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";

@@ -1,3 +1,5 @@
+"use client";
+
 import { styled } from "@mui/material/styles";
 
 /** Cadre commun de PageHeader et DetailHeader : une colonne, puis une ligne titre / actions. */

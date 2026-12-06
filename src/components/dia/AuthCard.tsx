@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";
@@ -59,6 +61,7 @@ const Root = styled("div")(({ theme }) => ({
     margin: `${theme.spacing(2)} 0 0`,
     color: v("ink-muted"),
   },
+  "& .links a": { display: "inline-flex", alignItems: "center", minHeight: 44 },
   "& .links": {
     display: "flex",
     flexDirection: "column",

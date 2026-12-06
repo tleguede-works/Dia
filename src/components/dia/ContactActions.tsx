@@ -1,3 +1,5 @@
+"use client";
+
 import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";
 import { whatsappUrl } from "@/lib/whatsapp";

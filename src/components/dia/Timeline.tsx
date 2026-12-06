@@ -1,3 +1,5 @@
+"use client";
+
 import { styled } from "@mui/material/styles";
 import { v } from "@/theme/vars";
 import { Icon, type IconName } from "./Icon";

@@ -114,6 +114,17 @@ describe("Skeleton, Motif, EmptyState, Banner", () => {
   it("masque le squelette aux lecteurs d'écran", () => {
     expect(html(<Skeleton w={120} h={20} />)).toContain('aria-hidden="true"');
   });
+  it("donne à chaque motif sa propre trame (identifiants distincts)", () => {
+    const out = html(
+      <>
+        <Motif palette={["var(--a)", "var(--b)", "var(--c)"]} />
+        <Motif palette={["var(--x)", "var(--y)", "var(--z)"]} />
+      </>,
+    );
+    const ids = [...out.matchAll(/<pattern id="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids).size).toBe(2);
+  });
   it("dessine le motif avec la palette donnée", () => {
     const out = html(<Motif variant="quarters" palette={["var(--a)", "var(--b)", "var(--c)"]} />);
     expect(out).toContain("var(--b)");

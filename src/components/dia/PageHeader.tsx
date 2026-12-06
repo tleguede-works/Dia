@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";
@@ -28,7 +30,7 @@ const Crumbs = styled("nav")(({ theme }) => ({
     listStyle: "none",
   },
   "& li + li::before": { content: '"/"', marginRight: theme.spacing(2) },
-  "& a": { color: v("brand") },
+  "& a": { display: "inline-flex", alignItems: "center", minHeight: 44, color: v("brand") },
 }));
 
 const Title = styled("h1")(({ theme }) => ({ ...theme.typography.displayMd, margin: 0 }));

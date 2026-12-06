@@ -22,20 +22,31 @@ const Root = styled("div")(({ theme }) => ({
   minHeight: TOUCH_TARGET_PX,
 }));
 
+// 52 × 44 px : la zone tactile atteint 44 px ; le rail visible fait 52 × 32 (design/components/Switch).
 const Track = styled("button")({
   position: "relative",
   flex: "none",
   width: 52,
-  height: 32,
+  height: TOUCH_TARGET_PX,
+  padding: 0,
   border: 0,
-  borderRadius: v("radius-pill"),
-  background: v("line-strong"),
+  background: "transparent",
   cursor: "pointer",
-  transition: `background-color ${v("duration-base")} ${v("ease-out")}`,
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    top: 6,
+    left: 0,
+    width: 52,
+    height: 32,
+    borderRadius: v("radius-pill"),
+    background: v("line-strong"),
+    transition: `background-color ${v("duration-base")} ${v("ease-out")}`,
+  },
   "&::after": {
     content: '""',
     position: "absolute",
-    top: 3,
+    top: 9,
     left: 3,
     width: 26,
     height: 26,
@@ -44,7 +55,7 @@ const Track = styled("button")({
     boxShadow: v("shadow-1"),
     transition: `transform ${v("duration-base")} ${v("ease-spring")}`,
   },
-  "&[aria-checked='true']": { background: v("brand") },
+  "&[aria-checked='true']::before": { background: v("brand") },
   "&[aria-checked='true']::after": { transform: "translateX(20px)" },
   "&:disabled": { opacity: 0.45, cursor: "not-allowed" },
 });

@@ -28,7 +28,7 @@ const Segment = styled("button")(({ theme }) => ({
   display: "inline-flex",
   alignItems: "center",
   gap: theme.spacing(2),
-  minHeight: TOUCH_TARGET_PX - 8,
+  minHeight: TOUCH_TARGET_PX,
   padding: `0 ${theme.spacing(4)}`,
   border: 0,
   borderRadius: v("radius-pill"),

@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { v } from "@/theme/vars";
+import { fieldMessageId } from "./field-ids";
 import { Icon } from "./Icon";
 
 export type FieldShellProps = {
@@ -10,15 +13,6 @@ export type FieldShellProps = {
   error?: string;
   children: ReactNode;
 };
-
-/** Identifiants des messages d'un champ, pour `aria-describedby` (accessibility.md §When Writing). */
-export function fieldMessageId(id: string): string {
-  return `${id}-msg`;
-}
-
-export function describedBy(id: string, hasMessage: boolean): string | undefined {
-  return hasMessage ? fieldMessageId(id) : undefined;
-}
 
 const Root = styled("div")(({ theme }) => ({
   display: "flex",

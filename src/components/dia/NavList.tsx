@@ -1,3 +1,5 @@
+"use client";
+
 import { styled } from "@mui/material/styles";
 import { v } from "@/theme/vars";
 import { TOUCH_TARGET_PX } from "@/theme/constants";

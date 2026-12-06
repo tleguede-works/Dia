@@ -1,3 +1,5 @@
+"use client";
+
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { styled, type CSSObject, type Theme } from "@mui/material/styles";
 import { v } from "@/theme/vars";

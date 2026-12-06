@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 export type MotifVariant = "discs" | "quarters";
 
@@ -19,7 +19,8 @@ export const DEFAULT_MOTIF_PALETTE = [
 
 export function Motif({ variant = "discs", palette = DEFAULT_MOTIF_PALETTE, ...rest }: MotifProps) {
   const [a, b, c, bg = a] = palette;
-  const id = `dia-motif-${variant}`;
+  // Un identifiant par instance : deux motifs de palettes différentes ne doivent pas partager leur trame.
+  const id = `dia-motif-${useId().replace(/:/g, "")}`;
   return (
     <svg
       aria-hidden="true"

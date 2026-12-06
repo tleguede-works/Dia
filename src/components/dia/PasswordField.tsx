@@ -5,7 +5,8 @@ import { styled } from "@mui/material/styles";
 import { fr } from "@/i18n/fr";
 import { PASSWORD_RULES, type PasswordRuleKey } from "@/lib/password-rules";
 import { v } from "@/theme/vars";
-import { Control, FieldShell, describedBy } from "./FieldShell";
+import { Control, FieldShell } from "./FieldShell";
+import { describedBy } from "./field-ids";
 import { Icon } from "./Icon";
 import { IconButton } from "./IconButton";
 

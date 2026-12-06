@@ -1,5 +1,6 @@
 import { useId, type SelectHTMLAttributes } from "react";
-import { Control, FieldShell, describedBy } from "./FieldShell";
+import { Control, FieldShell } from "./FieldShell";
+import { describedBy } from "./field-ids";
 import { Icon } from "./Icon";
 
 export type SelectOption = string | { value: string; label: string };

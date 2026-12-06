@@ -1,5 +1,6 @@
 import { useId, type InputHTMLAttributes } from "react";
-import { Affix, Control, FieldShell, describedBy } from "./FieldShell";
+import { Affix, Control, FieldShell } from "./FieldShell";
+import { describedBy } from "./field-ids";
 
 export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> & {
   label: string;
