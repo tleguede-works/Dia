@@ -1,1 +1,6 @@
-export const fr = {} as const;
+export const fr = {
+  price: {
+    perMonth: "/ mois",
+    perYear: "/ an",
+  },
+} as const;
