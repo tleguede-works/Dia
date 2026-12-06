@@ -5,7 +5,7 @@ export type AppErrorKind = "validation" | "notFound" | "rateLimited" | "conflict
 
 export type AppError = {
   kind: AppErrorKind;
-  /** Champ fautif → clé de texte dans src/i18n/fr.ts (seulement pour `validation`). */
+  /** Champ fautif → message français tiré de src/i18n/fr.ts (seulement pour `validation`). */
   fields?: Record<string, string>;
 };
 

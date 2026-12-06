@@ -38,3 +38,8 @@ export function formatTime(input: DateInput, zone: string = DEFAULT_TIMEZONE): s
 export function todayIn(zone: string = DEFAULT_TIMEZONE, now: DateInput = Date.now()): string {
   return dayjs(now).tz(zone).format("YYYY-MM-DD");
 }
+
+/** Jour calendaire `AAAA-MM-JJ` décalé de `days` jours (limite de J+30 des demandes de visite, PUB-07). */
+export function addDays(day: string, days: number): string {
+  return dayjs(day).add(days, "day").format("YYYY-MM-DD");
+}

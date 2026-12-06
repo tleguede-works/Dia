@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/dia/Button";
 import { ContactActions } from "@/components/dia/ContactActions";
@@ -103,6 +103,10 @@ async function Similar({ agencyId, propertyId }: { agencyId: string; propertyId:
 
 async function PropertyContent({ params }: PropertyPageProps) {
   const { agency, property } = await load(params);
+  // H.10 : un slug différent redirige vers le bon.
+  if ((await params).slug !== property.slug) {
+    permanentRedirect(siteRoutes.property(property.reference, property.slug));
+  }
   const photos = property.photos.map((photo, i) => ({
     src: photo.variants.detail,
     alt: fr.site.property.altPhoto(

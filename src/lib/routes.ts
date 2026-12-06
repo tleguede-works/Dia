@@ -9,6 +9,8 @@ export const siteRoutes = {
   gallery: (reference: string, slug: string) => `/biens/${reference}/${slug}/photos`,
   question: (reference: string, slug: string) => `/biens/${reference}/${slug}/question`,
   visit: (reference: string, slug: string) => `/biens/${reference}/${slug}/visite`,
+  questionSent: (reference: string, slug: string) => `/biens/${reference}/${slug}/question/envoyee`,
+  visitSent: (reference: string, slug: string) => `/biens/${reference}/${slug}/visite/envoyee`,
   contact: () => "/contact",
   legal: (kind: LegalSlug) => `/${LEGAL_PATHS[kind]}`,
 } as const;

@@ -34,3 +34,11 @@ describe("todayIn", () => {
     expect(todayIn("Europe/Paris", lateEvening)).toBe("2026-12-06");
   });
 });
+
+describe("addDays", () => {
+  it("ajoute des jours en passant le mois et l'année", async () => {
+    const { addDays } = await import("./dates");
+    expect(addDays("2026-12-06", 30)).toBe("2027-01-05");
+    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
+  });
+});
