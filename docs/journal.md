@@ -1,3 +1,11 @@
+2026-12-06 · Principes de mise en page du site public (avant T-36 et T-37) :
+- Qui arrive ici : un visiteur sur téléphone d'entrée de gamme, réseau 3G, qui veut voir un bien, son prix et contacter l'agence sans créer de compte ; il vient d'un lien WhatsApp ou d'une recherche.
+- Mobile d'abord à 360 px : une colonne, aucune scrutation horizontale, cibles de 44 px ; à partir de 720 px, grille de cartes puis fiche en deux colonnes.
+- La photo vient en premier (fiche, cartes) ; le prix et les conditions d'entrée sont visibles sans clic ; le contact (appel, WhatsApp) est à un geste.
+- Une seule action principale par écran : « Demander une visite » ou « Une question » sur la fiche ; « Rechercher » sur l'accueil.
+- Rendu serveur par défaut ; JavaScript client seulement pour le menu, les filtres et la galerie ; filtres et page dans l'URL (partageables).
+- Les pages se mettent en cache par agence (tags) ; les états vides et d'erreur sont des pages réelles, jamais des démos dans le contenu.
+- Mesure de P-01 et P-03 en T-36 avant d'aller plus loin ; si le budget (LCP 3 s, 200 Ko de JS) est dépassé, retour à du HTML simple (L-5).
 # Journal de construction
 
 Une ligne par lot : date · lot · écrans faits · ce qui reste.
@@ -23,3 +31,4 @@ Une ligne par lot : date · lot · écrans faits · ce qui reste.
 2026-12-06 · Reprise : docs/reprise.md (état, suite, décisions attendues) et docs/reprise-T25-T28.patch (travail de T-25 et T-28 mis de côté), pour continuer hors du cloud.
 2026-12-06 · T-27 (E4), lot 1 : couche de lecture publique `src/server/public/` (contrat `PublicSource`, schémas zod des réponses jsonb de public_api, source `supabase` non branchée, source `mock` tirée du seed avec visibilité, fraîcheur, tri, biens similaires et limites de débit) ; type d'erreur normalisé `src/lib/errors.ts` ; 15 tests. Reste : fonctions `data/` des quatre modules pour le back-office, et les schémas zod des formulaires.
 2026-12-06 · T-35 (E6) : pages système E-01 (not-found.tsx, tous les hôtes), E-02 (/systeme/acces-refuse), E-03 (error.tsx et /systeme/erreur, message du service jamais affiché), E-04 (proxy : MAINTENANCE_MODE=1 réécrit tout vers /systeme/maintenance en 503), E-05 (/systeme/lien-invalide) ; vérifiées à 360 et 1280 px à la main (pas de défilement horizontal, cibles de 44 px) ; test Playwright e2e/pages-systeme.spec.ts écrit, non exécuté (navigateur en cours d'installation). Reste : liens /connexion et /connexion/mot-de-passe-oublie à créer en T-39.
+2026-12-06 · T-37 (E6) : site public en lecture : layout d'agence (hôte résolu en cache, marque, en-tête, menu C-08, pied de page), P-01 accueil, P-02 recherche (filtres, tri et page dans l'URL, 20 par page), P-03 fiche (prix, conditions, confiance, WhatsApp et appel, similaires, Open Graph), P-04 galerie, P-07 contact, P-08 pages légales (texte provisoire marqué À VALIDER : juriste) ; 26 tests Playwright (360 et 1280 px : pas de défilement horizontal, cibles de 44 px, biens non visibles absents, adresse exacte absente du HTML) ; 199 tests Vitest ; lint, tsc, Prettier, duplication et build passent. Reste : T-36 (mesure Lighthouse), photos libres de droits dans public/demo/ (motif de marque en attendant), formulaires P-05, P-06, P-10, P-11 (T-38) ; les liens « Poser une question » et « Demander une visite » mènent à des pages qui n'existent pas encore.

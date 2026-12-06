@@ -71,6 +71,8 @@ export const Control = styled("div")(({ theme }) => ({
     minHeight: 46,
     border: 0,
     outline: 0,
+    // Une liste native perd sa flèche du système : le composant dessine la sienne (Select).
+    appearance: "none",
     background: "transparent",
     color: "inherit",
   },

@@ -1,14 +1,57 @@
 import { Suspense } from "react";
+import { ButtonLink } from "@/components/dia/Button";
+import { EmptyState } from "@/components/dia/EmptyState";
+import { Hero } from "@/components/dia/Hero";
+import { fr } from "@/i18n/fr";
+import { siteRoutes } from "@/lib/routes";
+import { getAgencyByHost, getHomeSections } from "@/server/public";
+import { notFound } from "next/navigation";
+import { Page, Section } from "./_components/layout";
+import { PropertyGrid } from "./_components/PropertyGrid";
 
-async function SiteName({ params }: { params: Promise<{ site: string }> }) {
+type SitePageProps = { params: Promise<{ site: string }> };
+
+const SECTION_ORDER = ["featured", "new", "rent", "sale", "land"] as const;
+
+// P-01 : « À la une », « Nouveautés », puis une rubrique par catégorie ; toute rubrique vide est masquée (PUB-01).
+async function HomeContent({ params }: SitePageProps) {
   const { site } = await params;
-  return <main>DIA — site d&apos;agence : {decodeURIComponent(site)} (page provisoire)</main>;
+  const agency = await getAgencyByHost(site);
+  if (!agency) notFound();
+  const sections = await getHomeSections(agency.id);
+  const visible = SECTION_ORDER.filter((key) => sections[key].length > 0);
+  return (
+    <>
+      <Hero title={fr.site.home.heroTitle} text={fr.site.home.heroText}>
+        <div>
+          <ButtonLink href={siteRoutes.search()} variant="accent" icon="search">
+            {fr.site.nav.search}
+          </ButtonLink>
+        </div>
+      </Hero>
+      <Page>
+        {visible.length === 0 && (
+          <EmptyState title={fr.site.home.empty.title} text={fr.site.home.empty.text} />
+        )}
+        {visible.map((key) => (
+          <Section key={key} id={`rubrique-${key}`} title={fr.site.home[key]}>
+            <PropertyGrid items={sections[key]} />
+          </Section>
+        ))}
+        {visible.length > 0 && (
+          <ButtonLink href={siteRoutes.search()} variant="secondary">
+            {fr.site.home.seeAll}
+          </ButtonLink>
+        )}
+      </Page>
+    </>
+  );
 }
 
-export default function SiteHome({ params }: { params: Promise<{ site: string }> }) {
+export default function SiteHome(props: SitePageProps) {
   return (
-    <Suspense fallback={<main>Chargement…</main>}>
-      <SiteName params={params} />
+    <Suspense fallback={null}>
+      <HomeContent {...props} />
     </Suspense>
   );
 }

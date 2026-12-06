@@ -1,5 +1,7 @@
 // Construit les réponses de public_api à partir des fixtures, comme le fait la base (T-23) :
 // mêmes champs, mêmes règles de visibilité (F.1), de fraîcheur (H.3) et de mise en avant (H.6).
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { CITY, FEATURES, NEIGHBORHOODS, TYPES, daysAgo } from "./fixtures-catalog";
 import { PROPERTIES, type RawProperty } from "./fixtures-properties";
 import type { PropertyCard, PropertyDetail } from "./schemas";
@@ -11,6 +13,13 @@ const REF_PREFIX: Record<string, string> = {
   "00000000-0000-4000-8000-0000000000a1": "DHA",
   "00000000-0000-4000-8000-0000000000b2": "DFO",
 };
+
+// Photos de démonstration : de vraies photos libres de droits dans public/demo/ (ui-components.md
+// §Screens). Tant qu'elles n'y sont pas, un bien n'a aucune photo et l'écran affiche le motif de marque.
+const DEMO_DIR = join(process.cwd(), "public", "demo");
+const hasDemoPhotos = () =>
+  existsSync(DEMO_DIR) && readdirSync(DEMO_DIR).some((f) => /\.(webp|jpg)$/.test(f));
+const photoCount = (p: RawProperty) => (hasDemoPhotos() ? p.photos : 0);
 
 const pad = (n: number, size: number) => String(n).padStart(size, "0");
 export const propertyId = (p: RawProperty) => `00000000-0000-4000-8000-0000000001${pad(p.n, 2)}`;
@@ -61,10 +70,14 @@ function photo(p: RawProperty, position: number) {
   };
 }
 
+function coverOf(p: RawProperty) {
+  const { variants, width, height } = photo(p, 1);
+  return { variants, width, height };
+}
+
 export function toCard(p: RawProperty): PropertyCard {
   const type = TYPES.find((t) => t[0] === p.type)!;
   const nb = NEIGHBORHOODS.find((n) => n[0] === p.neighborhood)!;
-  const cover = photo(p, 1);
   return {
     id: propertyId(p),
     reference: reference(p),
@@ -81,8 +94,8 @@ export function toCard(p: RawProperty): PropertyCard {
     type: { id: typeId(p.type), name: type[1], icon: type[2], base_key: p.type },
     city: CITY,
     neighborhood: { id: nbId(p.neighborhood), name: nb[1], slug: nb[0] },
-    cover: { variants: cover.variants, width: cover.width, height: cover.height },
-    photo_count: p.photos,
+    cover: photoCount(p) > 0 ? coverOf(p) : null,
+    photo_count: photoCount(p),
     beds: p.beds,
     baths: p.baths,
     area: p.area,
@@ -116,7 +129,7 @@ export function toDetail(p: RawProperty): PropertyDetail {
     commission_note: null,
     visit_fee: 0,
     landmark_text: "Près d'un repère fictif",
-    photos: Array.from({ length: p.photos }, (_, i) => photo(p, i + 1)),
+    photos: Array.from({ length: photoCount(p) }, (_, i) => photo(p, i + 1)),
     features,
   };
 }

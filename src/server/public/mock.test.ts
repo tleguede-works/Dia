@@ -28,9 +28,8 @@ describe("mockSource : forme des réponses", () => {
     expect(
       facetsSchema.parse(await mockSource.getSearchFacets(HABITAT)).neighborhoods.length,
     ).toBeGreaterThan(0);
-    expect(
-      propertyDetailSchema.parse(await mockSource.getProperty(HABITAT, "dha-0002")).photos,
-    ).toHaveLength(4);
+    const detail = propertyDetailSchema.parse(await mockSource.getProperty(HABITAT, "dha-0002"));
+    expect(detail.photos).toHaveLength(detail.photo_count);
   });
 
   it("ne trouve pas un hôte inconnu", async () => {

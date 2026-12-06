@@ -1,13 +1,7 @@
 import "server-only";
-import type { PublicSource } from "./contract";
-import { mockSource } from "./mock";
-import { supabaseSource } from "./supabase";
 
-// Lecture publique typée sur public_api (data-and-state.md §The Mandatory Access Shape).
-// DIA_DATA_SOURCE n'est lu qu'ici ; passer de `mock` à `supabase` ne change aucun écran.
-export const publicApi: PublicSource =
-  process.env.DIA_DATA_SOURCE === "supabase" ? supabaseSource : mockSource;
-
+// Lecture publique typée sur public_api : types et lectures mises en cache par agence.
+export { publicApi } from "./source";
 export type { PublicSource, SubmitInquiryInput, TrackKind } from "./contract";
 export type {
   Agency,
@@ -22,3 +16,11 @@ export type {
   SearchSort,
 } from "./schemas";
 export { SEARCH_SORTS } from "./schemas";
+export {
+  getAgencyByHost,
+  getHomeSections,
+  getLegalText,
+  getProperty,
+  getSearchFacets,
+  getSimilarProperties,
+} from "./cached";

@@ -1,4 +1,7 @@
+import { siteTexts } from "./site";
+
 export const fr = {
+  site: siteTexts,
   common: {
     close: "Fermer",
     notProvided: "Non renseigné",
