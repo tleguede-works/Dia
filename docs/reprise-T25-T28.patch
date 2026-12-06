@@ -1,0 +1,117 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 6118479..ca27bb0 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -40,18 +40,39 @@ jobs:
+ 
+   database:
+     runs-on: ubuntu-latest
+-    # Sans migration (avant E4), il n'y a rien à tester : le job passe en le disant.
+     steps:
+       - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 22
++          cache: npm
++      - run: npm ci
+       - uses: supabase/setup-cli@v1
+         with:
+           version: latest
+-      - name: Migrations et pgTAP
++      - name: Base locale, migrations et seed
+         run: |
+-          if ls supabase/migrations/*.sql >/dev/null 2>&1; then
+-            supabase start
+-            supabase db reset
+-            supabase test db
+-          else
+-            echo "Aucune migration : job pgTAP sans objet avant E4."
+-          fi
++          supabase start
++          supabase db reset
++      - name: pgTAP (RLS, droits, triggers, public_api)
++        run: supabase test db
++      - name: Types générés à jour
++        run: npm run types:check
++
++  # T-28 : à chaque fusion sur main, les migrations partent vers la base de démonstration.
++  # Désactivé tant que la variable de dépôt SUPABASE_DEMO_PROJECT_ID n'existe pas ; le jeton
++  # SUPABASE_ACCESS_TOKEN et le mot de passe SUPABASE_DB_PASSWORD sont des secrets de dépôt.
++  deploy-demo:
++    needs: [checks, database]
++    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SUPABASE_DEMO_PROJECT_ID != ''
++    runs-on: ubuntu-latest
++    env:
++      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
++      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
++    steps:
++      - uses: actions/checkout@v4
++      - uses: supabase/setup-cli@v1
++        with:
++          version: latest
++      - run: supabase link --project-ref "${{ vars.SUPABASE_DEMO_PROJECT_ID }}"
++      - run: supabase db push
+diff --git a/package.json b/package.json
+index a213429..02e6c63 100644
+--- a/package.json
++++ b/package.json
+@@ -10,6 +10,8 @@
+     "typecheck": "tsc --noEmit",
+     "test": "vitest run",
+     "format": "prettier --write .",
++    "types:generate": "node scripts/types.mjs generate",
++    "types:check": "node scripts/types.mjs check",
+     "test:coverage": "vitest run --coverage",
+     "duplication": "jscpd --threshold 3 --min-tokens 50 --min-lines 5 --ignore \"**/*.test.*,**/.next/**,**/node_modules/**,**/types.ts\" src"
+   },
+diff --git a/scripts/types.mjs b/scripts/types.mjs
+new file mode 100644
+index 0000000..fd60493
+--- /dev/null
++++ b/scripts/types.mjs
+@@ -0,0 +1,45 @@
++// Génère ou vérifie src/lib/supabase/types.ts (ADR-21).
++//   node scripts/types.mjs generate   écrit le fichier
++//   node scripts/types.mjs check      échoue si le fichier n'est plus à jour (CI)
++// Source : la base locale (`supabase start`), ou DIA_TYPES_DB_URL (une base déjà migrée).
++import { execFileSync } from "node:child_process";
++import { readFileSync, writeFileSync } from "node:fs";
++import { format, resolveConfig } from "prettier";
++
++const TARGET = "src/lib/supabase/types.ts";
++const HEADER =
++  "// Généré par `supabase gen types typescript --local` (T-25) ; ne pas modifier à la main.\n";
++const SCHEMAS = "public,public_api";
++
++const mode = process.argv[2];
++if (mode !== "generate" && mode !== "check") {
++  console.error("Usage : node scripts/types.mjs generate|check");
++  process.exit(2);
++}
++
++const source = process.env.DIA_TYPES_DB_URL
++  ? ["--remote", process.env.DIA_TYPES_DB_URL]
++  : ["--local"];
++const raw = execFileSync(
++  "npx",
++  ["supabase", "gen", "types", "typescript", ...source, "--schema", SCHEMAS],
++  {
++    encoding: "utf8",
++    maxBuffer: 64 * 1024 * 1024,
++    stdio: ["ignore", "pipe", "inherit"],
++  },
++);
++const options = (await resolveConfig(TARGET)) ?? {};
++const next = HEADER + (await format(raw, { ...options, filepath: TARGET }));
++
++if (mode === "generate") {
++  writeFileSync(TARGET, next);
++  console.error(`${TARGET} écrit.`);
++} else if (readFileSync(TARGET, "utf8") !== next) {
++  console.error(
++    `${TARGET} n'est plus à jour : lancez « npm run types:generate » et commitez le résultat.`,
++  );
++  process.exit(1);
++} else {
++  console.error(`${TARGET} est à jour.`);
++}
