@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint (frontières de modules comprises)
+        run: npm run lint
+      - name: Types
+        run: npx tsc --noEmit
+      - name: Format
+        run: npx prettier --check .
+      - name: Tests unitaires
+        run: npm test
+      # La couverture (80 %) s'active avec T-27 : avant, aucun fichier de logique n'existe.
+      - name: Duplication
+        run: npm run duplication
+      - name: Vulnérabilités
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build
+        run: npm run build
+        env:
+          DIA_DATA_SOURCE: mock
+          NEXT_PUBLIC_APP_HOST: app.localhost:3000
+
+  database:
+    runs-on: ubuntu-latest
+    # Sans migration (avant E4), il n'y a rien à tester : le job passe en le disant.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Migrations et pgTAP
+        run: |
+          if ls supabase/migrations/*.sql >/dev/null 2>&1; then
+            supabase start
+            supabase db reset
+            supabase test db
+          else
+            echo "Aucune migration : job pgTAP sans objet avant E4."
+          fi

@@ -3,7 +3,6 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import boundaries from "eslint-plugin-boundaries";
 
-
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -39,7 +38,8 @@ export default defineConfig([
               // Les écrans (app) n'atteignent pas la clé secrète.
               from: { element: { type: "module" } },
               disallow: { to: { element: { type: "server-admin" } } },
-              message: "Seul src/server/admin importe le client à clé secrète ; les modules passent par ses fonctions exportées via une action serveur.",
+              message:
+                "Seul src/server/admin importe le client à clé secrète ; les modules passent par ses fonctions exportées via une action serveur.",
             },
           ],
         },
@@ -54,8 +54,15 @@ export default defineConfig([
         "error",
         {
           patterns: [
-            { group: ["@/modules/*/*", "@/modules/*/**/*"], message: "Importe uniquement @/modules/<module> (index.ts) d'un autre module." },
-            { group: ["@/lib/supabase/browser", "@/lib/supabase/server", "@supabase/*"], message: "Un écran n'importe aucun client Supabase : passe par les fonctions data/ du module." },
+            {
+              group: ["@/modules/*/*", "@/modules/*/**/*"],
+              message: "Importe uniquement @/modules/<module> (index.ts) d'un autre module.",
+            },
+            {
+              group: ["@/lib/supabase/browser", "@/lib/supabase/server", "@supabase/*"],
+              message:
+                "Un écran n'importe aucun client Supabase : passe par les fonctions data/ du module.",
+            },
           ],
         },
       ],
@@ -63,7 +70,14 @@ export default defineConfig([
   },
   {
     // Exceptions : couche données des modules, serveur, clients Supabase.
-    files: ["src/modules/**", "src/server/**", "src/lib/supabase/**", "src/proxy.ts", "src/app/api/**", "scripts/**"],
+    files: [
+      "src/modules/**",
+      "src/server/**",
+      "src/lib/supabase/**",
+      "src/proxy.ts",
+      "src/app/api/**",
+      "scripts/**",
+    ],
     rules: { "no-restricted-imports": ["off"] },
   },
   {
@@ -73,7 +87,10 @@ export default defineConfig([
     rules: {
       "no-restricted-syntax": [
         "error",
-        { selector: "MemberExpression[property.name='SUPABASE_SECRET_KEY']", message: "SUPABASE_SECRET_KEY se lit seulement dans src/server/admin." },
+        {
+          selector: "MemberExpression[property.name='SUPABASE_SECRET_KEY']",
+          message: "SUPABASE_SECRET_KEY se lit seulement dans src/server/admin.",
+        },
       ],
     },
   },

@@ -3,3 +3,4 @@
 Une ligne par lot : date · lot · écrans faits · ce qui reste.
 
 - 2026-12-05 · E1 (T-08 à T-13) · squelette Next.js 16, arborescence, proxy, clients Supabase, frontières lint · E2 en cours (règles Rule Smith).
+2026-12-06 · T-14 à T-16 (E2) : règles Rule Smith approuvées, hook actif (violation testée : commit bloqué sans revue), CI GitHub Actions ajoutée (lint, types, format, vitest, duplication, audit, build ; job pgTAP sans objet avant E4). Gate couverture `absent` jusqu'à T-27. Reste : vérifier la CI rouge/verte sur GitHub, E3.

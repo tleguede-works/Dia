@@ -2,3 +2,10 @@ node_modules
 .next
 design
 package-lock.json
+coverage
+docs
+.rulesmith
+supabase
+AGENTS.md
+CLAUDE.md
+PROMPT.md
