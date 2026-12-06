@@ -39,6 +39,61 @@ export const fr = {
     rejectedType: "Ce format n'est pas accepté. Choisissez une photo JPEG, PNG ou WebP.",
     rejectedSize: "Cette photo dépasse 10 Mo. Choisissez une photo plus légère.",
   },
+  copy: { action: "Copier", done: "Copié" },
+  deadline: {
+    today: "Aujourd'hui",
+    tomorrow: "Demain",
+    inDays: (n: number) => `Dans ${n} jours`,
+    late: (n: number) => (n === 1 ? "En retard de 1 jour" : `En retard de ${n} jours`),
+  },
+  notification: { unread: "Non lue" },
+  checklist: { count: (done: number, total: number) => `${done} sur ${total}`, done: "Fait" },
+  visitMode: {
+    soon: "Bientôt",
+    contact: {
+      title: "Contact seulement",
+      text: "Le visiteur écrit ou appelle l'agence ; aucune demande de visite n'est proposée.",
+    },
+    free: {
+      title: "Visite gratuite sur demande",
+      text: "Le visiteur indique un jour et un moment ; l'agence le rappelle pour fixer la visite.",
+    },
+    paid: {
+      title: "Visite payante en ligne",
+      text: "Le visiteur choisit un créneau et règle les frais de visite en ligne.",
+    },
+  },
+  form: { dirty: "Modifications non enregistrées", saving: "Enregistrement en cours" },
+  reorder: {
+    label: "Ordre des éléments",
+    up: (label: string) => `Monter ${label}`,
+    down: (label: string) => `Descendre ${label}`,
+  },
+  legal: { toc: "Sommaire", updated: (date: string) => `Mis à jour le ${date}` },
+  system: {
+    notfound: {
+      title: "Cette page est introuvable",
+      text: "Le lien est peut-être ancien ou le bien n'est plus proposé.",
+    },
+    forbidden: {
+      title: "Vous n'avez pas accès à cette page",
+      text: "Votre rôle ne permet pas cette action. Contactez le gestionnaire de votre agence.",
+    },
+    error: {
+      title: "Un problème est survenu de notre côté",
+      text: "Votre saisie n'est pas perdue. Réessayez dans un instant.",
+    },
+    maintenance: {
+      title: "Maintenance en cours",
+      text: "Les visites déjà demandées sont conservées. Le service revient bientôt.",
+    },
+    offline: {
+      title: "Vous êtes hors connexion",
+      text: "Vérifiez votre réseau, puis réessayez.",
+    },
+  },
+  auth: { aside: "Gérez vos biens, vos demandes et vos visites au même endroit." },
+  toast: { region: "Notifications" },
   contact: {
     call: "Appeler",
     whatsapp: "Écrire sur WhatsApp",
