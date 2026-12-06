@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { todayIn } from "@/lib/format/dates";
-import { AGENCY_FONCIER, AGENCY_HABITAT } from "./fixtures-catalog";
+import { AGENCY_FONCIER, AGENCY_HABITAT } from "@/server/public/fixtures-catalog";
 import { mockSource } from "./mock";
 import {
   agencySchema,

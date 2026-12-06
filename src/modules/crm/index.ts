@@ -1,4 +1,16 @@
-export { dataSource } from "./data";
+export { crmData, dataSource } from "./data";
+export type { CrmData } from "./data/contract";
+export type {
+  ContactDetailView,
+  ContactEventView,
+  ContactFilters,
+  ContactItem,
+  CrmCounts,
+  InquiryFilters,
+  InquiryItem,
+  VisitFilters,
+  VisitItem,
+} from "./types";
 export { submitInquiryAction } from "./actions";
 export {
   DAY_PERIODS,

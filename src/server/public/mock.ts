@@ -1,24 +1,20 @@
 import { fail, ok } from "@/lib/errors";
 import { DEFAULT_TIMEZONE, todayIn } from "@/lib/format/dates";
 import type { PublicSource, SubmitInquiryInput } from "./contract";
-import { AGENCIES, DAY_MS, daysAgo } from "./fixtures-catalog";
-import { PROPERTIES, type RawProperty } from "./fixtures-properties";
+import { AGENCIES, DAY_MS, daysAgo } from "@/server/public/fixtures-catalog";
+import { featureId, nbId, propertyId, reference, typeId } from "@/lib/demo/ids";
+import { PROPERTIES, type RawProperty } from "@/server/public/fixtures-properties";
 import {
   CITY,
   FEATURES,
   NEIGHBORHOODS,
   TYPES,
   comparablePrice,
-  featureId,
   isFeatured,
   isStale,
   isVisible,
-  nbId,
-  propertyId,
-  reference,
   toCard,
   toDetail,
-  typeId,
 } from "./mock-build";
 import type { PropertyCard, SearchFilters, SearchSort } from "./schemas";
 

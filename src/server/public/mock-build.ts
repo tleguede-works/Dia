@@ -2,17 +2,12 @@
 // mêmes champs, mêmes règles de visibilité (F.1), de fraîcheur (H.3) et de mise en avant (H.6).
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CITY, FEATURES, NEIGHBORHOODS, TYPES, daysAgo } from "./fixtures-catalog";
-import { PROPERTIES, type RawProperty } from "./fixtures-properties";
+import { CITY, FEATURES, NEIGHBORHOODS, TYPES, daysAgo } from "@/server/public/fixtures-catalog";
+import { featureId, nbId, propertyId, reference, slugify, typeId } from "@/lib/demo/ids";
+import type { RawProperty } from "@/server/public/fixtures-properties";
 import type { PropertyCard, PropertyDetail } from "./schemas";
 
-export const STALE_AFTER_DAYS = 30; // H.3
-export const HIDDEN_AFTER_DAYS = 45; // H.3
-
-const REF_PREFIX: Record<string, string> = {
-  "00000000-0000-4000-8000-0000000000a1": "DHA",
-  "00000000-0000-4000-8000-0000000000b2": "DFO",
-};
+import { HIDDEN_AFTER_DAYS, STALE_AFTER_DAYS } from "@/lib/freshness";
 
 // Photos de démonstration : de vraies photos libres de droits dans public/demo/ (ui-components.md
 // §Screens). Tant qu'elles n'y sont pas, un bien n'a aucune photo et l'écran affiche le motif de marque.
@@ -20,32 +15,6 @@ const DEMO_DIR = join(process.cwd(), "public", "demo");
 const hasDemoPhotos = () =>
   existsSync(DEMO_DIR) && readdirSync(DEMO_DIR).some((f) => /\.(webp|jpg)$/.test(f));
 const photoCount = (p: RawProperty) => (hasDemoPhotos() ? p.photos : 0);
-
-const pad = (n: number, size: number) => String(n).padStart(size, "0");
-export const propertyId = (p: RawProperty) => `00000000-0000-4000-8000-0000000001${pad(p.n, 2)}`;
-export const nbId = (slug: string) =>
-  `00000000-0000-4000-8000-0000000002${pad(idx(NEIGHBORHOODS, slug), 2)}`;
-export const typeId = (key: string) =>
-  `00000000-0000-4000-8000-0000000003${pad(idx(TYPES, key), 2)}`;
-export const featureId = (key: string) =>
-  `00000000-0000-4000-8000-0000000004${pad(idx(FEATURES, key), 2)}`;
-
-function idx(list: ReadonlyArray<readonly [string, ...unknown[]]>, key: string): number {
-  return list.findIndex((row) => row[0] === key) + 1;
-}
-
-export const slugify = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-export function reference(p: RawProperty): string {
-  const rank = PROPERTIES.filter((q) => q.agency === p.agency && q.n <= p.n).length;
-  return `${REF_PREFIX[p.agency]}-${pad(rank, 4)}`;
-}
 
 export const isVisible = (p: RawProperty) =>
   (p.status === "published" || p.status === "reserved") && p.confirmedDaysAgo <= HIDDEN_AFTER_DAYS;
