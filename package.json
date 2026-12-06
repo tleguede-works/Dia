@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:coverage": "vitest run --coverage",
+    "duplication": "jscpd --threshold 3 --min-tokens 50 --min-lines 5 --ignore \"**/*.test.*,**/.next/**,**/node_modules/**,**/types.ts\" src"
   },
   "dependencies": {
     "@emotion/cache": "^11",
@@ -39,9 +41,11 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "^16",
     "eslint-plugin-boundaries": "^7",
+    "jscpd": "^5.4.3",
     "prettier": "^3",
     "supabase": "^3",
     "typescript": "~5.9",

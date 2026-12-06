@@ -67,10 +67,44 @@ Si un script du `package.json` porte un autre nom, mets ce tableau à jour.
 - Écrire un secret dans le dépôt : utiliser `.env.local`, à partir de `.env.example`.
 - Lorem ipsum, ou des états de démonstration affichés dans le contenu réel d'un écran.
 
-## Définition de « terminé » pour une tâche
+## Définition de terminé pour une tâche
 
 1. Le lint passe, frontières des modules comprises, ainsi que `tsc --noEmit` et les tests concernés.
 2. La revue Rule Smith est passée et le commit cite l'ID de la tâche (ex. `T-41: …`).
 3. Un écran est vérifié à 360 px et à 1280 px, et chacun de ses états de l'inventaire est atteignable avec les données fictives.
 4. Les critères d'acceptation de ses exigences (section K du référentiel) sont couverts par un test dès que la fonctionnalité est branchée (E7).
 5. Une ligne est ajoutée dans `docs/journal.md`.
+
+## Index des règles
+
+| Fichier | Sujet |
+|---|---|
+| `architecture.md` | architecture |
+| `accessibility.md` | accessibility |
+| `code-review.md` | code review |
+| `coding-standards.md` | coding standards |
+| `data-and-state.md` | data and state |
+| `dependency-security.md` | dependency security |
+| `design-system.md` | design system |
+| `errors-and-loading-states.md` | errors and loading states |
+| `external-system-contracts.md` | external system contracts |
+| `forms.md` | forms |
+| `git-workflow.md` | git workflow |
+| `i18n.md` | internationalisation |
+| `performance.md` | performance |
+| `quality-gates.md` | quality gates |
+| `security.md` | security |
+| `testing.md` | testing |
+| `ui-components.md` | ui components |
+| `workflow.md` | workflow |
+
+<!-- rulesmith:start -->
+## Project rules
+
+This project carries a rule set. Follow these steps:
+
+1. Run `rulesmith status --json` and read the `next` field. Follow it; never infer the next step from the conversation.
+2. Read the rule file that governs the area you are about to change: `rulesmith where <area>`.
+3. Commit only through `git commit`; the Git hooks run `rulesmith check --staged`. Never pass `--no-verify`.
+4. When the gate stops a commit (exit 4), run the rules-reviewer on the staged diff: `rulesmith review context --staged`, then `rulesmith review submit --staged`.
+<!-- rulesmith:end -->

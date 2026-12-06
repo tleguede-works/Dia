@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "head": "d79cbf15c87b588fb1570189e6882f883d0a8246",
+  "fingerprint": "sha256:67715150c19e4ef61fadaa8b27bf6c609043732cab159846b2a6b7207a8ba672",
+  "monorepo": {
+    "tool": "none",
+    "globs": []
+  },
+  "modules": [
+    {
+      "name": "app",
+      "path": ".",
+      "stack": "node",
+      "package_manager": "npm",
+      "manifests": [
+        "package.json"
+      ],
+      "commands": {
+        "build": "npm run build",
+        "lint": "npm run lint",
+        "typecheck": "npm run typecheck",
+        "test": "npm test"
+      }
+    }
+  ],
+  "languages": {
+    "js": 1,
+    "ts": 31,
+    "mjs": 1,
+    "tsx": 3
+  },
+  "top_dirs": [
+    {
+      "path": "design",
+      "files": 133
+    },
+    {
+      "path": "src",
+      "files": 32
+    },
+    {
+      "path": ".",
+      "files": 13
+    },
+    {
+      "path": "docs",
+      "files": 6
+    },
+    {
+      "path": "public",
+      "files": 5
+    },
+    {
+      "path": "supabase",
+      "files": 2
+    }
+  ],
+  "file_count": 191
+}

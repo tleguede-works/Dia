@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "Q1",
+      "domain": "quality-gates",
+      "text": "Couverture ≥ 80 % mesurée sur la logique (modules data/actions, lib, server, i18n, theme) et non sur les écrans ni les composants visuels (couverts par Playwright) : valides-tu ce périmètre ?",
+      "recommended": "oui",
+      "options": [
+        "oui",
+        "inclure aussi les composants DIA"
+      ],
+      "status": "answered",
+      "asked_at": "2026-12-06T03:34:17.934Z",
+      "answer": "oui",
+      "by": "Legrand",
+      "answered_at": "2026-12-06T06:37:39.531Z",
+      "decision": "D-001"
+    },
+    {
+      "id": "Q2",
+      "domain": "quality-gates",
+      "text": "Duplication ≤ 3 % avec jscpd (50 jetons, 5 lignes), hors tests et types générés : valides-tu le seuil et le détecteur ?",
+      "recommended": "oui",
+      "options": [
+        "oui",
+        "autre seuil"
+      ],
+      "status": "answered",
+      "asked_at": "2026-12-06T03:34:18.094Z",
+      "answer": "oui",
+      "by": "Legrand",
+      "answered_at": "2026-12-06T06:37:46.653Z",
+      "decision": "D-002"
+    },
+    {
+      "id": "Q3",
+      "domain": "architecture",
+      "text": "Taille de fichier : avertissement à 200 lignes, blocage à 300 lignes dans src/ : valides-tu ?",
+      "recommended": "oui",
+      "options": [
+        "oui",
+        "autres seuils"
+      ],
+      "status": "answered",
+      "asked_at": "2026-12-06T03:34:18.272Z",
+      "answer": "oui",
+      "by": "Legrand",
+      "answered_at": "2026-12-06T06:37:51.856Z",
+      "decision": "D-003"
+    },
+    {
+      "id": "Q4",
+      "domain": "quality-gates",
+      "text": "Le gate de couverture reste 'absent' jusqu'au premier fichier de logique testé (T-27), car il échoue à 0 % sur le squelette. Acceptable ?",
+      "recommended": "oui",
+      "options": [
+        "oui",
+        "le rendre bloquant dès maintenant"
+      ],
+      "status": "answered",
+      "asked_at": "2026-12-06T03:34:18.408Z",
+      "answer": "oui",
+      "by": "Legrand",
+      "answered_at": "2026-12-06T06:37:57.098Z",
+      "decision": "D-004"
+    }
+  ],
+  "domains": {
+    "workflow": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "git-workflow": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "quality-gates": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "code-review": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "coding-standards": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "security": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "data-and-state": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "errors-and-loading-states": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "forms": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "ui-components": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "accessibility": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "testing": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "dependency-security": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "performance": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "i18n": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "design-system": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "external-system-contracts": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    },
+    "architecture": {
+      "status": "covered",
+      "reason": "règles projet écrites"
+    }
+  },
+  "counters": {
+    "question": 4,
+    "decision": 4
+  }
+}

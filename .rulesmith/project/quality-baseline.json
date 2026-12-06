@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "measured_at": "2026-12-05T20:35:53.038Z",
+  "head": "d79cbf15c87b588fb1570189e6882f883d0a8246",
+  "tool_versions": {
+    "node": "22.23.5",
+    "git": "2.43.0"
+  },
+  "mode": "greenfield",
+  "has_source": true,
+  "gates": [
+    {
+      "module": "app",
+      "id": "build",
+      "command": "npm run build",
+      "status": "green",
+      "exit_code": 0,
+      "duration_ms": 3240,
+      "output_tail": "  └ ◐ /sites/[site]\n\n\nƒ Proxy (Middleware)\n\n○  (Static)             prerendered as static content\n◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\nƒ  (Dynamic)            server-rendered on demand"
+    },
+    {
+      "module": "app",
+      "id": "lint",
+      "command": "npm run lint",
+      "status": "green",
+      "exit_code": 0,
+      "duration_ms": 1693,
+      "output_tail": "> dia@0.1.0 lint\n> eslint ."
+    },
+    {
+      "module": "app",
+      "id": "typecheck",
+      "command": "npx tsc --noEmit",
+      "status": "green",
+      "exit_code": 0,
+      "duration_ms": 2152,
+      "output_tail": ""
+    },
+    {
+      "module": "app",
+      "id": "test",
+      "command": "npm test",
+      "status": "green",
+      "exit_code": 0,
+      "duration_ms": 459,
+      "output_tail": "\nNo test files found, exiting with code 0\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\ninclude: src/**/*.test.{ts,tsx}\nexclude:  **/node_modules/**, **/.git/**"
+    }
+  ],
+  "indicators": [],
+  "summary": {
+    "green": 4,
+    "red": 0,
+    "absent": 0
+  }
+}

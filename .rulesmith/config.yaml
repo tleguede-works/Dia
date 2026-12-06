@@ -1,0 +1,15 @@
+# Written by rulesmith init. A change to the commands is the owner's (rulesmith init --confirm).
+schema_version: 1
+project: DIA
+language: en
+profile: owned
+tool: claude-code
+confirmed: true
+modules:
+  - name: app
+    path: .
+    commands:
+      build: npm run build
+      lint: npm run lint
+      typecheck: npx tsc --noEmit
+      test: npm test

@@ -1,0 +1,25 @@
+{
+  "approved_at": "2026-12-06T06:38:06.143Z",
+  "approved_by": "Legrand",
+  "files": {
+    "AGENTS.md": "sha256:f8ffc4e67ae1c03aba890af77a6f65ead3dfbe35942879d385612c7390100c17",
+    ".rulesmith/rules/accessibility.md": "sha256:04f066fbe2d0af00708ecc87cbd61142a2ce9c2323fb11e825584fd651edcb73",
+    ".rulesmith/rules/architecture.md": "sha256:7c7387c2339dd594c8c6d6dd19ddbb2a04f2ebd361d4a0199439e665345669fa",
+    ".rulesmith/rules/code-review.md": "sha256:49c7c92fcbb728528d5153c41a7e8e17ac2f362c47caf56aa26bba7eea5c3b71",
+    ".rulesmith/rules/coding-standards.md": "sha256:d62374f44685ca86f90dd4b855f16ad306406bc87a224980fdb225ac3d5cf5fa",
+    ".rulesmith/rules/data-and-state.md": "sha256:1d6b363795cb350bd07e6fefbbc24ae6a923740fd5065600ff6491a9b84fb777",
+    ".rulesmith/rules/dependency-security.md": "sha256:54f88e5de2f60f556711965dad0a7a7f2100e92aabe250ab40e5aee491419161",
+    ".rulesmith/rules/design-system.md": "sha256:3e19b14c7d34fa5bb55b77c39f06037efeeba85e68983ce48f9d3d4b2f0cc70a",
+    ".rulesmith/rules/errors-and-loading-states.md": "sha256:79d57daefdedbc2facc852dcd90e2a49ebc5369f089ec225cf7f50e976539f5a",
+    ".rulesmith/rules/external-system-contracts.md": "sha256:ee5325fba318ee789e7914db17da1acc72b1bce50d0faa6ed22ccd3cc03fa0b0",
+    ".rulesmith/rules/forms.md": "sha256:8ea61c68007be2be2a9fff25a0ad314e61a7b5126cdee2db3060dc8ab0ed4279",
+    ".rulesmith/rules/git-workflow.md": "sha256:2c425710784c53c5112f9de9eeca2512573502a90dd4a263ada0e5c5a85d5b9d",
+    ".rulesmith/rules/i18n.md": "sha256:062931e97081ff9a8063a6e4dc4794e66eddcf2aa99f8db3918501666a746fc7",
+    ".rulesmith/rules/performance.md": "sha256:9e9a61cca69850634c2f7b041d6ee03b195a242934a12ed8dafb4714decde3ca",
+    ".rulesmith/rules/quality-gates.md": "sha256:5388f31b86e625d557ec4794d799c25db459459a2c2646699ddc866ba05b41d7",
+    ".rulesmith/rules/security.md": "sha256:f40212fa647105c0eeed80cbbd6af3cf16d78722a946bdb988c408654873bf67",
+    ".rulesmith/rules/testing.md": "sha256:5e3a925b98e608f3c87e5b487d42845c4cb87975d3b2207ced0ae6486523d0bb",
+    ".rulesmith/rules/ui-components.md": "sha256:d71c60611cbe53492859a7561e35875ab2e96e64b89fcc86e5e8e4676f81251e",
+    ".rulesmith/rules/workflow.md": "sha256:dd43592deca9bae8c36f5ed44e1515e404144b4d7d5ae926928e155a9b0cfe12"
+  }
+}
