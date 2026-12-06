@@ -129,6 +129,7 @@ export const siteTexts = {
       conflict: "Ce bien n'accepte plus de demande de visite. Posez plutôt une question.",
       notFound: "Ce bien n'est plus proposé.",
       unknown: "L'envoi a échoué. Votre saisie est conservée : réessayez.",
+      unauthorized: "L'envoi a échoué. Votre saisie est conservée : réessayez.",
     },
     sent: {
       questionTitle: "Votre question est envoyée",

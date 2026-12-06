@@ -1,7 +1,8 @@
 // Type d'erreur normalisé : seul type d'erreur qui franchit la frontière des modules vers l'interface
 // (errors-and-loading-states.md §The Normalized Error Type). Produit à un seul endroit par flux.
 
-export type AppErrorKind = "validation" | "notFound" | "rateLimited" | "conflict" | "unknown";
+export type AppErrorKind =
+  "validation" | "unauthorized" | "notFound" | "rateLimited" | "conflict" | "unknown";
 
 export type AppError = {
   kind: AppErrorKind;

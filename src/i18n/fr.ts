@@ -1,7 +1,11 @@
+import { boTexts } from "./backoffice";
+import { labels } from "./labels";
 import { siteTexts } from "./site";
 
 export const fr = {
   site: siteTexts,
+  bo: boTexts,
+  labels,
   common: {
     close: "Fermer",
     notProvided: "Non renseigné",
