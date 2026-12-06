@@ -62,7 +62,7 @@ Avant de créer un format, un schéma, une constante, un libellé ou une variant
 
 ## File Size and Responsibility
 - La responsabilité compte plus que le nombre de lignes : un fichier de 250 lignes à une seule responsabilité est correct, cinq petits fichiers aux préoccupations mêlées ne le sont pas. Question de décision : si je change X, Y doit-il changer aussi ? Sinon, sépare.
-- Au-delà de 300 lignes, un fichier de `src/` se découpe (gate `file-size`, avertissement à 200 lignes).
+- Au-delà de 300 lignes, un fichier de `src/` se découpe (gate `file-size`, avertissement à 200 lignes). Exception : `src/lib/supabase/types.ts`, généré par la CLI Supabase, n'est pas découpé ; le glob des gates l'exclut (il n'a pas de syntaxe d'exclusion), donc tout nouveau sous-dossier de `src/lib/` s'ajoute à ce glob.
 - Un écran reste fin : disposition, composition et en-tête ; la logique va dans un module.
 - Sépare l'accès aux données et la présentation : jamais les deux dans le même fichier.
 - N'extrais qu'à la troisième occurrence, ou à la deuxième quand les deux copies ne divergeront pas ; une extraction se place dans le module qui l'utilise, `src/lib/` seulement si plusieurs modules s'en servent.
@@ -95,11 +95,11 @@ gates:
     forbid: 'SUPABASE_SECRET_KEY'
   - id: file-size-warning
     rule: architecture.md §File Size and Responsibility
-    on: "src/**/*.{ts,tsx}"
+    on: "src/{app,components,i18n,modules,server,theme}/**/*.{ts,tsx},src/proxy.ts,src/lib/*.{ts,tsx},src/lib/format/**/*.{ts,tsx},src/lib/supabase/{browser,server}.ts"
     max-lines: 200
     severity: warn
   - id: file-size
     rule: architecture.md §File Size and Responsibility
-    on: "src/**/*.{ts,tsx}"
+    on: "src/{app,components,i18n,modules,server,theme}/**/*.{ts,tsx},src/proxy.ts,src/lib/*.{ts,tsx},src/lib/format/**/*.{ts,tsx},src/lib/supabase/{browser,server}.ts"
     max-lines: 300
 ```

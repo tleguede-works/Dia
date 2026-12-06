@@ -1,10 +1,10 @@
 {
-  "approved_at": "2026-12-06T06:38:06.143Z",
+  "approved_at": "2026-12-06T11:45:37.829Z",
   "approved_by": "Legrand",
   "files": {
     "AGENTS.md": "sha256:f8ffc4e67ae1c03aba890af77a6f65ead3dfbe35942879d385612c7390100c17",
     ".rulesmith/rules/accessibility.md": "sha256:04f066fbe2d0af00708ecc87cbd61142a2ce9c2323fb11e825584fd651edcb73",
-    ".rulesmith/rules/architecture.md": "sha256:7c7387c2339dd594c8c6d6dd19ddbb2a04f2ebd361d4a0199439e665345669fa",
+    ".rulesmith/rules/architecture.md": "sha256:9c453d81cabc9a4d5a7a7a2efa51e252bbf4b756a1d60bf555ec34d24e2d95ee",
     ".rulesmith/rules/code-review.md": "sha256:49c7c92fcbb728528d5153c41a7e8e17ac2f362c47caf56aa26bba7eea5c3b71",
     ".rulesmith/rules/coding-standards.md": "sha256:d62374f44685ca86f90dd4b855f16ad306406bc87a224980fdb225ac3d5cf5fa",
     ".rulesmith/rules/data-and-state.md": "sha256:1d6b363795cb350bd07e6fefbbc24ae6a923740fd5065600ff6491a9b84fb777",
