@@ -1,8 +1,9 @@
 {
-  "approved_at": "2026-12-06T11:45:37.829Z",
-  "approved_by": "Legrand",
+  "approved_at": "2026-12-07T15:25:06.852Z",
+  "approved_by": "Thibaut",
   "files": {
     "AGENTS.md": "sha256:f8ffc4e67ae1c03aba890af77a6f65ead3dfbe35942879d385612c7390100c17",
+    "config.yaml#exceptions": "sha256:04d4c2182aca6638b91f35ebdb15050a417b355b26efbe05cba6c2f18820bf66",
     ".rulesmith/rules/accessibility.md": "sha256:04f066fbe2d0af00708ecc87cbd61142a2ce9c2323fb11e825584fd651edcb73",
     ".rulesmith/rules/architecture.md": "sha256:9c453d81cabc9a4d5a7a7a2efa51e252bbf4b756a1d60bf555ec34d24e2d95ee",
     ".rulesmith/rules/code-review.md": "sha256:49c7c92fcbb728528d5153c41a7e8e17ac2f362c47caf56aa26bba7eea5c3b71",

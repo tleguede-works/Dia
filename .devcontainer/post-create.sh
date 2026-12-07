@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-RULESMITH_VERSION="0.1.2-dev.7"
+RULESMITH_VERSION="latest"
 
 # Le token n'est jamais écrit dans un fichier ni passé en argument : il reste
 # dans l'environnement de la commande npm. Le .npmrc du dépôt ne contient que
@@ -40,11 +40,7 @@ if command -v rulesmith >/dev/null 2>&1; then
   mkdir -p .rulesmith/local
   command -v rulesmith > .rulesmith/local/cli
   rulesmith hook install
-  # doctor vérifie l'agent du tool configuré (claude-code) ; l'agent OpenCode
-  # utilisé ici vit dans .opencode/agents/. Ce contrôle reste donc rouge.
-  if ! rulesmith doctor; then
-    echo "rulesmith doctor : l'agent Claude Code n'est pas installé ; l'agent OpenCode est dans .opencode/agents/." >&2
-  fi
+  rulesmith doctor
 fi
 
 if [ ! -f .env.local ]; then

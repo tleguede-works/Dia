@@ -86,8 +86,8 @@ Les tâches VS Code reprennent ces commandes (`dev`, `db:start`, `db:reset`, `db
 
 ## Rule Smith et GitHub Packages
 
-Le paquet `@tleguede-works/rulesmith` est privé. Le Dev Container l'installe globalement à
-la version `0.1.2-dev.7`, puis installe les hooks Git :
+Le paquet `@tleguede-works/rulesmith` est privé. Le Dev Container installe la version
+`latest` (actuellement la 0.2.0), puis installe les hooks Git :
 
 ```bash
 rulesmith hook install
@@ -104,12 +104,14 @@ Il n'est jamais écrit dans le dépôt, ni dans `~/.npmrc`, ni dans un argument 
 Le `.npmrc` du projet contient seulement la référence `${GITHUB_TOKEN}`. `npm install -g`
 ignore le `.npmrc` du projet : l'installation utilise donc `--userconfig="$PWD/.npmrc"`.
 
-`rulesmith doctor` affiche un contrôle rouge « the reviewer agent is not installed » :
-il vérifie l'agent du tool configuré (`.rulesmith/config.yaml`, `tool: claude-code`).
-L'agent utilisé ici est celui d'OpenCode, `.opencode/agents/rules-reviewer.md` ; il est
-bien installé. Pour un `doctor` entièrement vert, lancer `rulesmith sync --tool claude-code`
-(fichiers `.claude/` générés, non commités car `.claude/settings.json` contient un chemin
-absolu propre à la machine).
+`.rulesmith/config.yaml` cible OpenCode (`tool: opencode`) : `doctor` vérifie l'agent, la
+commande, le plugin et le câblage OpenCode. La 0.2.0 inclut le bloc d'exceptions dans le
+lock d'approbation ; un lock créé par une version antérieure est donc `changed` et demande
+une ré-approbation unique :
+
+```bash
+rulesmith approve --by "<nom>"
+```
 
 Si l'installation échoue, vérifier que le token a accès au paquet (permission
 `read:packages`, accès au dépôt privé si nécessaire), puis relancer :
@@ -117,7 +119,7 @@ Si l'installation échoue, vérifier que le token a accès au paquet (permission
 ```bash
 GITHUB_TOKEN="$(gh auth token)" \
   npm install --global --userconfig="$PWD/.npmrc" \
-  @tleguede-works/rulesmith@0.1.2-dev.7
+  @tleguede-works/rulesmith@latest
 rulesmith hook install
 ```
 
@@ -143,7 +145,7 @@ Après une modification du jeu de règles, régénérer ces fichiers avec
 | OpenCode | 2.4.5 |
 | GitHub CLI | feature `github-cli` |
 | Playwright Chromium | version de `@playwright/test` du projet |
-| Rule Smith | 0.1.2-dev.7, paquet GitHub Packages |
+| Rule Smith | `latest` (0.2.0), paquet GitHub Packages |
 | Dépendances npm | `npm ci` depuis `package-lock.json` |
 
 ## Dépannage
