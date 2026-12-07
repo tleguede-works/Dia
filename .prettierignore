@@ -5,6 +5,7 @@ package-lock.json
 coverage
 docs
 .rulesmith
+.opencode
 supabase
 AGENTS.md
 CLAUDE.md

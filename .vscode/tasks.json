@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "db:start",
+      "type": "shell",
+      "command": "supabase start",
+      "problemMatcher": []
+    },
+    {
+      "label": "db:reset",
+      "type": "shell",
+      "command": "supabase db reset",
+      "problemMatcher": []
+    },
+    {
+      "label": "db:test",
+      "type": "shell",
+      "command": "supabase test db",
+      "problemMatcher": []
+    },
+    {
+      "label": "test:e2e",
+      "type": "shell",
+      "command": "npx playwright test --trace off",
+      "problemMatcher": []
+    },
+    {
+      "label": "checks",
+      "type": "shell",
+      "command": "npm run lint && npx tsc --noEmit && npm test",
+      "problemMatcher": []
+    }
+  ]
+}
