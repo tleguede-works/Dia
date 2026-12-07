@@ -47,6 +47,9 @@ export type AgencySettingsView = {
   visitBookingMode: "contact_only" | "on_request" | "slots";
   defaultVisitFee: number;
   responseDelayHours: number;
+  minPhotos: number;
+  maxFeatured: number;
+  timezone: string;
   legalTexts: { kind: "legal_notice" | "privacy" | "terms"; body: string }[];
 };
 

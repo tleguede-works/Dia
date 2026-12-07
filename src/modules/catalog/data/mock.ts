@@ -1,6 +1,8 @@
 import { getSeed } from "@/lib/demo/seed";
+import { propertyId } from "@/lib/demo/ids";
 import { isHiddenSince, isStaleSince } from "@/lib/freshness";
 import { scopeOf } from "@/lib/permissions";
+import { PROPERTIES } from "@/server/public/fixtures-properties";
 import type { Tables } from "@/lib/supabase/types";
 import type { Ctx } from "@/modules/platform";
 import type { PropertyDetailView, PropertyListItem } from "../types";
@@ -25,6 +27,7 @@ function view(ctx: Ctx, p: Tables<"property">): PropertyListItem {
     period: p.period,
     typeName: catalog.types.find((t) => t.id === p.property_type_id)?.name ?? "",
     neighborhoodName: catalog.neighborhoods.find((n) => n.id === p.neighborhood_id)?.name ?? "",
+    agentId: p.agent_id,
     agentName: agentProfile?.full_name ?? null,
     photo: null,
     isFeatured: Boolean(p.featured_until && p.featured_until.slice(0, 10) >= today && !stale),
@@ -43,8 +46,13 @@ const confirmable = (ctx: Ctx, p: Tables<"property">) =>
 
 export const mockCatalog: CatalogData = {
   async listProperties(ctx, filters) {
+    const q = filters.q?.trim().toLowerCase();
     const all = mine(ctx)
       .filter((p) => !filters.status || p.status === filters.status)
+      .filter(
+        (p) =>
+          !q || (p.title ?? "").toLowerCase().includes(q) || p.reference.toLowerCase().includes(q),
+      )
       .sort(
         (a, b) =>
           Date.parse(b.updated_at) - Date.parse(a.updated_at) ||
@@ -65,6 +73,7 @@ export const mockCatalog: CatalogData = {
     const location = seed.privateLocations.find((l) => l.property_id === p.id);
     const scope = scopeOf(ctx.role, "property.exact_address");
     const allowed = scope === "all" || (scope === "own" && p.agent_id === ctx.memberId);
+    const raw = PROPERTIES.find((x) => propertyId(x) === p.id);
     const detail: PropertyDetailView = {
       ...view(ctx, p),
       description: p.description,
@@ -72,12 +81,16 @@ export const mockCatalog: CatalogData = {
       depositMonths: p.deposit_months,
       landmark: p.landmark_text,
       featuredUntil: p.featured_until,
-      photoCount: 0,
+      photoCount: raw?.photos ?? 0,
       exactAddress:
         allowed && location?.address_text
           ? { address: location.address_text, accessNotes: location.access_notes }
           : null,
       features: [],
+      typeId: p.property_type_id ?? "",
+      neighborhoodId: p.neighborhood_id ?? "",
+      featureIds: [],
+      stats: { views: 0, inquiries: 0, whatsappClicks: 0 },
     };
     return detail;
   },

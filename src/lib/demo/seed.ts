@@ -30,6 +30,10 @@ export const ROLE_IDS = { manager: uid(12, 1), secretary: uid(12, 2), agent: uid
 
 const iso = (days: number) => new Date(Date.now() - days * DAY_MS).toISOString();
 
+// Les deux agences partagent les mêmes `base_key` : l'identifiant encode l'agence pour rester unique.
+const scopedId = (id: string, agencyIndex: number) =>
+  id.slice(0, -2) + (agencyIndex * 16 + Number(id.slice(-2))).toString(16).padStart(2, "0");
+
 export type Seed = ReturnType<typeof buildSeed>;
 let cached: Seed | undefined;
 
@@ -135,7 +139,7 @@ function buildSeed() {
 
   const catalog = AGENCIES.flatMap(({ agency }, a) => ({
     types: TYPES.map(([key, name, icon], i): Tables<"property_type"> => ({
-      id: `${typeId(key)}`.replace(/.$/, String(a)),
+      id: scopedId(typeId(key), a),
       agency_id: agency.id,
       name,
       icon,
@@ -145,7 +149,7 @@ function buildSeed() {
       ...stamp,
     })),
     neighborhoods: NEIGHBORHOODS.map(([slug, name], i): Tables<"neighborhood"> => ({
-      id: nbId(slug).replace(/.$/, String(a)),
+      id: scopedId(nbId(slug), a),
       agency_id: agency.id,
       city_id: CITY.id,
       name,
@@ -156,7 +160,7 @@ function buildSeed() {
     })),
     features: FEATURES.map(
       ([key, name, icon, valueType, unit, category], i): Tables<"feature"> => ({
-        id: featureId(key).replace(/.$/, String(a)),
+        id: scopedId(featureId(key), a),
         agency_id: agency.id,
         name,
         icon,
@@ -178,44 +182,47 @@ function buildSeed() {
       : [3, 5, 8, 11, 12].includes(n)
         ? MEMBER_MANAGER_A
         : null;
-  const properties: Tables<"property">[] = PROPERTIES.map((p) => ({
-    id: propertyId(p),
-    agency_id: p.agency,
-    agent_id: p.agency === AGENCY_HABITAT ? agentOf(p.n) : null,
-    reference: reference(p),
-    slug: slugify(p.title),
-    title: p.title,
-    transaction: p.transaction,
-    status: p.status,
-    property_type_id: typeId(p.type),
-    neighborhood_id: nbId(p.neighborhood),
-    city_id: CITY.id,
-    price: p.price,
-    period: p.period,
-    price_monthly_equiv:
-      p.transaction === "rent" && p.price
-        ? p.period === "year"
-          ? Math.round(p.price / 12)
-          : p.price
-        : null,
-    description: p.description,
-    advance_months: p.transaction === "rent" ? 2 : null,
-    deposit_months: p.transaction === "rent" ? 2 : null,
-    commission_kind: "none",
-    commission_value: null,
-    commission_note: null,
-    visit_fee: null,
-    landmark_text: "Près d'un repère fictif",
-    featured_until: p.featuredDays === null ? null : iso(-p.featuredDays),
-    published_at: p.publishedDaysAgo === null ? null : iso(p.publishedDaysAgo),
-    availability_confirmed_at: p.status === "draft" ? null : iso(p.confirmedDaysAgo),
-    archived_at: p.status === "archived" ? iso(3) : null,
-    freshness_notified_at: null,
-    hidden_notified_at: null,
-    created_by_user_id: USER_MANAGER,
-    created_at: iso(70),
-    updated_at: iso(1),
-  }));
+  const properties: Tables<"property">[] = PROPERTIES.map((p) => {
+    const agencyIndex = AGENCIES.findIndex(({ agency }) => agency.id === p.agency);
+    return {
+      id: propertyId(p),
+      agency_id: p.agency,
+      agent_id: p.agency === AGENCY_HABITAT ? agentOf(p.n) : null,
+      reference: reference(p),
+      slug: slugify(p.title),
+      title: p.title,
+      transaction: p.transaction,
+      status: p.status,
+      property_type_id: scopedId(typeId(p.type), agencyIndex),
+      neighborhood_id: scopedId(nbId(p.neighborhood), agencyIndex),
+      city_id: CITY.id,
+      price: p.price,
+      period: p.period,
+      price_monthly_equiv:
+        p.transaction === "rent" && p.price
+          ? p.period === "year"
+            ? Math.round(p.price / 12)
+            : p.price
+          : null,
+      description: p.description,
+      advance_months: p.transaction === "rent" ? 2 : null,
+      deposit_months: p.transaction === "rent" ? 2 : null,
+      commission_kind: "none",
+      commission_value: null,
+      commission_note: null,
+      visit_fee: null,
+      landmark_text: "Près d'un repère fictif",
+      featured_until: p.featuredDays === null ? null : iso(-p.featuredDays),
+      published_at: p.publishedDaysAgo === null ? null : iso(p.publishedDaysAgo),
+      availability_confirmed_at: p.status === "draft" ? null : iso(p.confirmedDaysAgo),
+      archived_at: p.status === "archived" ? iso(3) : null,
+      freshness_notified_at: null,
+      hidden_notified_at: null,
+      created_by_user_id: USER_MANAGER,
+      created_at: iso(70),
+      updated_at: iso(1),
+    };
+  });
   const privateLocations: Tables<"property_private_location">[] = PROPERTIES.map((p) => ({
     property_id: propertyId(p),
     agency_id: p.agency,

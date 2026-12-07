@@ -17,7 +17,8 @@ export type PropertyCardProps = {
   title: string;
   district: string;
   city?: string;
-  price: number;
+  /** Un bien en brouillon peut n'avoir aucun prix : le texte « Prix à définir » le dit. */
+  price: number | null;
   /** « / mois » ou « / an » pour une location ; absent pour une vente. */
   per?: Extract<PricePeriod, "month" | "year">;
   beds?: number;
@@ -136,7 +137,9 @@ export function PropertyCard({
         {tag && <Tag>{tag}</Tag>}
       </PhotoBox>
       <Body>
-        <Price>{formatPrice(price, per ?? "once")}</Price>
+        <Price>
+          {price === null ? fr.property.priceMissing : formatPrice(price, per ?? "once")}
+        </Price>
         <Title>{title}</Title>
         <Place>{city ? `${district}, ${city}` : district}</Place>
         {facts.length > 0 && (

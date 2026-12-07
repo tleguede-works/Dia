@@ -132,6 +132,9 @@ export const mockPlatform: PlatformData = {
       visitBookingMode: settings.visit_booking_mode,
       defaultVisitFee: settings.default_visit_fee,
       responseDelayHours: settings.response_delay_hours,
+      minPhotos: settings.min_photos,
+      maxFeatured: settings.max_featured,
+      timezone: settings.timezone,
       legalTexts: seed.legalTexts
         .filter((l) => l.agency_id === agency.id)
         .map((l) => ({ kind: l.kind, body: l.body })),

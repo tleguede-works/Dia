@@ -19,6 +19,7 @@ export const fr = {
     baths: (n: number) => (n === 1 ? "1 salle de bain" : `${n} salles de bain`),
     photoCount: (n: number) => (n === 1 ? "Voir la photo" : `Voir les ${n} photos`),
     photoOf: (n: number, total: number) => `Photo ${n} sur ${total}`,
+    priceMissing: "Prix à définir",
   },
   nav: {
     main: "Navigation principale",

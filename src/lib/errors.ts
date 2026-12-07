@@ -2,7 +2,7 @@
 // (errors-and-loading-states.md §The Normalized Error Type). Produit à un seul endroit par flux.
 
 export type AppErrorKind =
-  "validation" | "unauthorized" | "notFound" | "rateLimited" | "conflict" | "unknown";
+  "validation" | "unauthorized" | "forbidden" | "notFound" | "rateLimited" | "conflict" | "unknown";
 
 export type AppError = {
   kind: AppErrorKind;

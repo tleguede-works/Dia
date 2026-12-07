@@ -5,6 +5,10 @@ import type { Database } from "./supabase/types";
 type PropertyStatus = Database["public"]["Enums"]["property_status"];
 
 export const PROPERTY_STATUS = {
+  draft: "draft",
   published: "published",
   reserved: "reserved",
+  rented: "rented",
+  sold: "sold",
+  archived: "archived",
 } as const satisfies Record<string, PropertyStatus>;

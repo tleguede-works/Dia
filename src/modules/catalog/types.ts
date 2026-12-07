@@ -12,6 +12,7 @@ export type PropertyListItem = {
   period: "month" | "year" | "once" | null;
   typeName: string;
   neighborhoodName: string;
+  agentId: string | null;
   agentName: string | null;
   photo: string | null;
   isFeatured: boolean;
@@ -31,9 +32,15 @@ export type PropertyDetailView = PropertyListItem & {
   /** Adresse exacte : absente sans `property.exact_address` (TRA-03). */
   exactAddress: { address: string; accessNotes: string | null } | null;
   features: { name: string; value: string }[];
+  /** Valeurs de l'assistant B-13 ; aucune caractéristique n'est encore liée dans le seed. */
+  typeId: string;
+  neighborhoodId: string;
+  featureIds: string[];
+  /** Compteurs des 30 derniers jours (TRA-07) ; nuls dans le seed, affichés à zéro. */
+  stats: { views: number; inquiries: number; whatsappClicks: number };
 };
 
-export type PropertyFilters = { status?: Status; page?: number };
+export type PropertyFilters = { status?: Status; page?: number; q?: string };
 
 export type TypeItem = {
   id: string;
