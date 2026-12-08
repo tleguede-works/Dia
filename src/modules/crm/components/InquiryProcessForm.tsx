@@ -3,13 +3,11 @@
 import { useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch, type Resolver } from "react-hook-form";
-import { styled } from "@mui/material/styles";
-import { Banner } from "@/components/dia/Banner";
-import { Button, ButtonLink } from "@/components/dia/Button";
+import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { v } from "@/theme/vars";
+import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
 import { processInquiryAction } from "../actions";
 import { inquiryProcessSchema, NOTE_MAX, type InquiryProcessInput } from "../schemas";
 
@@ -21,13 +19,6 @@ export type InquiryProcessFormProps = {
 
 const text = fr.bo.inquiries.process;
 const ACTIONS = ["qualify", "refuse", "close"] as const;
-
-const Form = styled("form")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(5),
-  maxWidth: "36rem",
-  color: v("ink"),
-}));
 
 /** B-22 : qualifier, refuser ou clore une demande (F.2). */
 export function InquiryProcessForm({ agencySlug, inquiryId, backHref }: InquiryProcessFormProps) {
@@ -56,31 +47,13 @@ export function InquiryProcessForm({ agencySlug, inquiryId, backHref }: InquiryP
         }
         return;
       }
-      setFailure(
-        result.error.kind === "conflict"
-          ? text.terminal
-          : result.error.kind === "forbidden"
-            ? fr.bo.properties.actions.forbidden
-            : fr.bo.common.failure,
-      );
+      setFailure(failureMessage(result.error, fr.bo.common.forbidden, text.terminal));
     });
   });
 
   return (
-    <Form onSubmit={submit} noValidate aria-label={text.title}>
-      {notice && (
-        <Banner
-          tone="positive"
-          action={
-            <ButtonLink href={backHref} variant="secondary">
-              {fr.bo.common.back}
-            </ButtonLink>
-          }
-        >
-          {notice}
-        </Banner>
-      )}
-      {failure && <Banner tone="negative">{failure}</Banner>}
+    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+      <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <ReasonChooser
         legend={text.action}
         name="inquiry-process-action"
@@ -104,6 +77,6 @@ export function InquiryProcessForm({ agencySlug, inquiryId, backHref }: InquiryP
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>
-    </Form>
+    </CrmForm>
   );
 }

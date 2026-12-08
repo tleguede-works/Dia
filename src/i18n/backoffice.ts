@@ -1,4 +1,5 @@
 // Textes du back-office (B-01 à B-68). Vouvoiement, phrases courtes, sans point d'exclamation.
+import { contactTexts } from "./backoffice-contacts";
 import { inquiryTexts } from "./backoffice-inquiries";
 import { visitTexts } from "./backoffice-visits";
 
@@ -245,6 +246,7 @@ export const boTexts = {
   inquiries: inquiryTexts,
   visits: visitTexts,
 
+  contacts: contactTexts,
   notifications: {
     title: "Notifications",
     empty: {
@@ -274,6 +276,7 @@ export const boTexts = {
     save: "Enregistrer",
     saved: "Enregistré",
     failure: "L'opération a échoué. Vérifiez votre rôle, puis réessayez.",
+    forbidden: "Votre rôle ne permet pas cette action.",
     notConnected: "Démonstration : l'enregistrement n'est pas branché (E7).",
     emptyValue: "Non renseigné",
     back: "Retour",

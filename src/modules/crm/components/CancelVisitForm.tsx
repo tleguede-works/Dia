@@ -3,13 +3,11 @@
 import { useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
-import { styled } from "@mui/material/styles";
-import { Banner } from "@/components/dia/Banner";
-import { Button, ButtonLink } from "@/components/dia/Button";
+import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { v } from "@/theme/vars";
+import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
 import { cancelVisitAction } from "../actions";
 import {
   NOTE_MAX,
@@ -25,13 +23,6 @@ export type CancelVisitFormProps = {
 };
 
 const text = fr.bo.visits.cancel;
-
-const Form = styled("form")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(5),
-  maxWidth: "36rem",
-  color: v("ink"),
-}));
 
 /** B-29 : annuler une visite, motif obligatoire (F.3). */
 export function CancelVisitForm({ agencySlug, visitId, backHref }: CancelVisitFormProps) {
@@ -58,29 +49,13 @@ export function CancelVisitForm({ agencySlug, visitId, backHref }: CancelVisitFo
         }
         return;
       }
-      setFailure(
-        result.error.kind === "forbidden"
-          ? fr.bo.properties.actions.forbidden
-          : fr.bo.common.failure,
-      );
+      setFailure(failureMessage(result.error, fr.bo.common.forbidden));
     });
   });
 
   return (
-    <Form onSubmit={submit} noValidate aria-label={text.title}>
-      {notice && (
-        <Banner
-          tone="positive"
-          action={
-            <ButtonLink href={backHref} variant="secondary">
-              {fr.bo.common.back}
-            </ButtonLink>
-          }
-        >
-          {notice}
-        </Banner>
-      )}
-      {failure && <Banner tone="negative">{failure}</Banner>}
+    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+      <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <p>{text.text}</p>
       <ReasonChooser
         legend={text.reason}
@@ -111,6 +86,6 @@ export function CancelVisitForm({ agencySlug, visitId, backHref }: CancelVisitFo
       <Button type="submit" variant="danger" loading={pending}>
         {text.submit}
       </Button>
-    </Form>
+    </CrmForm>
   );
 }

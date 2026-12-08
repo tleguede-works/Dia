@@ -3,12 +3,10 @@
 import { useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
-import { styled } from "@mui/material/styles";
-import { Banner } from "@/components/dia/Banner";
-import { Button, ButtonLink } from "@/components/dia/Button";
+import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { fr } from "@/i18n/fr";
-import { v } from "@/theme/vars";
+import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
 import { setVisitOutcomeAction } from "../actions";
 import { VISIT_OUTCOMES, visitOutcomeSchema, type VisitOutcomeInput } from "../schemas";
 
@@ -19,13 +17,6 @@ export type VisitOutcomeFormProps = {
 };
 
 const text = fr.bo.visits.outcome;
-
-const Form = styled("form")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(5),
-  maxWidth: "36rem",
-  color: v("ink"),
-}));
 
 /** B-67 : visite effectuée ou client absent, après l'heure de la visite (F.3). */
 export function VisitOutcomeForm({ agencySlug, visitId, backHref }: VisitOutcomeFormProps) {
@@ -52,31 +43,13 @@ export function VisitOutcomeForm({ agencySlug, visitId, backHref }: VisitOutcome
         }
         return;
       }
-      setFailure(
-        result.error.kind === "conflict"
-          ? text.tooEarly
-          : result.error.kind === "forbidden"
-            ? fr.bo.properties.actions.forbidden
-            : fr.bo.common.failure,
-      );
+      setFailure(failureMessage(result.error, fr.bo.common.forbidden, text.tooEarly));
     });
   });
 
   return (
-    <Form onSubmit={submit} noValidate aria-label={text.title}>
-      {notice && (
-        <Banner
-          tone="positive"
-          action={
-            <ButtonLink href={backHref} variant="secondary">
-              {fr.bo.common.back}
-            </ButtonLink>
-          }
-        >
-          {notice}
-        </Banner>
-      )}
-      {failure && <Banner tone="negative">{failure}</Banner>}
+    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+      <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <p>{text.text}</p>
       <ReasonChooser
         legend={text.label}
@@ -99,6 +72,6 @@ export function VisitOutcomeForm({ agencySlug, visitId, backHref }: VisitOutcome
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>
-    </Form>
+    </CrmForm>
   );
 }

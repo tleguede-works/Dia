@@ -8,6 +8,7 @@ export const supabaseCrm: CrmData = {
   listVisits: () => notWired("crm.listVisits"),
   getVisit: () => notWired("crm.getVisit"),
   listContacts: () => notWired("crm.listContacts"),
+  findContactByPhone: () => notWired("crm.findContactByPhone"),
   getContact: () => notWired("crm.getContact"),
   getCounts: () => notWired("crm.getCounts"),
 };

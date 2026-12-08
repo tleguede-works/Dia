@@ -44,6 +44,12 @@ export const labels = {
   period: { morning: "Matin", afternoon: "Après-midi", any: "Indifférent" },
   transaction: { rent: "Location", sale: "Vente" },
   consent: { web_form: "Formulaire web", oral: "Oral", account: "Compte" },
+  contactEvent: {
+    note: "Note",
+    name_change: "Changement de nom",
+    stage_change: "Changement d'étape",
+    anonymized: "Anonymisation",
+  },
   cancelReason: {
     visitor_request: "Demande du visiteur",
     visitor_late: "Visiteur en retard",

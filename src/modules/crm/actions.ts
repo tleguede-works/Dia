@@ -1,10 +1,10 @@
 "use server";
 
 import { headers } from "next/headers";
-import { z } from "zod";
 import { fr } from "@/i18n/fr";
 import { platformData } from "@/modules/platform";
-import { fail, ok, type AppError, type Result } from "@/lib/errors";
+import { fail, ok, type Result } from "@/lib/errors";
+import { backOfficeContext, fieldErrors, forbidden } from "./actions-shared";
 import { addDays, todayIn } from "@/lib/format/dates";
 import { can, scopeOf } from "@/lib/permissions";
 import { siteRoutes } from "@/lib/routes";
@@ -28,12 +28,6 @@ import {
   VISIT_HORIZON_DAYS,
   type VisitRequestData,
 } from "./schemas";
-
-function fieldErrors(error: z.ZodError): AppError {
-  const fields: Record<string, string> = {};
-  for (const issue of error.issues) fields[String(issue.path[0])] ??= issue.message;
-  return { kind: "validation", fields };
-}
 
 type InquiryData = Omit<VisitRequestData, "preferredDate" | "preferredPeriod"> & {
   preferredDate: string | null;
@@ -108,14 +102,6 @@ export async function submitInquiryAction(
 }
 
 // --- Back-office (T-42) -------------------------------------------------------------------
-
-async function backOfficeContext(agencySlug: string) {
-  const session = await platformData.getSession();
-  if (!session) return null;
-  return platformData.getContext(session, agencySlug);
-}
-
-const forbidden = () => fail({ kind: "forbidden" as const });
 
 /** B-22 : qualifier, refuser ou clore une demande (F.2). */
 export async function processInquiryAction(

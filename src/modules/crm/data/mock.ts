@@ -82,7 +82,7 @@ const visits = (ctx: Ctx) =>
   getSeed().visits.filter((v) => v.agency_id === ctx.agency.id && ownVisit(ctx, v));
 const contactItem = (c: Tables<"contact">): ContactItem => ({
   id: c.id,
-  name: c.deleted_at ? "Contact anonymisé" : c.full_name,
+  name: c.deleted_at ? "Contact supprimé" : c.full_name,
   phone: c.phone_e164,
   email: c.email,
   stage: c.stage,
@@ -133,6 +133,12 @@ export const mockCrm: CrmData = {
         (c) => !q || c.full_name.toLowerCase().includes(q) || (c.phone_e164 ?? "").includes(q),
       )
       .map(contactItem);
+  },
+  async findContactByPhone(ctx, phone) {
+    const found = getSeed().contacts.find(
+      (c) => c.agency_id === ctx.agency.id && c.phone_e164 === phone && !c.deleted_at,
+    );
+    return found ? contactItem(found) : null;
   },
   async getContact(ctx, id) {
     const seed = getSeed();

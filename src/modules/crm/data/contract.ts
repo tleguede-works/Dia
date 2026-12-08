@@ -16,6 +16,8 @@ export type CrmData = {
   listVisits(ctx: Ctx, filters: VisitFilters): Promise<VisitItem[]>;
   getVisit(ctx: Ctx, id: string): Promise<VisitItem | null>;
   listContacts(ctx: Ctx, filters: ContactFilters): Promise<ContactItem[]>;
+  /** Recherche par numéro normalisé dans l'agence (dédoublonnage H.5). */
+  findContactByPhone(ctx: Ctx, phone: string): Promise<ContactItem | null>;
   getContact(ctx: Ctx, id: string): Promise<ContactDetailView | null>;
   getCounts(ctx: Ctx): Promise<CrmCounts>;
 };

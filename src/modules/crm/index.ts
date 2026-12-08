@@ -19,6 +19,12 @@ export {
   setVisitOutcomeAction,
 } from "./actions";
 export {
+  anonymizeContactAction,
+  saveContactAction,
+  updateContactStageAction,
+  type ContactSaveData,
+} from "./contact-actions";
+export {
   DAY_PERIODS,
   MESSAGE_MAX,
   VISIT_HORIZON_DAYS,
@@ -42,6 +48,15 @@ export {
   type VisitOutcomeInput,
   type VisitScheduleInput,
 } from "./schemas";
+export {
+  CONTACT_STAGES,
+  anonymizeContactSchema,
+  contactSchema,
+  contactStageSchema,
+  type AnonymizeContactInput,
+  type ContactInput,
+  type ContactStageInput,
+} from "./schemas";
 export { InquiryForm, type InquiryFormProps } from "./components/InquiryForm";
 export { InquiryProcessForm, type InquiryProcessFormProps } from "./components/InquiryProcessForm";
 export { VisitForm, type VisitFormDefaults, type VisitFormProps } from "./components/VisitForm";
@@ -54,3 +69,13 @@ export {
   VISIT_ACTIVE_STATUSES,
   VISIT_TERMINAL_STATUSES,
 } from "./status";
+export {
+  ContactForm,
+  type ContactFormDefaults,
+  type ContactFormProps,
+} from "./components/ContactForm";
+export { ContactStageForm, type ContactStageFormProps } from "./components/ContactStageForm";
+export {
+  AnonymizeContactForm,
+  type AnonymizeContactFormProps,
+} from "./components/AnonymizeContactForm";

@@ -119,3 +119,66 @@ export type InquiryProcessInput = z.input<typeof inquiryProcessSchema>;
 export type VisitScheduleInput = z.input<typeof visitScheduleSchema>;
 export type VisitCancelInput = z.input<typeof visitCancelSchema>;
 export type VisitOutcomeInput = z.input<typeof visitOutcomeSchema>;
+
+// Schémas des contacts (B-32, B-33, B-66).
+const contactText = fr.bo.contacts;
+export const CONTACT_NAME_MAX = 80;
+export const CONTACT_NOTE_MAX = 1000;
+
+export const CONTACT_STAGES = [
+  "new",
+  "visit_scheduled",
+  "visited",
+  "negotiating",
+  "won",
+  "lost",
+] as const;
+
+export const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, contactText.form.errors.name)
+    .max(CONTACT_NAME_MAX, contactText.form.errors.name),
+  // Même normalisation que les formulaires publics : « 90 00 00 00 » est accepté (H.10).
+  phone: z.string().transform((value, ctx) => {
+    const e164 = normalizePhone(value);
+    if (!e164) ctx.addIssue({ code: "custom", message: contactText.form.errors.phone });
+    return e164 ?? z.NEVER;
+  }),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(200, contactText.form.errors.email)
+    .refine(
+      (value) => value === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value),
+      contactText.form.errors.email,
+    )
+    .transform((value) => (value === "" ? null : value)),
+});
+
+/** B-33 : au moins une étape ou une note (F.5). */
+export const contactStageSchema = z
+  .object({
+    stage: z.enum(CONTACT_STAGES).optional(),
+    note: z
+      .string()
+      .trim()
+      .max(CONTACT_NOTE_MAX, contactText.stage.errors.note)
+      .optional()
+      .transform((value) => (value === undefined || value === "" ? null : value)),
+  })
+  .refine((value) => value.stage !== undefined || value.note !== null, {
+    path: ["stage"],
+    message: contactText.stage.errors.selection,
+  });
+
+/** B-66 : anonymisation irréversible, confirmation explicite (H.5). */
+export const anonymizeContactSchema = z.object({
+  confirm: z.literal(true, { error: contactText.anonymize.errors.confirm }),
+});
+
+export type ContactInput = z.input<typeof contactSchema>;
+export type ContactStageInput = z.input<typeof contactStageSchema>;
+export type AnonymizeContactInput = z.input<typeof anonymizeContactSchema>;
