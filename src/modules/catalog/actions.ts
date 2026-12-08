@@ -1,12 +1,12 @@
 "use server";
 
-import { z } from "zod";
 import { fr } from "@/i18n/fr";
-import { fail, ok, type AppError, type Result } from "@/lib/errors";
+import { fail, ok, type Result } from "@/lib/errors";
+import { contextFor, fieldErrors, forbidden } from "./actions-helpers";
 import { todayIn } from "@/lib/format/dates";
 import { can, scopeOf } from "@/lib/permissions";
 import { PROPERTY_STATUS } from "@/lib/property-status";
-import { platformData, type Ctx } from "@/modules/platform";
+import { platformData } from "@/modules/platform";
 import { catalogData } from "./data";
 import {
   archivePropertySchema,
@@ -16,20 +16,6 @@ import {
 } from "./schemas";
 
 const text = fr.bo.properties;
-
-function fieldErrors(error: z.ZodError): AppError {
-  const fields: Record<string, string> = {};
-  for (const issue of error.issues) fields[String(issue.path[0])] ??= issue.message;
-  return { kind: "validation", fields };
-}
-
-async function contextFor(agencySlug: string): Promise<Ctx | null> {
-  const session = await platformData.getSession();
-  if (!session) return null;
-  return platformData.getContext(session, agencySlug);
-}
-
-const forbidden = () => fail({ kind: "forbidden" as const });
 
 type SaveOptions = { id?: string; publish: boolean };
 

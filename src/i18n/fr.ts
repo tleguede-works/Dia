@@ -12,6 +12,8 @@ export const fr = {
     unavailable: "non disponible",
     back: "Retour",
     breadcrumb: "Fil d'Ariane",
+    yes: "Oui",
+    no: "Non",
   },
   property: {
     areaUnit: "m²",
