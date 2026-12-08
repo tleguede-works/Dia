@@ -7,7 +7,7 @@ import { Button } from "@/components/dia/Button";
 import { Select } from "@/components/dia/Select";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { updateContactStageAction } from "../contact-actions";
 import {
   CONTACT_NOTE_MAX,
@@ -60,7 +60,7 @@ export function ContactStageForm({
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <Select
         label={text.stage}
@@ -82,6 +82,6 @@ export function ContactStageForm({
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

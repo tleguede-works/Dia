@@ -8,7 +8,7 @@ import type { AppError } from "@/lib/errors";
 import { v } from "@/theme/vars";
 
 /** Formulaire du back-office : une colonne, largeur de lecture, mêmes écarts partout. */
-export const CrmForm = styled("form")(({ theme }) => ({
+export const BackOfficeForm = styled("form")(({ theme }) => ({
   display: "grid",
   gap: theme.spacing(5),
   maxWidth: "36rem",
@@ -16,7 +16,7 @@ export const CrmForm = styled("form")(({ theme }) => ({
 }));
 
 /** Deux champs côte à côte dès 720 px (jour et heure). */
-export const CrmRow = styled("div")(({ theme }) => ({
+export const BackOfficeRow = styled("div")(({ theme }) => ({
   display: "grid",
   gap: theme.spacing(4),
   gridTemplateColumns: "1fr",

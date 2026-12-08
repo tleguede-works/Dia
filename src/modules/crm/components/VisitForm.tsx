@@ -8,7 +8,12 @@ import { EmptyState } from "@/components/dia/EmptyState";
 import { Select } from "@/components/dia/Select";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { CrmForm, CrmRow, FormFeedback, failureMessage } from "./form-shell";
+import {
+  BackOfficeForm,
+  BackOfficeRow,
+  FormFeedback,
+  failureMessage,
+} from "@/components/back-office/form-shell";
 import { scheduleVisitAction } from "../actions";
 import { NOTE_MAX, visitScheduleSchema, type VisitScheduleInput } from "../schemas";
 
@@ -87,9 +92,9 @@ export function VisitForm({
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.titleCreate}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.titleCreate}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
-      <CrmRow>
+      <BackOfficeRow>
         <TextField
           label={text.date}
           type="date"
@@ -103,7 +108,7 @@ export function VisitForm({
           error={errors.time?.message}
           {...register("time")}
         />
-      </CrmRow>
+      </BackOfficeRow>
       <Select
         label={text.agent}
         options={[{ value: "", label: fr.bo.common.emptyValue }, ...agents]}
@@ -121,6 +126,6 @@ export function VisitForm({
       <Button type="submit" loading={pending}>
         {mode === "create" ? text.submitCreate : text.submitEdit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

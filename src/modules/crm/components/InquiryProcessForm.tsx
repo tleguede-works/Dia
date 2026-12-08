@@ -7,7 +7,7 @@ import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { processInquiryAction } from "../actions";
 import { inquiryProcessSchema, NOTE_MAX, type InquiryProcessInput } from "../schemas";
 
@@ -52,7 +52,7 @@ export function InquiryProcessForm({ agencySlug, inquiryId, backHref }: InquiryP
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <ReasonChooser
         legend={text.action}
@@ -77,6 +77,6 @@ export function InquiryProcessForm({ agencySlug, inquiryId, backHref }: InquiryP
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

@@ -17,7 +17,7 @@ import {
   UNIT_MAX,
   type FeatureInput,
 } from "../schemas-catalog";
-import { CatalogFeedback, CatalogForm } from "./catalog-form";
+import { FormFeedback, BackOfficeForm } from "@/components/back-office/form-shell";
 
 export type FeatureFormDefaults = {
   name: string;
@@ -72,12 +72,12 @@ export function FeatureForm({ agencySlug, mode, featureId, defaults, backHref }:
   });
 
   return (
-    <CatalogForm
+    <BackOfficeForm
       onSubmit={submit}
       noValidate
       aria-label={mode === "create" ? text.titleCreate : text.titleEdit}
     >
-      <CatalogFeedback notice={notice} failure={failure} backHref={backHref} />
+      <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <TextField
         label={text.name}
         maxLength={FEATURE_NAME_MAX}
@@ -119,6 +119,6 @@ export function FeatureForm({ agencySlug, mode, featureId, defaults, backHref }:
       <Button type="submit" loading={pending}>
         {mode === "create" ? text.submitCreate : text.submitEdit}
       </Button>
-    </CatalogForm>
+    </BackOfficeForm>
   );
 }

@@ -5,6 +5,9 @@
 export const ROLE_KEYS = ["manager", "secretary", "agent"] as const;
 export type RoleKey = (typeof ROLE_KEYS)[number];
 
+/** Rôle proposé par défaut à l'invitation d'un membre (B-44). */
+export const DEFAULT_MEMBER_ROLE: RoleKey = "agent";
+
 export type Scope = "all" | "own";
 
 const MATRIX = {

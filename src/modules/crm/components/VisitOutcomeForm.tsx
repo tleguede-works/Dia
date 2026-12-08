@@ -6,7 +6,7 @@ import { useForm, type Resolver } from "react-hook-form";
 import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { setVisitOutcomeAction } from "../actions";
 import { VISIT_OUTCOMES, visitOutcomeSchema, type VisitOutcomeInput } from "../schemas";
 
@@ -48,7 +48,7 @@ export function VisitOutcomeForm({ agencySlug, visitId, backHref }: VisitOutcome
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <p>{text.text}</p>
       <ReasonChooser
@@ -72,6 +72,6 @@ export function VisitOutcomeForm({ agencySlug, visitId, backHref }: VisitOutcome
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

@@ -6,7 +6,7 @@ import { useForm, type Resolver } from "react-hook-form";
 import { Button } from "@/components/dia/Button";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { saveContactAction } from "../contact-actions";
 import { CONTACT_NAME_MAX, contactSchema, type ContactInput } from "../schemas";
 
@@ -65,7 +65,7 @@ export function ContactForm({
   });
 
   return (
-    <CrmForm
+    <BackOfficeForm
       onSubmit={submit}
       noValidate
       aria-label={mode === "create" ? text.titleCreate : text.titleEdit}
@@ -109,6 +109,6 @@ export function ContactForm({
       <Button type="submit" loading={pending}>
         {mode === "create" ? text.submitCreate : text.submitEdit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

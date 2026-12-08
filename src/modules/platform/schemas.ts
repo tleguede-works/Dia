@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fr } from "@/i18n/fr";
 import { isStrongPassword } from "@/lib/password-rules";
+import { ROLE_KEYS } from "@/lib/permissions";
 
 // Schémas des formulaires d'accès (B-01 à B-04, B-08), partagés par le composant et la Server Action.
 const text = fr.bo.auth.errors;
@@ -42,3 +43,23 @@ export type ForgotPasswordInput = z.input<typeof forgotPasswordSchema>;
 export type NewPasswordInput = z.input<typeof newPasswordSchema>;
 export type InvitationInput = z.input<typeof invitationSchema>;
 export type ProfileInput = z.input<typeof profileSchema>;
+
+// Schémas de l'équipe (B-44, B-45).
+const teamText = fr.bo.team;
+
+export const teamInviteSchema = z.object({
+  email,
+  role: z.enum(ROLE_KEYS, { error: teamText.invite.errors.role }),
+});
+
+export const memberRoleSchema = z.object({
+  role: z.enum(ROLE_KEYS, { error: teamText.member.errors.role }),
+});
+
+export const memberActiveSchema = z.object({
+  active: z.boolean({ error: teamText.member.errors.active }),
+});
+
+export type TeamInviteInput = z.input<typeof teamInviteSchema>;
+export type MemberRoleInput = z.input<typeof memberRoleSchema>;
+export type MemberActiveInput = z.input<typeof memberActiveSchema>;

@@ -15,7 +15,7 @@ import {
   NEIGHBORHOOD_NAME_MAX,
   type NeighborhoodInput,
 } from "../schemas-catalog";
-import { CatalogFeedback, CatalogForm } from "./catalog-form";
+import { FormFeedback, BackOfficeForm } from "@/components/back-office/form-shell";
 
 export type NeighborhoodFormDefaults = { name: string; isActive: boolean };
 
@@ -89,12 +89,12 @@ export function NeighborhoodForm({
 
   return (
     <>
-      <CatalogForm
+      <BackOfficeForm
         onSubmit={submit}
         noValidate
         aria-label={mode === "create" ? text.titleCreate : text.titleEdit}
       >
-        <CatalogFeedback notice={notice} failure={failure} backHref={backHref} />
+        <FormFeedback notice={notice} failure={failure} backHref={backHref} />
         <TextField
           label={text.name}
           maxLength={NEIGHBORHOOD_NAME_MAX}
@@ -110,7 +110,7 @@ export function NeighborhoodForm({
             {deleteText.label}
           </Button>
         )}
-      </CatalogForm>
+      </BackOfficeForm>
       <Sheet
         open={deleteOpen}
         variant="modal"

@@ -7,7 +7,7 @@ import { Button } from "@/components/dia/Button";
 import { ReasonChooser } from "@/components/dia/ReasonChooser";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { cancelVisitAction } from "../actions";
 import {
   NOTE_MAX,
@@ -54,7 +54,7 @@ export function CancelVisitForm({ agencySlug, visitId, backHref }: CancelVisitFo
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <p>{text.text}</p>
       <ReasonChooser
@@ -86,6 +86,6 @@ export function CancelVisitForm({ agencySlug, visitId, backHref }: CancelVisitFo
       <Button type="submit" variant="danger" loading={pending}>
         {text.submit}
       </Button>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }

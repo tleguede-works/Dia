@@ -1,5 +1,6 @@
 // Textes du back-office (B-01 à B-68). Vouvoiement, phrases courtes, sans point d'exclamation.
 import { catalogTexts } from "./backoffice-catalog";
+import { teamTexts } from "./backoffice-team";
 import { contactTexts } from "./backoffice-contacts";
 import { inquiryTexts } from "./backoffice-inquiries";
 import { visitTexts } from "./backoffice-visits";
@@ -249,6 +250,7 @@ export const boTexts = {
 
   catalog: catalogTexts,
   contacts: contactTexts,
+  team: teamTexts,
   notifications: {
     title: "Notifications",
     empty: {

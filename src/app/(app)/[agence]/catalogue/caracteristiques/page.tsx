@@ -8,7 +8,7 @@ import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { catalogData, type FeatureItem } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
-import { ListFilters, type FilterItem } from "../../_components/list-filters";
+import { CatalogTabs } from "../_components/tabs";
 import { Stack } from "../../_components/layout";
 import { screen } from "../../_components/screen";
 
@@ -25,20 +25,6 @@ export default screen(async function CatalogFeaturesPage({ params }: Props) {
   const base = `/${ctx.agency.slug}`;
   const text = fr.bo.catalog;
   const features = await catalogData.listFeatures(ctx);
-  const tabs: FilterItem[] = [
-    { id: "types", label: text.nav.types, href: `${base}/catalogue` },
-    {
-      id: "features",
-      label: text.nav.features,
-      href: `${base}/catalogue/caracteristiques`,
-      active: true,
-    },
-    {
-      id: "neighborhoods",
-      label: text.nav.neighborhoods,
-      href: `${base}/catalogue/quartiers`,
-    },
-  ];
 
   return (
     <Stack>
@@ -51,7 +37,7 @@ export default screen(async function CatalogFeaturesPage({ params }: Props) {
           </ButtonLink>
         }
       />
-      <ListFilters items={tabs} label={text.title} />
+      <CatalogTabs base={base} active="features" />
       {features.length === 0 ? (
         <EmptyState
           title={text.features.emptyTitle}

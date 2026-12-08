@@ -9,7 +9,7 @@ import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { catalogData, type TypeItem } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
-import { ListFilters, type FilterItem } from "../_components/list-filters";
+import { CatalogTabs } from "./_components/tabs";
 import { Stack } from "../_components/layout";
 import { screen } from "../_components/screen";
 
@@ -26,19 +26,6 @@ export default screen(async function CatalogTypesPage({ params }: Props) {
   const base = `/${ctx.agency.slug}`;
   const text = fr.bo.catalog;
   const types = await catalogData.listTypes(ctx);
-  const tabs: FilterItem[] = [
-    { id: "types", label: text.nav.types, href: `${base}/catalogue`, active: true },
-    {
-      id: "features",
-      label: text.nav.features,
-      href: `${base}/catalogue/caracteristiques`,
-    },
-    {
-      id: "neighborhoods",
-      label: text.nav.neighborhoods,
-      href: `${base}/catalogue/quartiers`,
-    },
-  ];
 
   return (
     <Stack>
@@ -51,7 +38,7 @@ export default screen(async function CatalogTypesPage({ params }: Props) {
           </ButtonLink>
         }
       />
-      <ListFilters items={tabs} label={text.title} />
+      <CatalogTabs base={base} active="types" />
       {types.length === 0 ? (
         <EmptyState
           title={text.types.emptyTitle}

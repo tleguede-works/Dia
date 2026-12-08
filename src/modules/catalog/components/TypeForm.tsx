@@ -10,7 +10,7 @@ import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
 import { saveTypeAction } from "../catalog-actions";
 import { typeSchema, TYPE_NAME_MAX, type TypeInput } from "../schemas-catalog";
-import { CatalogFeedback, CatalogForm } from "./catalog-form";
+import { FormFeedback, BackOfficeForm } from "@/components/back-office/form-shell";
 
 export type TypeFormDefaults = { name: string; icon: string; isActive: boolean };
 
@@ -57,12 +57,12 @@ export function TypeForm({ agencySlug, mode, typeId, defaults, backHref }: TypeF
   });
 
   return (
-    <CatalogForm
+    <BackOfficeForm
       onSubmit={submit}
       noValidate
       aria-label={mode === "create" ? text.titleCreate : text.titleEdit}
     >
-      <CatalogFeedback notice={notice} failure={failure} backHref={backHref} />
+      <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <TextField
         label={text.name}
         maxLength={TYPE_NAME_MAX}
@@ -79,6 +79,6 @@ export function TypeForm({ agencySlug, mode, typeId, defaults, backHref }: TypeF
       <Button type="submit" loading={pending}>
         {mode === "create" ? text.submitCreate : text.submitEdit}
       </Button>
-    </CatalogForm>
+    </BackOfficeForm>
   );
 }

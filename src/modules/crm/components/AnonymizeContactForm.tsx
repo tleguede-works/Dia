@@ -6,7 +6,7 @@ import { useForm, type Resolver } from "react-hook-form";
 import { Button, ButtonLink } from "@/components/dia/Button";
 import { Checkbox } from "@/components/dia/Checkbox";
 import { fr } from "@/i18n/fr";
-import { CrmForm, FormFeedback, failureMessage } from "./form-shell";
+import { BackOfficeForm, FormFeedback, failureMessage } from "@/components/back-office/form-shell";
 import { anonymizeContactAction } from "../contact-actions";
 import { anonymizeContactSchema, type AnonymizeContactInput } from "../schemas";
 
@@ -54,7 +54,7 @@ export function AnonymizeContactForm({
   });
 
   return (
-    <CrmForm onSubmit={submit} noValidate aria-label={text.title}>
+    <BackOfficeForm onSubmit={submit} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={listHref} />
       <p>{text.text}</p>
       <Checkbox
@@ -73,6 +73,6 @@ export function AnonymizeContactForm({
       <ButtonLink href={backHref} variant="secondary">
         {fr.bo.common.cancel}
       </ButtonLink>
-    </CrmForm>
+    </BackOfficeForm>
   );
 }
