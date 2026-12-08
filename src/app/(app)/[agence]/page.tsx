@@ -6,14 +6,13 @@ import { EmptyState } from "@/components/dia/EmptyState";
 import { PageHeader } from "@/components/dia/PageHeader";
 import { StatCard } from "@/components/dia/StatCard";
 import { fr } from "@/i18n/fr";
-import { formatDate, formatTime } from "@/lib/format/dates";
 import { can } from "@/lib/permissions";
 import { catalogData } from "@/modules/catalog";
 import { crmData } from "@/modules/crm";
 import { platformData } from "@/modules/platform";
 import { requireContext } from "@/server/auth";
 import { Block, Stack, StatGrid } from "./_components/layout";
-import { Pill } from "./_components/pills";
+import { inquiryColumns, visitColumns } from "./_components/table-columns";
 import { screen, type AgencyParams } from "./_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.home.title };
@@ -85,26 +84,7 @@ export default screen(async function Dashboard({ params }: AgencyParams) {
             caption={text.toProcess}
             rows={inquiries.slice(0, LIST_LIMIT)}
             rowHref={(row) => `${base}/demandes/${row.id}`}
-            columns={[
-              { key: "contactName", label: fr.bo.inquiries.columns.contact },
-              { key: "propertyTitle", label: fr.bo.inquiries.columns.property },
-              {
-                key: "kind",
-                label: fr.bo.inquiries.columns.kind,
-                render: (row) => fr.labels.kind[row.kind],
-              },
-              {
-                key: "createdAt",
-                label: fr.bo.common.date,
-                num: true,
-                render: (row) => formatDate(row.createdAt),
-              },
-              {
-                key: "status",
-                label: fr.bo.common.status,
-                render: (row) => <Pill group="inquiry" value={row.status} />,
-              },
-            ]}
+            columns={inquiryColumns}
           />
         )}
         {inquiries.length > LIST_LIMIT && (
@@ -122,21 +102,7 @@ export default screen(async function Dashboard({ params }: AgencyParams) {
             caption={text.upcomingVisits}
             rows={visits.slice(0, LIST_LIMIT)}
             rowHref={(row) => `${base}/visites/${row.id}`}
-            columns={[
-              {
-                key: "startsAt",
-                label: fr.bo.common.date,
-                num: true,
-                render: (row) => `${formatDate(row.startsAt)} · ${formatTime(row.startsAt)}`,
-              },
-              { key: "propertyTitle", label: fr.bo.inquiries.columns.property },
-              { key: "contactName", label: fr.bo.inquiries.columns.contact },
-              {
-                key: "status",
-                label: fr.bo.common.status,
-                render: (row) => <Pill group="visit" value={row.status} />,
-              },
-            ]}
+            columns={visitColumns}
           />
         )}
       </Block>

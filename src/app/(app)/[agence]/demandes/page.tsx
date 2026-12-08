@@ -4,12 +4,11 @@ import { DataTable } from "@/components/dia/DataTable";
 import { EmptyState } from "@/components/dia/EmptyState";
 import { PageHeader } from "@/components/dia/PageHeader";
 import { fr } from "@/i18n/fr";
-import { formatDate } from "@/lib/format/dates";
 import { crmData, INQUIRY_STATUSES, type InquiryItem } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { ListFilters, type FilterItem } from "../_components/list-filters";
 import { Stack } from "../_components/layout";
-import { Pill } from "../_components/pills";
+import { inquiryColumns } from "../_components/table-columns";
 import { screen } from "../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.inquiries.title };
@@ -65,26 +64,7 @@ export default screen(async function InquiriesPage({ params, searchParams }: Pro
           caption={text.title}
           rows={items}
           rowHref={(row) => `${base}/demandes/${row.id}`}
-          columns={[
-            { key: "contactName", label: text.columns.contact },
-            { key: "propertyTitle", label: text.columns.property },
-            {
-              key: "kind",
-              label: text.columns.kind,
-              render: (row) => fr.labels.kind[row.kind],
-            },
-            {
-              key: "createdAt",
-              label: fr.bo.common.date,
-              num: true,
-              render: (row) => formatDate(row.createdAt),
-            },
-            {
-              key: "status",
-              label: fr.bo.common.status,
-              render: (row) => <Pill group="inquiry" value={row.status} />,
-            },
-          ]}
+          columns={inquiryColumns}
         />
       )}
     </Stack>

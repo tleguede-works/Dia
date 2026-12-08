@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { PageHeader } from "@/components/dia/PageHeader";
 import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { TypeForm, catalogData } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
-import { Stack } from "../../../_components/layout";
+import { CatalogItemPage } from "../../_components/item-page";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.catalog.types.form.titleEdit };
@@ -23,16 +22,15 @@ export default screen(async function EditTypePage({ params }: Props) {
   const base = `/${ctx.agency.slug}`;
 
   return (
-    <Stack>
-      <PageHeader
-        title={fr.bo.catalog.types.form.titleEdit}
-        description={item.name}
-        breadcrumb={[
-          { label: fr.bo.catalog.types.title, href: `${base}/catalogue` },
-          { label: item.name, href: `${base}/catalogue/types/${item.id}` },
-          { label: fr.bo.catalog.types.form.titleEdit },
-        ]}
-      />
+    <CatalogItemPage
+      title={fr.bo.catalog.types.form.titleEdit}
+      description={item.name}
+      breadcrumb={[
+        { label: fr.bo.catalog.types.title, href: `${base}/catalogue` },
+        { label: item.name, href: `${base}/catalogue/types/${item.id}` },
+        { label: fr.bo.catalog.types.form.titleEdit },
+      ]}
+    >
       <TypeForm
         agencySlug={ctx.agency.slug}
         mode="edit"
@@ -40,6 +38,6 @@ export default screen(async function EditTypePage({ params }: Props) {
         defaults={{ name: item.name, icon: item.icon, isActive: item.isActive }}
         backHref={`${base}/catalogue`}
       />
-    </Stack>
+    </CatalogItemPage>
   );
 });

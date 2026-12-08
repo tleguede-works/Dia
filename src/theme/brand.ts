@@ -6,6 +6,9 @@ export type BrandRejection = "invalid_color" | "low_contrast";
 
 /** Les quatre jetons que la marque d'une agence remplace (design-system.md §Brand per agency). */
 const WHITE = "#FFFFFF";
+
+/** Couleur de marque par défaut, quand aucune agence n'en a choisi (B-53). */
+export const DEFAULT_BRAND_COLOR = resolveColors("light").brand;
 // Pas d'éclaircissement pour le thème sombre : 5 % de blanc de plus à chaque essai.
 const LIGHTEN_STEPS = 20;
 

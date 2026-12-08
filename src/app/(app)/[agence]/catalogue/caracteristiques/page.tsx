@@ -3,13 +3,12 @@ import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/dia/Button";
 import { DataTable } from "@/components/dia/DataTable";
 import { EmptyState } from "@/components/dia/EmptyState";
-import { PageHeader } from "@/components/dia/PageHeader";
 import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { catalogData, type FeatureItem } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
+import { CatalogItemPage } from "../_components/item-page";
 import { CatalogTabs } from "../_components/tabs";
-import { Stack } from "../../_components/layout";
 import { screen } from "../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.catalog.features.title };
@@ -27,16 +26,15 @@ export default screen(async function CatalogFeaturesPage({ params }: Props) {
   const features = await catalogData.listFeatures(ctx);
 
   return (
-    <Stack>
-      <PageHeader
-        title={text.features.title}
-        description={ctx.agency.name}
-        actions={
-          <ButtonLink href={`${base}/catalogue/caracteristiques/nouveau`} icon="plus">
-            {text.features.create}
-          </ButtonLink>
-        }
-      />
+    <CatalogItemPage
+      title={text.features.title}
+      description={ctx.agency.name}
+      actions={
+        <ButtonLink href={`${base}/catalogue/caracteristiques/nouveau`} icon="plus">
+          {text.features.create}
+        </ButtonLink>
+      }
+    >
       <CatalogTabs base={base} active="features" />
       {features.length === 0 ? (
         <EmptyState
@@ -73,6 +71,6 @@ export default screen(async function CatalogFeaturesPage({ params }: Props) {
           ]}
         />
       )}
-    </Stack>
+    </CatalogItemPage>
   );
 });

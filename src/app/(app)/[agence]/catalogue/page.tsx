@@ -3,14 +3,13 @@ import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/dia/Button";
 import { DataTable } from "@/components/dia/DataTable";
 import { EmptyState } from "@/components/dia/EmptyState";
-import { PageHeader } from "@/components/dia/PageHeader";
-import { StatusPill } from "@/components/dia/StatusPill";
 import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { catalogData, type TypeItem } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
+import { CatalogItemPage } from "./_components/item-page";
+import { ActivePill } from "./_components/active-pill";
 import { CatalogTabs } from "./_components/tabs";
-import { Stack } from "../_components/layout";
 import { screen } from "../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.catalog.types.title };
@@ -28,16 +27,15 @@ export default screen(async function CatalogTypesPage({ params }: Props) {
   const types = await catalogData.listTypes(ctx);
 
   return (
-    <Stack>
-      <PageHeader
-        title={text.types.title}
-        description={ctx.agency.name}
-        actions={
-          <ButtonLink href={`${base}/catalogue/types/nouveau`} icon="plus">
-            {text.types.create}
-          </ButtonLink>
-        }
-      />
+    <CatalogItemPage
+      title={text.types.title}
+      description={ctx.agency.name}
+      actions={
+        <ButtonLink href={`${base}/catalogue/types/nouveau`} icon="plus">
+          {text.types.create}
+        </ButtonLink>
+      }
+    >
       <CatalogTabs base={base} active="types" />
       {types.length === 0 ? (
         <EmptyState
@@ -65,15 +63,11 @@ export default screen(async function CatalogTypesPage({ params }: Props) {
             {
               key: "isActive",
               label: text.types.columns.state,
-              render: (row) => (
-                <StatusPill tone={row.isActive ? "positive" : "neutral"}>
-                  {row.isActive ? text.list.active : text.list.inactive}
-                </StatusPill>
-              ),
+              render: (row) => <ActivePill active={row.isActive} />,
             },
           ]}
         />
       )}
-    </Stack>
+    </CatalogItemPage>
   );
 });

@@ -1,35 +1,20 @@
 "use server";
 
-import { z } from "zod";
 import { fr } from "@/i18n/fr";
-import { fail, ok, type AppError, type Result } from "@/lib/errors";
+import { fail, ok, type Result } from "@/lib/errors";
+import { contextFor, fieldErrors, forbidden } from "./actions-shared";
 import { can } from "@/lib/permissions";
 import { platformData } from "./data";
 import { memberActiveSchema, memberRoleSchema, teamInviteSchema } from "./schemas";
-import type { Ctx } from "./types";
 
 const text = fr.bo.team;
-
-function fieldErrors(error: z.ZodError): AppError {
-  const fields: Record<string, string> = {};
-  for (const issue of error.issues) fields[String(issue.path[0])] ??= issue.message;
-  return { kind: "validation", fields };
-}
-
-async function teamContext(agencySlug: string): Promise<Ctx | null> {
-  const session = await platformData.getSession();
-  if (!session) return null;
-  return platformData.getContext(session, agencySlug);
-}
-
-const forbidden = () => fail({ kind: "forbidden" as const });
 
 /** B-44 : inviter un membre par e-mail avec un rôle (BO-11, ACC-03). */
 export async function inviteMemberAction(
   agencySlug: string,
   input: unknown,
 ): Promise<Result<{ saved: true }>> {
-  const ctx = await teamContext(agencySlug);
+  const ctx = await contextFor(agencySlug);
   if (!ctx) return forbidden();
   if (!can(ctx.role, "team.manage")) return forbidden();
   const parsed = teamInviteSchema.safeParse(input);
@@ -49,7 +34,7 @@ export async function updateMemberRoleAction(
   memberId: string,
   input: unknown,
 ): Promise<Result<{ saved: true }>> {
-  const ctx = await teamContext(agencySlug);
+  const ctx = await contextFor(agencySlug);
   if (!ctx) return forbidden();
   if (!can(ctx.role, "team.manage")) return forbidden();
   const parsed = memberRoleSchema.safeParse(input);
@@ -76,7 +61,7 @@ export async function setMemberActiveAction(
   memberId: string,
   input: unknown,
 ): Promise<Result<{ saved: true }>> {
-  const ctx = await teamContext(agencySlug);
+  const ctx = await contextFor(agencySlug);
   if (!ctx) return forbidden();
   if (!can(ctx.role, "team.manage")) return forbidden();
   const parsed = memberActiveSchema.safeParse(input);
@@ -107,7 +92,7 @@ export async function resendInvitationAction(
   agencySlug: string,
   invitationId: string,
 ): Promise<Result<{ saved: true }>> {
-  const ctx = await teamContext(agencySlug);
+  const ctx = await contextFor(agencySlug);
   if (!ctx) return forbidden();
   if (!can(ctx.role, "team.manage")) return forbidden();
 

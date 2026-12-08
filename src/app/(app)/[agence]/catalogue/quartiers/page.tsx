@@ -3,14 +3,13 @@ import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/dia/Button";
 import { DataTable } from "@/components/dia/DataTable";
 import { EmptyState } from "@/components/dia/EmptyState";
-import { PageHeader } from "@/components/dia/PageHeader";
-import { StatusPill } from "@/components/dia/StatusPill";
 import { fr } from "@/i18n/fr";
 import { can } from "@/lib/permissions";
 import { catalogData, type NeighborhoodItem } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
+import { CatalogItemPage } from "../_components/item-page";
+import { ActivePill } from "../_components/active-pill";
 import { CatalogTabs } from "../_components/tabs";
-import { Stack } from "../../_components/layout";
 import { screen } from "../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.catalog.neighborhoods.title };
@@ -28,16 +27,15 @@ export default screen(async function CatalogNeighborhoodsPage({ params }: Props)
   const items = await catalogData.listNeighborhoods(ctx);
 
   return (
-    <Stack>
-      <PageHeader
-        title={text.neighborhoods.title}
-        description={ctx.agency.name}
-        actions={
-          <ButtonLink href={`${base}/catalogue/quartiers/nouveau`} icon="plus">
-            {text.neighborhoods.create}
-          </ButtonLink>
-        }
-      />
+    <CatalogItemPage
+      title={text.neighborhoods.title}
+      description={ctx.agency.name}
+      actions={
+        <ButtonLink href={`${base}/catalogue/quartiers/nouveau`} icon="plus">
+          {text.neighborhoods.create}
+        </ButtonLink>
+      }
+    >
       <CatalogTabs base={base} active="neighborhoods" />
       {items.length === 0 ? (
         <EmptyState
@@ -65,15 +63,11 @@ export default screen(async function CatalogNeighborhoodsPage({ params }: Props)
             {
               key: "isActive",
               label: text.neighborhoods.columns.state,
-              render: (row) => (
-                <StatusPill tone={row.isActive ? "positive" : "neutral"}>
-                  {row.isActive ? text.list.active : text.list.inactive}
-                </StatusPill>
-              ),
+              render: (row) => <ActivePill active={row.isActive} />,
             },
           ]}
         />
       )}
-    </Stack>
+    </CatalogItemPage>
   );
 });
