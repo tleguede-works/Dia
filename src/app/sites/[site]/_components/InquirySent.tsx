@@ -21,6 +21,7 @@ export async function InquirySent({ kind, params }: InquirySentProps) {
     <Page>
       <EmptyState
         variant="discs"
+        level={1}
         title={kind === "visit_request" ? sent.visitTitle : sent.questionTitle}
         text={sent.text(agency.response_delay_hours)}
         action={<ButtonLink href={siteRoutes.search()}>{sent.back}</ButtonLink>}

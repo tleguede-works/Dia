@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/dia/Button";
+import { EmptyState } from "@/components/dia/EmptyState";
 import { fr } from "@/i18n/fr";
 import { siteRoutes } from "@/lib/routes";
 import { getAgencyByHost, getProperty } from "@/server/public";
@@ -15,7 +16,7 @@ async function PhotosContent({ params }: PhotosPageProps) {
   const agency = await getAgencyByHost(site);
   if (!agency) notFound();
   const property = await getProperty(agency.id, reference);
-  if (!property || property.photos.length === 0) notFound();
+  if (!property) notFound();
   return (
     <Page>
       <ButtonLink
@@ -26,23 +27,27 @@ async function PhotosContent({ params }: PhotosPageProps) {
         {fr.site.property.backToProperty}
       </ButtonLink>
       <h1>{fr.site.property.photosTitle(property.title)}</h1>
-      <PhotoColumn>
-        {property.photos.map((photo, i) => (
-          <Image
-            key={photo.id}
-            src={photo.variants.detail}
-            alt={fr.site.property.altPhoto(
-              property.type?.name ?? "Bien",
-              property.neighborhood?.name ?? "",
-              i + 1,
-            )}
-            width={photo.width}
-            height={photo.height}
-            loading={i === 0 ? "eager" : "lazy"}
-            unoptimized
-          />
-        ))}
-      </PhotoColumn>
+      {property.photos.length === 0 ? (
+        <EmptyState title={fr.site.property.photosEmptyTitle} text={fr.site.property.photosEmpty} />
+      ) : (
+        <PhotoColumn>
+          {property.photos.map((photo, i) => (
+            <Image
+              key={photo.id}
+              src={photo.variants.detail}
+              alt={fr.site.property.altPhoto(
+                property.type?.name ?? "Bien",
+                property.neighborhood?.name ?? "",
+                i + 1,
+              )}
+              width={photo.width}
+              height={photo.height}
+              loading={i === 0 ? "eager" : "lazy"}
+              unoptimized
+            />
+          ))}
+        </PhotoColumn>
+      )}
     </Page>
   );
 }

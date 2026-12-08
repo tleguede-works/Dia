@@ -88,6 +88,8 @@ export const siteTexts = {
     whatsappMessage: (reference: string, title: string) =>
       `Bonjour, je suis intéressé(e) par le bien ${reference} : ${title}.`,
     photosTitle: (title: string) => `Photos : ${title}`,
+    photosEmptyTitle: "Photos à venir",
+    photosEmpty: "Les photos de ce bien seront bientôt disponibles.",
     backToProperty: "Retour à la fiche",
     altPhoto: (type: string, neighborhood: string, n: number) =>
       `${type} à ${neighborhood}, photo ${n}`,

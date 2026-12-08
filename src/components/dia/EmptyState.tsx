@@ -11,6 +11,8 @@ export type EmptyStateProps = {
   /** Un Button : la prochaine étape (« Effacer les filtres », « Ajouter un bien »). */
   action?: ReactNode;
   variant?: MotifVariant;
+  /** Niveau du titre : 1 quand l'état vide est le contenu principal de la page (P-06, P-11). */
+  level?: 1 | 2;
 };
 
 const ART_SIZE_PX = 132;
@@ -33,7 +35,8 @@ const Art = styled("div")(({ theme }) => ({
   marginBottom: theme.spacing(2),
 }));
 
-const Title = styled("h2")(({ theme }) => ({ ...theme.typography.titleLg, margin: 0 }));
+const TitleH2 = styled("h2")(({ theme }) => ({ ...theme.typography.titleLg, margin: 0 }));
+const TitleH1 = styled("h1")(({ theme }) => ({ ...theme.typography.titleLg, margin: 0 }));
 
 const Text = styled("p")(({ theme }) => ({
   ...theme.typography.body,
@@ -42,13 +45,13 @@ const Text = styled("p")(({ theme }) => ({
   color: v("ink-muted"),
 }));
 
-export function EmptyState({ title, text, action, variant = "discs" }: EmptyStateProps) {
+export function EmptyState({ title, text, action, variant = "discs", level = 2 }: EmptyStateProps) {
   return (
     <Root role="status">
       <Art>
         <Motif variant={variant} />
       </Art>
-      <Title>{title}</Title>
+      {level === 1 ? <TitleH1>{title}</TitleH1> : <TitleH2>{title}</TitleH2>}
       {text && <Text>{text}</Text>}
       {action}
     </Root>
