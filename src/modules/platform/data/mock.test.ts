@@ -88,6 +88,13 @@ describe("membres", () => {
     expect(members.some((m) => m.pendingInvitation)).toBe(true);
   });
 
+  it("ne propose que les agents actifs comme assignables", async () => {
+    const agents = await mockPlatform.listAssignableAgents(ctx());
+    expect(agents.length).toBeGreaterThan(0);
+    expect(agents.every((agent) => agent.role === "agent" && agent.isActive)).toBe(true);
+    expect(agents.every((agent) => !agent.pendingInvitation)).toBe(true);
+  });
+
   it("retrouve un membre par son identifiant, ou null", async () => {
     expect((await mockPlatform.getMember(ctx(), MEMBER_AGENT_A))?.role).toBe("agent");
     expect(await mockPlatform.getMember(ctx(), "inconnu")).toBeNull();

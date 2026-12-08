@@ -42,6 +42,7 @@ function visitView(v: Tables<"visit">): VisitItem {
   return {
     id: v.id,
     startsAt: v.starts_at,
+    endsAt: v.ends_at,
     status: v.status,
     propertyId: property.id,
     propertyTitle: property.title ?? "",
@@ -49,9 +50,12 @@ function visitView(v: Tables<"visit">): VisitItem {
     neighborhoodName: nb?.name ?? "",
     contactId: contact.id,
     contactName: contact.full_name,
+    contactPhone: contact.phone_e164,
     agentId: v.agent_id,
     agentName: profile?.full_name ?? null,
+    inquiryId: v.inquiry_id,
     cancelReason: v.cancel_reason,
+    cancelNote: v.cancel_note,
   };
 }
 

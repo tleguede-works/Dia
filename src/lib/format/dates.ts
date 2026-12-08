@@ -43,3 +43,22 @@ export function todayIn(zone: string = DEFAULT_TIMEZONE, now: DateInput = Date.n
 export function addDays(day: string, days: number): string {
   return dayjs(day).add(days, "day").format("YYYY-MM-DD");
 }
+
+/** Jour et heure locaux d'une agence (`AAAA-MM-JJ`, `HH:mm`) en ISO UTC (B-26, F.3). */
+export function localDateTimeToIso(
+  day: string,
+  time: string,
+  zone: string = DEFAULT_TIMEZONE,
+): string {
+  return dayjs.tz(`${day}T${time}`, zone).toISOString();
+}
+
+/** Valeur d'un champ `<input type="date">` pour un instant donné, dans le fuseau de l'agence. */
+export function dateInputIn(input: DateInput, zone: string = DEFAULT_TIMEZONE): string {
+  return inZone(input, zone).format("YYYY-MM-DD");
+}
+
+/** Valeur d'un champ `<input type="time">` pour un instant donné, dans le fuseau de l'agence. */
+export function timeInputIn(input: DateInput, zone: string = DEFAULT_TIMEZONE): string {
+  return inZone(input, zone).format("HH:mm");
+}

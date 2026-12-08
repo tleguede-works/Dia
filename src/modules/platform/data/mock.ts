@@ -84,6 +84,12 @@ export const mockPlatform: PlatformData = {
     return [...members, ...pending];
   },
 
+  async listAssignableAgents(ctx) {
+    return (await mockPlatform.listMembers(ctx)).filter(
+      (m) => m.isActive && !m.pendingInvitation && m.role === "agent",
+    );
+  },
+
   async getMember(ctx, memberId) {
     return (await mockPlatform.listMembers(ctx)).find((m) => m.id === memberId) ?? null;
   },

@@ -42,3 +42,23 @@ describe("addDays", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
   });
 });
+
+describe("localDateTimeToIso", () => {
+  it("convertit un jour et une heure de l'agence en UTC", async () => {
+    const { localDateTimeToIso } = await import("./dates");
+    expect(localDateTimeToIso("2026-12-05", "10:30")).toBe("2026-12-05T10:30:00.000Z");
+    expect(localDateTimeToIso("2026-12-05", "10:30", "Europe/Paris")).toBe(
+      "2026-12-05T09:30:00.000Z",
+    );
+  });
+});
+
+describe("valeurs des champs date et heure", () => {
+  it("donne le jour et l'heure locaux d'un instant", async () => {
+    const { dateInputIn, timeInputIn } = await import("./dates");
+    expect(dateInputIn("2026-12-05T23:30:00Z")).toBe("2026-12-05");
+    expect(dateInputIn("2026-12-05T23:30:00Z", "Europe/Paris")).toBe("2026-12-06");
+    expect(timeInputIn("2026-12-05T14:30:00Z")).toBe("14:30");
+    expect(timeInputIn("2026-12-05T09:05:00Z")).toBe("09:05");
+  });
+});

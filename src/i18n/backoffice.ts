@@ -1,4 +1,7 @@
 // Textes du back-office (B-01 à B-68). Vouvoiement, phrases courtes, sans point d'exclamation.
+import { inquiryTexts } from "./backoffice-inquiries";
+import { visitTexts } from "./backoffice-visits";
+
 export const boTexts = {
   roles: { manager: "Gestionnaire", secretary: "Secrétariat", agent: "Agent" },
   nav: {
@@ -239,10 +242,9 @@ export const boTexts = {
     },
     actions: { forbidden: "Votre rôle ne permet pas cette action." },
   },
-  inquiries: {
-    title: "Demandes",
-    columns: { contact: "Contact", property: "Bien", kind: "Type" },
-  },
+  inquiries: inquiryTexts,
+  visits: visitTexts,
+
   notifications: {
     title: "Notifications",
     empty: {

@@ -21,6 +21,7 @@ export type InquiryItem = {
 export type VisitItem = {
   id: string;
   startsAt: string;
+  endsAt: string;
   status: Tables<"visit">["status"];
   propertyId: string;
   propertyTitle: string;
@@ -28,9 +29,12 @@ export type VisitItem = {
   neighborhoodName: string;
   contactId: string;
   contactName: string;
+  contactPhone: string | null;
   agentId: string | null;
   agentName: string | null;
+  inquiryId: string | null;
   cancelReason: Tables<"visit">["cancel_reason"];
+  cancelNote: string | null;
 };
 
 export type ContactItem = {

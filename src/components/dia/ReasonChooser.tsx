@@ -13,6 +13,8 @@ export type ReasonChooserProps = {
   options: readonly ReasonOption[];
   name?: string;
   defaultValue?: string;
+  /** Identifiant du message d'erreur relié au groupe (accessibility.md §When Writing). */
+  describedBy?: string;
   onChange?: (value: string) => void;
 };
 
@@ -62,13 +64,14 @@ export function ReasonChooser({
   options,
   name,
   defaultValue,
+  describedBy,
   onChange,
 }: ReasonChooserProps) {
   const generated = useId();
   const group = name ?? generated;
   const [value, setValue] = useState(defaultValue);
   return (
-    <Root>
+    <Root aria-describedby={describedBy}>
       <legend>{legend}</legend>
       {options.map((option) => (
         <Choice key={option.value}>

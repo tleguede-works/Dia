@@ -6,6 +6,7 @@ export const supabasePlatform: PlatformData = {
   getSession: () => notWired("platform.getSession"),
   getContext: () => notWired("platform.getContext"),
   listMembers: () => notWired("platform.listMembers"),
+  listAssignableAgents: () => notWired("platform.listAssignableAgents"),
   getMember: () => notWired("platform.getMember"),
   getOnboarding: () => notWired("platform.getOnboarding"),
   getSettings: () => notWired("platform.getSettings"),

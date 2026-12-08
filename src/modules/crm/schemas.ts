@@ -55,3 +55,67 @@ export type InformationInput = z.input<typeof informationSchema>;
 export type InformationData = z.output<typeof informationSchema>;
 export type VisitRequestInput = z.input<ReturnType<typeof visitRequestSchema>>;
 export type VisitRequestData = z.output<ReturnType<typeof visitRequestSchema>>;
+
+// Schémas du back-office (B-22, B-26, B-29, B-67), partagés par le composant et la Server Action.
+const processText = fr.bo.inquiries.process.errors;
+const scheduleText = fr.bo.visits.schedule.errors;
+const cancelText = fr.bo.visits.cancel.errors;
+const outcomeText = fr.bo.visits.outcome.errors;
+export const NOTE_MAX = 500;
+
+const optionalNote = (message: string) =>
+  z
+    .string()
+    .trim()
+    .max(NOTE_MAX, message)
+    .optional()
+    .transform((value) => (value === undefined || value === "" ? null : value));
+
+export const INQUIRY_PROCESS_ACTIONS = ["qualify", "refuse", "close"] as const;
+
+/** B-22 : qualifier, refuser (motif obligatoire) ou clore une demande (F.2). */
+export const inquiryProcessSchema = z
+  .object({
+    action: z.enum(INQUIRY_PROCESS_ACTIONS, { error: processText.action }),
+    reason: optionalNote(processText.reason),
+  })
+  .superRefine((value, ctx) => {
+    if (value.action === "refuse" && !value.reason) {
+      ctx.addIssue({ code: "custom", path: ["reason"], message: processText.reason });
+    }
+  });
+
+/** B-26 : jour, heure et agent obligatoires (F.3). */
+export const visitScheduleSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, scheduleText.date),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, scheduleText.time),
+  agentId: z.string().min(1, scheduleText.agent),
+  note: optionalNote(scheduleText.note),
+});
+
+export const VISIT_CANCEL_REASONS = [
+  "visitor_request",
+  "visitor_late",
+  "agency",
+  "agent_absent",
+  "property_unavailable",
+  "other",
+] as const;
+
+/** B-29 : motif d'annulation obligatoire (F.3). */
+export const visitCancelSchema = z.object({
+  reason: z.enum(VISIT_CANCEL_REASONS, { error: cancelText.reason }),
+  note: optionalNote(cancelText.note),
+});
+
+export const VISIT_OUTCOMES = ["done", "no_show"] as const;
+
+/** B-67 : résultat d'une visite, seulement après son heure (F.3). */
+export const visitOutcomeSchema = z.object({
+  outcome: z.enum(VISIT_OUTCOMES, { error: outcomeText.outcome }),
+});
+
+export type InquiryProcessInput = z.input<typeof inquiryProcessSchema>;
+export type VisitScheduleInput = z.input<typeof visitScheduleSchema>;
+export type VisitCancelInput = z.input<typeof visitCancelSchema>;
+export type VisitOutcomeInput = z.input<typeof visitOutcomeSchema>;
