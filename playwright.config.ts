@@ -7,6 +7,8 @@ const PORT = 3000;
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  // Le serveur de développement compile chaque page à la première visite : peu de travailleurs gardent les délais stables.
+  workers: 4,
   reporter: "list",
   use: {
     baseURL: `http://app.localhost:${PORT}`,

@@ -12,6 +12,8 @@ export const DEFAULT_TIMEZONE = "Africa/Lome";
 const DATE_FORMAT = "DD/MM/YYYY";
 const LONG_DATE_FORMAT = "dddd D MMMM YYYY";
 const TIME_FORMAT = "H [h] mm";
+const FORM_DATE_FORMAT = "YYYY-MM-DD";
+const FORM_TIME_FORMAT = "HH:mm";
 
 export type DateInput = string | number | Date;
 
@@ -32,6 +34,16 @@ export function formatDateLong(input: DateInput, zone: string = DEFAULT_TIMEZONE
 /** « 14 h 30 » */
 export function formatTime(input: DateInput, zone: string = DEFAULT_TIMEZONE): string {
   return inZone(input, zone).format(TIME_FORMAT);
+}
+
+/** Valeur d'un champ date (AAAA-MM-JJ) dans le fuseau de l'agence. */
+export function formDate(input: DateInput, zone: string = DEFAULT_TIMEZONE): string {
+  return inZone(input, zone).format(FORM_DATE_FORMAT);
+}
+
+/** Valeur d'un champ heure (HH:mm) dans le fuseau de l'agence. */
+export function formTime(input: DateInput, zone: string = DEFAULT_TIMEZONE): string {
+  return inZone(input, zone).format(FORM_TIME_FORMAT);
 }
 
 /** Date calendaire « aujourd'hui » dans un fuseau, au format `YYYY-MM-DD` (champ jour de P-10, H.6). */

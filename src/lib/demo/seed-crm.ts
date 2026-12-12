@@ -3,7 +3,15 @@ import type { Tables } from "@/lib/supabase/types";
 import { AGENCY_HABITAT, DAY_MS } from "@/server/public/fixtures-catalog";
 import { propertyId } from "./ids";
 import { PROPERTIES } from "@/server/public/fixtures-properties";
-import { MEMBER_AGENT_A, ROLE_IDS, USER_AGENT, USER_MANAGER, USER_SECRETARY, uid } from "./seed";
+import {
+  MEMBER_AGENT_A,
+  MEMBER_MANAGER_A,
+  ROLE_IDS,
+  USER_AGENT,
+  USER_MANAGER,
+  USER_SECRETARY,
+  uid,
+} from "./seed";
 
 const a = AGENCY_HABITAT;
 const prop = (n: number) => propertyId(PROPERTIES.find((p) => p.n === n)!);
@@ -23,7 +31,7 @@ export function buildCrm(iso: (days: number) => string) {
     [3, "Visiteur Démo Trois", "+22890000103", null, "oral", "visited"],
     [4, "Visiteur Démo Quatre", "+22890000104", null, "web_form", "lost"],
     [5, "Visiteur Démo Cinq", "+22890000105", null, "web_form", "new"],
-    [6, "Visiteur Démo Six", "+22890000106", null, "web_form", "new"],
+    [6, "Visiteur Démo Six", "+22890000106", null, "web_form", "visit_scheduled"],
     [7, "Visiteur Démo Sept", "+22890000107", null, "web_form", "new"],
   ] as const;
   const contacts: Tables<"contact">[] = contactRows.map(
@@ -118,12 +126,17 @@ export function buildCrm(iso: (days: number) => string) {
     vis(1, 2, 2, 2, "assigned", { inquiry_id: uid(21, 6) }),
     vis(2, 3, 6, -3, "done", { inquiry_id: uid(21, 7) }),
     vis(3, 6, 4, -5, "no_show"),
+    // H.9 : le bien est devenu indisponible, la visite à venir est annulée par le système.
     vis(4, 7, 5, 4, "cancelled", {
-      cancelled_by: "agency",
-      cancel_reason: "agency",
+      cancelled_by: "system",
+      cancel_reason: "property_unavailable",
       cancelled_at: iso(1),
     }),
     vis(5, 2, 9, 6, "to_reassign"),
+    // Visite affectée dont l'heure est passée : B-67 peut être renseigné (F.3).
+    vis(6, 6, 8, -1, "assigned"),
+    // Visite d'un autre agent : la portée « siennes » de G.3 masque la visite à l'agent Démo.
+    vis(7, 7, 3, 5, "assigned", { agent_id: MEMBER_MANAGER_A }),
   ];
 
   const events: Tables<"contact_event">[] = [
