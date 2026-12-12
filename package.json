@@ -15,7 +15,8 @@
     "types:generate": "node scripts/types.mjs generate",
     "types:check": "node scripts/types.mjs check",
     "test:coverage": "vitest run --coverage",
-    "duplication": "jscpd --threshold 3 --min-tokens 50 --min-lines 5 --ignore \"**/*.test.*,**/.next/**,**/node_modules/**,**/types.ts\" src"
+    "duplication": "jscpd --threshold 3 --min-tokens 50 --min-lines 5 --ignore \"**/*.test.*,**/.next/**,**/node_modules/**,**/types.ts\" src",
+    "session:upload": "node scripts/upload-session.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11",
