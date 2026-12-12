@@ -176,18 +176,21 @@ do $$
 declare
   a constant uuid := '00000000-0000-4000-8000-0000000000a1';
   v_agent uuid;
-  p_tokoin uuid; p_agoe uuid; p_be uuid; p_bag uuid; p_kodj uuid; p_adido uuid;
+  v_manager uuid;
+  p_tokoin uuid; p_agoe uuid; p_be uuid; p_bag uuid; p_kodj uuid; p_adido uuid; p_adido8 uuid;
   c1 uuid; c2 uuid; c3 uuid; c4 uuid; c5 uuid; c6 uuid; c7 uuid;
   i uuid; v uuid;
   v_today date := (now() at time zone 'Africa/Lome')::date;
 begin
   select id into v_agent from public.membership where agency_id = a and user_id = '00000000-0000-4000-8000-000000000a03';
+  select id into v_manager from public.membership where agency_id = a and user_id = '00000000-0000-4000-8000-000000000a01';
   select id into p_tokoin from public.property where agency_id = a and title like 'Appartement lumineux%';
   select id into p_agoe from public.property where agency_id = a and title like 'Maison familiale%';
   select id into p_be from public.property where agency_id = a and title like 'Chambre-salon%';
   select id into p_bag from public.property where agency_id = a and title like 'Terrain viabilis%';
   select id into p_kodj from public.property where agency_id = a and title like 'Appartement meubl%';
   select id into p_adido from public.property where agency_id = a and title like 'Appartement réservé%';
+  select id into p_adido8 from public.property where agency_id = a and title like 'Villa d''angle%';
 
   insert into public.contact (agency_id, full_name, phone_e164, email, consent_at, consent_source)
   select a, x.n, x.p, x.e, now(), x.s::public.consent_source
@@ -240,15 +243,23 @@ begin
   values (a, p_be, c6, date_trunc('hour', now()) - interval '5 days', v_agent) returning id into v;
   update public.visit set status = 'no_show' where id = v;
 
-  -- Visite annulée par l'agence.
+  -- Visite annulée par le système (H.9 : bien devenu indisponible).
   insert into public.visit (agency_id, property_id, contact_id, starts_at, agent_id)
   values (a, p_bag, c7, date_trunc('hour', now()) + interval '4 days', v_agent) returning id into v;
-  update public.visit set status = 'cancelled', cancelled_by = 'agency', cancel_reason = 'agency', cancelled_at = now() where id = v;
+  update public.visit set status = 'cancelled', cancelled_by = 'system', cancel_reason = 'property_unavailable', cancelled_at = now() where id = v;
 
   -- Visite à réaffecter (l'agent n'est plus disponible).
   insert into public.visit (agency_id, property_id, contact_id, starts_at, agent_id)
   values (a, p_adido, c2, date_trunc('hour', now()) + interval '6 days', v_agent) returning id into v;
   update public.visit set status = 'to_reassign' where id = v;
+
+  -- Visite affectée dont l'heure est passée : B-67 peut être renseigné (F.3).
+  insert into public.visit (agency_id, property_id, contact_id, starts_at, agent_id)
+  values (a, p_adido8, c6, date_trunc('hour', now()) - interval '1 day', v_agent);
+
+  -- Visite d'un autre agent : la portée « siennes » de G.3 masque la visite à l'agent Démo.
+  insert into public.visit (agency_id, property_id, contact_id, starts_at, agent_id)
+  values (a, p_agoe, c7, date_trunc('hour', now()) + interval '5 days', v_manager);
 
   -- Étapes de F.5 non couvertes par les visites : « Perdu » ; contact anonymisé (BO-20).
   update public.contact set stage = 'lost' where id = c4;

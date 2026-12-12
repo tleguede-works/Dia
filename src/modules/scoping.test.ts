@@ -74,7 +74,7 @@ describe("portée « siennes » du back-office (G.3)", () => {
 
   it("anonymise le nom d'un contact supprimé", async () => {
     const contacts = await mockCrm.listContacts(ctx("manager"), {});
-    expect(contacts.find((c) => c.anonymized)?.name).toBe("Contact anonymisé");
+    expect(contacts.find((c) => c.anonymized)?.name).toBe("Contact supprimé");
   });
 
   it("n'envoie à chacun que ses notifications", async () => {

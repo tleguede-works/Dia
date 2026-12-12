@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_TIMEZONE, formatDate, formatDateLong, formatTime, todayIn } from "./dates";
+import {
+  DEFAULT_TIMEZONE,
+  formDate,
+  formTime,
+  formatDate,
+  formatDateLong,
+  formatTime,
+  todayIn,
+} from "./dates";
 
 describe("formats de date et d'heure", () => {
   it("formate « 05/12/2026 »", () => {
@@ -24,6 +32,14 @@ describe("formats de date et d'heure", () => {
     expect(formatTime("2026-12-05T13:30:00Z", "Europe/Paris")).toBe("14 h 30");
     expect(formatDate("2026-12-05T23:30:00Z", "Europe/Paris")).toBe("06/12/2026");
     expect(formatDate("2026-12-05T23:30:00Z")).toBe("05/12/2026");
+  });
+});
+
+describe("valeurs des champs de formulaire", () => {
+  it("donne la date au format AAAA-MM-JJ et l'heure au format HH:mm du fuseau", () => {
+    expect(formDate("2026-12-05T10:00:00Z")).toBe("2026-12-05");
+    expect(formTime("2026-12-05T09:05:00Z")).toBe("09:05");
+    expect(formTime("2026-12-05T13:30:00Z", "Europe/Paris")).toBe("14:30");
   });
 });
 
