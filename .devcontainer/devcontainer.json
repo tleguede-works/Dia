@@ -14,9 +14,6 @@
       "dockerDashComposeVersion": "v2"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers-extra/features/supabase-cli:1": {
-      "version": "3.5.0"
-    },
     "ghcr.io/devcontainer-community/devcontainer-features/opencode.ai:1": {
       "version": "2.4.5"
     }
