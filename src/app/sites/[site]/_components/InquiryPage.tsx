@@ -11,6 +11,7 @@ import { getAgencyByHost, getProperty } from "@/server/public";
 import {
   AsideBlock,
   FormBlock,
+  FormNote,
   Page,
   PageIntro,
   PriceText,
@@ -52,7 +53,9 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
           <PageIntro>
             <h1>{visit ? fr.site.inquiry.visitTitle : fr.site.inquiry.questionTitle}</h1>
             <p>{fr.site.inquiry.about(property.title, property.reference)}</p>
+            <p>{fr.site.inquiry.responseTime(agency.response_delay_hours)}</p>
             {visit && <p>{fr.site.inquiry.freeVisit}</p>}
+            <FormNote>{fr.site.inquiry.requiredHint}</FormNote>
           </PageIntro>
           <InquiryForm
             kind={kind}

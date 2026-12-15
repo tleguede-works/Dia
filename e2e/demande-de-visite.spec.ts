@@ -42,7 +42,9 @@ test("envoie une demande de visite sans compte et annonce le délai de réponse 
   await expect(
     page.getByRole("heading", { name: "Votre demande de visite est envoyée" }),
   ).toBeVisible();
-  await expect(page.getByText(/sous 24 h/)).toBeVisible();
+  await expect(
+    page.getByText(/sous 24 h\. On ne paie jamais avant d'avoir visité\./),
+  ).toBeVisible();
 });
 
 test("envoie une question sur un bien (PUB-06)", async ({ page }) => {

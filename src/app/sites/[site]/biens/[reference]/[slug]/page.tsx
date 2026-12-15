@@ -163,6 +163,7 @@ async function PropertyContent({ params }: PropertyPageProps) {
         </DetailIntro>
         <DetailAside>
           <Actions>{mainAction(agency, property)}</Actions>
+          <p>{fr.site.property.responseTime(agency.response_delay_hours)}</p>
           <TrustText>{fr.site.property.trust}</TrustText>
           <AsideBlock>
             <strong>{agency.name}</strong>
@@ -195,6 +196,7 @@ async function PropertyContent({ params }: PropertyPageProps) {
           )}
         </DetailMain>
       </DetailLayout>
+
       <TrackView reference={property.reference} />
       <Suspense fallback={null}>
         <Similar agencyId={agency.id} propertyId={property.id} />

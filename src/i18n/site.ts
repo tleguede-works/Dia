@@ -40,8 +40,10 @@ export const siteTexts = {
       price_desc: "Prix décroissant",
     },
     filters: "Filtres",
+    activeFilters: "Filtres actifs",
     transaction: "Transaction",
     transactions: { any: "Tous", rent: "Louer", sale: "Acheter" },
+    city: "Ville",
     type: "Type de bien",
     neighborhood: "Quartier",
     budgetMin: "Budget minimum (FCFA)",
@@ -49,6 +51,7 @@ export const siteTexts = {
     anyOption: "Tous",
     apply: "Voir les résultats",
     clear: "Effacer les filtres",
+    removeFilter: (label: string) => `Retirer le filtre ${label}`,
     empty: {
       title: "Aucun bien ne correspond à votre recherche",
       text: "Essayez un autre quartier ou élargissez votre budget.",
@@ -73,6 +76,7 @@ export const siteTexts = {
     visitFee: "Frais de visite",
     freeVisit: "Visite gratuite",
     trust: "On ne paie jamais avant d'avoir visité.",
+    responseTime: (hours: number) => `Réponse de l'agence sous ${hours} h.`,
     description: "Description",
     features: "Caractéristiques",
     similar: "Biens similaires",
@@ -118,6 +122,9 @@ export const siteTexts = {
     submitVisit: "Envoyer ma demande de visite",
     sending: "Envoi en cours",
     freeVisit: "La visite est gratuite et sans engagement.",
+    requiredHint: "Les champs sans la mention « facultatif » sont obligatoires.",
+    responseTime: (hours: number) => `L'agence vous répond sur WhatsApp sous ${hours} h.`,
+    directTitle: "Vous préférez échanger directement ?",
     errors: {
       name: "Entrez votre nom (2 à 80 caractères).",
       phone: "Ce numéro est incomplet. Exemple : 90 00 00 00.",
@@ -140,6 +147,7 @@ export const siteTexts = {
       text: (hours: number) =>
         `L'agence vous répond sur WhatsApp sous ${hours} h. On ne paie jamais avant d'avoir visité.`,
       back: "Voir d'autres biens",
+      followUp: "Bonjour, je viens d'envoyer une demande depuis votre site.",
     },
   },
   contact: {

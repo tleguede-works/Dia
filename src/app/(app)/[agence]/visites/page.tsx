@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/dia/EmptyState";
 import { PageHeader } from "@/components/dia/PageHeader";
 import { fr } from "@/i18n/fr";
 import { crmData, type VisitItem } from "@/modules/crm";
+import { can } from "@/lib/permissions";
 import { requireContext } from "@/server/auth";
 import { ListFilters, type FilterItem } from "../_components/list-filters";
 import { Controls, Stack } from "../_components/layout";
@@ -44,7 +45,16 @@ export default screen(async function VisitsPage({ params, searchParams }: Props)
 
   return (
     <Stack>
-      <PageHeader title={text.title} />
+      <PageHeader
+        title={text.title}
+        actions={
+          can(ctx.role, "visit.create") ? (
+            <ButtonLink href={`${base}/visites/nouvelle`} icon="calendar">
+              {fr.bo.visits.schedule.titleCreate}
+            </ButtonLink>
+          ) : undefined
+        }
+      />
       <Controls>
         <ListFilters items={filters} label={text.title} />
       </Controls>

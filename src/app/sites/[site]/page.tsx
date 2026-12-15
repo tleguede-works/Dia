@@ -4,9 +4,9 @@ import { EmptyState } from "@/components/dia/EmptyState";
 import { Hero } from "@/components/dia/Hero";
 import { fr } from "@/i18n/fr";
 import { siteRoutes } from "@/lib/routes";
-import { getAgencyByHost, getHomeSections } from "@/server/public";
+import { getAgencyByHost, getHomeSections, getSearchFacets } from "@/server/public";
 import { notFound } from "next/navigation";
-import { Page, Section } from "./_components/layout";
+import { Actions, Page, Section } from "./_components/layout";
 import { PropertyGrid } from "./_components/PropertyGrid";
 
 type SitePageProps = { params: Promise<{ site: string }> };
@@ -18,16 +18,41 @@ async function HomeContent({ params }: SitePageProps) {
   const { site } = await params;
   const agency = await getAgencyByHost(site);
   if (!agency) notFound();
-  const sections = await getHomeSections(agency.id);
+  const [sections, facets] = await Promise.all([
+    getHomeSections(agency.id),
+    getSearchFacets(agency.id),
+  ]);
   const visible = SECTION_ORDER.filter((key) => sections[key].length > 0);
+  const landType = facets?.types.find((type) => type.name === "Terrain")?.id;
   return (
     <>
       <Hero title={fr.site.home.heroTitle} text={fr.site.home.heroText}>
-        <div>
+        <Actions>
           <ButtonLink href={siteRoutes.search()} variant="accent" icon="search">
             {fr.site.nav.search}
           </ButtonLink>
-        </div>
+          <ButtonLink
+            href={siteRoutes.search({ transaction: "rent" })}
+            variant="secondary"
+            size="sm"
+          >
+            {fr.site.home.rent}
+          </ButtonLink>
+          <ButtonLink
+            href={siteRoutes.search({ transaction: "sale" })}
+            variant="secondary"
+            size="sm"
+          >
+            {fr.site.home.sale}
+          </ButtonLink>
+          <ButtonLink
+            href={siteRoutes.search(landType ? { type: landType } : {})}
+            variant="secondary"
+            size="sm"
+          >
+            {fr.site.home.land}
+          </ButtonLink>
+        </Actions>
       </Hero>
       <Page>
         {visible.length === 0 && (
