@@ -15,18 +15,38 @@ export type SiteFooterProps = {
   contact?: ReactNode;
 };
 
+const FOOTER_MAX_WIDTH_PX = 1200;
+
 const Root = styled("footer")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(6),
-  padding: `${theme.spacing(10)} ${theme.spacing(5)}`,
   background: v("surface-200"),
   color: v("ink"),
+  padding: `${theme.spacing(10)} 0`,
+  "& .inner": {
+    display: "grid",
+    gap: theme.spacing(6),
+    width: "100%",
+    maxWidth: FOOTER_MAX_WIDTH_PX,
+    margin: "0 auto",
+    padding: `0 ${theme.spacing(5)}`,
+    [theme.breakpoints.up("sm")]: { paddingInline: theme.spacing(6) },
+    [theme.breakpoints.up("md")]: {
+      gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr)",
+      alignItems: "start",
+      columnGap: theme.spacing(10),
+    },
+  },
   "& .brand": { ...theme.typography.titleMd },
   "& .about": {
     ...theme.typography.body,
     margin: `${theme.spacing(2)} 0 0`,
     color: v("ink-muted"),
     maxWidth: "48ch",
+  },
+  "& address": {
+    fontStyle: "normal",
+    display: "grid",
+    gap: theme.spacing(1),
+    justifyItems: "start",
   },
   "& ul": {
     display: "flex",
@@ -43,27 +63,35 @@ const Root = styled("footer")(({ theme }) => ({
     minHeight: 44,
     color: v("ink"),
   },
-  "& .powered": { ...theme.typography.caption, color: v("ink-muted") },
+  "& .powered": {
+    ...theme.typography.caption,
+    color: v("ink-muted"),
+    paddingTop: theme.spacing(4),
+    borderTop: `1px solid ${v("line")}`,
+    [theme.breakpoints.up("md")]: { gridColumn: "1 / -1" },
+  },
 }));
 
 export function SiteFooter({ brand, about, links, contact }: SiteFooterProps) {
   return (
     <Root>
-      <div>
-        <div className="brand">{brand}</div>
-        {about && <p className="about">{about}</p>}
+      <div className="inner">
+        <div>
+          <div className="brand">{brand}</div>
+          {about && <p className="about">{about}</p>}
+        </div>
+        {contact}
+        <nav aria-label={fr.footer.legal}>
+          <ul>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="powered">{fr.footer.poweredBy}</div>
       </div>
-      {contact}
-      <nav aria-label={fr.footer.legal}>
-        <ul>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="powered">{fr.footer.poweredBy}</div>
     </Root>
   );
 }

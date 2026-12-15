@@ -23,7 +23,7 @@ export default screen(async function InviteMemberPage({ params }: Props) {
     <Stack>
       <PageHeader
         title={fr.bo.team.invite.title}
-        description={ctx.agency.name}
+
         breadcrumb={[
           { label: fr.bo.team.title, href: `${base}/equipe` },
           { label: fr.bo.team.invite.title },

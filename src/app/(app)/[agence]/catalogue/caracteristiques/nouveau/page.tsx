@@ -21,7 +21,7 @@ export default screen(async function NewFeaturePage({ params }: Props) {
   return (
     <CatalogItemPage
       title={fr.bo.catalog.features.form.titleCreate}
-      description={ctx.agency.name}
+
       breadcrumb={[
         { label: fr.bo.catalog.features.title, href: `${base}/catalogue/caracteristiques` },
         { label: fr.bo.catalog.features.form.titleCreate },

@@ -7,7 +7,7 @@ import { fr } from "@/i18n/fr";
 import { siteRoutes } from "@/lib/routes";
 import { parseSearchQuery } from "@/lib/search-query";
 import { getAgencyByHost, getSearchFacets, publicApi } from "@/server/public";
-import { PageStack } from "../_components/layout";
+import { PageIntro, PageStack } from "../_components/layout";
 import { PropertyGrid } from "../_components/PropertyGrid";
 import { ResultsSkeleton } from "../_components/ResultsSkeleton";
 import { SearchPager } from "../_components/SearchPager";
@@ -33,8 +33,10 @@ async function Results({ params, searchParams }: SearchPageProps) {
   ]);
   return (
     <>
-      <h1>{fr.site.search.title}</h1>
-      <p aria-live="polite">{fr.site.search.heading(result.total)}</p>
+      <PageIntro>
+        <h1>{fr.site.search.title}</h1>
+        <p aria-live="polite">{fr.site.search.heading(result.total)}</p>
+      </PageIntro>
       <SearchToolbar facets={facets} query={query} total={result.total} />
       {result.items.length === 0 ? (
         <EmptyState

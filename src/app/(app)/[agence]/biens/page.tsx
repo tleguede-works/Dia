@@ -8,7 +8,7 @@ import { PROPERTY_STATUS } from "@/lib/property-status";
 import { catalogData, type PropertyFilters } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
 import { ListFilters, ListSearch, type FilterItem } from "../_components/list-filters";
-import { Stack } from "../_components/layout";
+import { Controls, Stack } from "../_components/layout";
 import { screen } from "../_components/screen";
 import { PropertyList } from "./_components/PropertyList";
 
@@ -66,7 +66,7 @@ export default screen(async function PropertiesPage({ params, searchParams }: Pr
     <Stack>
       <PageHeader
         title={text.title}
-        description={ctx.agency.name}
+
         actions={
           can(ctx.role, "property.create") ? (
             <ButtonLink href={`${base}/biens/nouveau`} icon="plus">
@@ -75,14 +75,16 @@ export default screen(async function PropertiesPage({ params, searchParams }: Pr
           ) : undefined
         }
       />
-      <ListSearch
-        label={text.list.searchLabel}
-        placeholder={text.list.searchPlaceholder}
-        defaultValue={q}
-        submitLabel={fr.field.searchLabel}
-        hidden={{ statut: status }}
-      />
-      <ListFilters items={items} label={text.title} />
+      <Controls>
+        <ListSearch
+          label={text.list.searchLabel}
+          placeholder={text.list.searchPlaceholder}
+          defaultValue={q}
+          submitLabel={fr.field.searchLabel}
+          hidden={{ statut: status }}
+        />
+        <ListFilters items={items} label={text.title} />
+      </Controls>
       {result.items.length === 0 ? (
         <EmptyState
           title={filtered ? text.list.filteredEmpty : text.list.emptyTitle}

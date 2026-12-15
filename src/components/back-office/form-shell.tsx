@@ -7,12 +7,18 @@ import { fr } from "@/i18n/fr";
 import type { AppError } from "@/lib/errors";
 import { v } from "@/theme/vars";
 
-/** Formulaire du back-office : une colonne, largeur de lecture, mêmes écarts partout. */
+/** Formulaire du back-office : un panneau lisible, une colonne, mêmes écarts partout. */
 export const BackOfficeForm = styled("form")(({ theme }) => ({
   display: "grid",
   gap: theme.spacing(5),
-  maxWidth: "36rem",
+  width: "100%",
+  maxWidth: "44rem",
+  padding: theme.spacing(6),
+  borderRadius: v("radius-xl"),
+  background: v("surface-raised"),
+  boxShadow: v("shadow-1"),
   color: v("ink"),
+  [theme.breakpoints.down("sm")]: { padding: theme.spacing(4) },
 }));
 
 /** Deux champs côte à côte dès 720 px (jour et heure). */

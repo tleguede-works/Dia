@@ -21,7 +21,7 @@ export default screen(async function NewTypePage({ params }: Props) {
   return (
     <CatalogItemPage
       title={fr.bo.catalog.types.form.titleCreate}
-      description={ctx.agency.name}
+
       breadcrumb={[
         { label: fr.bo.catalog.types.title, href: `${base}/catalogue` },
         { label: fr.bo.catalog.types.form.titleCreate },

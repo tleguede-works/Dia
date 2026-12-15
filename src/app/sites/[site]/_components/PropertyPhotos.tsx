@@ -11,11 +11,14 @@ export type PropertyPhotosProps = {
   galleryHref: string;
 };
 
+const GALLERY_DESKTOP_HEIGHT_PX = 440;
+
 const NoPhoto = styled("div")(({ theme }) => ({
   position: "relative",
   aspectRatio: "4 / 3",
   overflow: "hidden",
   borderRadius: theme.shape.borderRadius,
+  [theme.breakpoints.up("md")]: { aspectRatio: "auto", height: GALLERY_DESKTOP_HEIGHT_PX },
 }));
 
 /** Photos de la fiche (PUB-04). Un bien sans photo montre le motif de marque, jamais une zone vide. */

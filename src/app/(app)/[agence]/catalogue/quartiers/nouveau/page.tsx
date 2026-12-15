@@ -21,7 +21,7 @@ export default screen(async function NewNeighborhoodPage({ params }: Props) {
   return (
     <CatalogItemPage
       title={fr.bo.catalog.neighborhoods.form.titleCreate}
-      description={ctx.agency.name}
+
       breadcrumb={[
         { label: fr.bo.catalog.neighborhoods.title, href: `${base}/catalogue/quartiers` },
         { label: fr.bo.catalog.neighborhoods.form.titleCreate },

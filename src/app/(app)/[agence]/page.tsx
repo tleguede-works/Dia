@@ -37,7 +37,7 @@ export default screen(async function Dashboard({ params }: AgencyParams) {
     <Stack>
       <PageHeader
         title={text.greeting(ctx.userName)}
-        description={ctx.agency.name}
+
         actions={
           can(ctx.role, "property.create") ? (
             <ButtonLink href={`${base}/biens/nouveau`} icon="plus">

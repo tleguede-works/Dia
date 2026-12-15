@@ -35,7 +35,7 @@ async function HomeContent({ params }: SitePageProps) {
         )}
         {visible.map((key) => (
           <Section key={key} id={`rubrique-${key}`} title={fr.site.home[key]}>
-            <PropertyGrid items={sections[key]} />
+            <PropertyGrid items={sections[key]} spotlight={key === "featured"} />
           </Section>
         ))}
         {visible.length > 0 && (

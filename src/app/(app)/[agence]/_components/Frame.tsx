@@ -53,6 +53,7 @@ const Root = styled("div")(({ theme }) => ({
     padding: theme.spacing(5),
     [theme.breakpoints.up("md")]: { padding: theme.spacing(8) },
   },
+  "& .page": { width: "100%", maxWidth: 1280, margin: "0 auto" },
 }));
 
 const Bell = styled(Link)(({ theme }) => ({
@@ -81,7 +82,8 @@ const SidebarFooter = styled("div")(({ theme }) => ({
   ...theme.typography.bodySm,
   display: "grid",
   gap: theme.spacing(1),
-  "& small": { color: v("ink-muted") },
+  paddingTop: theme.spacing(4),
+  borderTop: `1px solid ${v("line")}`,
 }));
 
 function activeOf(items: readonly NavItem[], pathname: string): string | undefined {
@@ -145,10 +147,10 @@ export function Frame({
         <Sidebar
           items={items}
           active={active}
+          brand={fr.common.brand}
           footer={
             <SidebarFooter>
               <strong>{agencyName}</strong>
-              <small>{fr.bo.roles[role]}</small>
             </SidebarFooter>
           }
         />
@@ -194,7 +196,9 @@ export function Frame({
             </>
           }
         />
-        <main id="contenu">{children}</main>
+        <main id="contenu">
+          <div className="page">{children}</div>
+        </main>
       </div>
       <div className="bottom">
         <BottomBar items={items.slice(0, BOTTOM_ITEMS)} active={active} />

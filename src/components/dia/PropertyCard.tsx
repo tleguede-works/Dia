@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { styled } from "@mui/material/styles";
@@ -25,6 +26,8 @@ export type PropertyCardProps = {
   baths?: number;
   area?: number;
   tag?: string;
+  /** Référence, statut, échéance : une ligne d'information au-dessus du prix (back-office). */
+  meta?: ReactNode;
   layout?: "grid" | "list";
   /** Destination de la fiche : la carte est un seul lien, atteignable au clavier. */
   href: string;
@@ -51,14 +54,17 @@ const Root = styled(Link)(({ theme }) => ({
   },
 }));
 
-const PhotoBox = styled("div")({
+const PhotoBox = styled("div")(({ theme }) => ({
   position: "relative",
   aspectRatio: PHOTO_RATIO,
   background: v("surface-200"),
   flex: "none",
   "& img": { width: "100%", height: "100%", objectFit: "cover", display: "block" },
-  "[data-layout='list'] &": { width: `min(${LIST_PHOTO_WIDTH_PX / 2}px, 40%)` },
-});
+  "[data-layout='list'] &": {
+    width: `min(${LIST_PHOTO_WIDTH_PX / 2}px, 40%)`,
+    [theme.breakpoints.down("sm")]: { width: "100%" },
+  },
+}));
 
 const Tag = styled("span")(({ theme }) => ({
   ...theme.typography.caption,
@@ -80,6 +86,15 @@ const Body = styled("div")(({ theme }) => ({
   minWidth: 0,
 }));
 
+const Meta = styled("div")(({ theme }) => ({
+  ...theme.typography.caption,
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: theme.spacing(2),
+  marginBottom: theme.spacing(1),
+  color: v("ink-muted"),
+}));
 const Price = styled("p")(({ theme }) => ({ ...theme.typography.priceLg, margin: 0 }));
 const Title = styled("h3")(({ theme }) => ({ ...theme.typography.titleSm, margin: 0 }));
 const Place = styled("p")(({ theme }) => ({
@@ -112,6 +127,7 @@ export function PropertyCard({
   baths,
   area,
   tag,
+  meta,
   layout = "grid",
   href,
 }: PropertyCardProps) {
@@ -137,6 +153,7 @@ export function PropertyCard({
         {tag && <Tag>{tag}</Tag>}
       </PhotoBox>
       <Body>
+        {meta && <Meta>{meta}</Meta>}
         <Price>
           {price === null ? fr.property.priceMissing : formatPrice(price, per ?? "once")}
         </Price>

@@ -11,12 +11,12 @@ export const Page = styled("div")(({ theme }) => ({
   width: "100%",
   maxWidth: CONTENT_MAX_PX,
   margin: "0 auto",
-  padding: `${theme.spacing(6)} ${theme.spacing(5)}`,
-  [theme.breakpoints.up("sm")]: { paddingInline: theme.spacing(6) },
+  padding: `${theme.spacing(6)} ${theme.spacing(5)} ${theme.spacing(12)}`,
+  [theme.breakpoints.up("sm")]: { paddingTop: theme.spacing(8), paddingInline: theme.spacing(6) },
   color: v("ink"),
   display: "grid",
   alignContent: "start",
-  gap: theme.spacing(5),
+  gap: theme.spacing(6),
   "& p": { margin: 0 },
   "& h1": { ...theme.typography.displayLg, margin: 0 },
 }));
@@ -24,11 +24,29 @@ export const Page = styled("div")(({ theme }) => ({
 /** Page de liste : titre, outils, résultats espacés de `space-5`. */
 export const PageStack = Page;
 
+/** Groupe titre + sous-titre d'une page : un seul bloc de lecture avant les résultats. */
+export const PageIntro = styled("header")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(2),
+  "& p": { ...theme.typography.bodyLg, color: v("ink-muted") },
+}));
+
+/** En-tête d'une fiche : titre, prix et statut menés par le même bloc. */
+export const DetailIntro = styled("header")(({ theme }) => ({
+  gridArea: "intro",
+  display: "grid",
+  gap: theme.spacing(2),
+  alignContent: "start",
+  "& h1": { ...theme.typography.displayLg, margin: 0 },
+  "& .meta": { ...theme.typography.bodySm, color: v("ink-muted") },
+  "& .flags": { display: "flex", flexWrap: "wrap", gap: theme.spacing(2), alignItems: "center" },
+  "& .hint": { ...theme.typography.bodySm, color: v("ink-muted") },
+}));
+
 const SectionRoot = styled("section")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(4),
-  marginBottom: theme.spacing(10),
   "& > h2": { ...theme.typography.displayMd, margin: 0 },
 }));
 
@@ -49,7 +67,100 @@ export const CardGrid = styled("div")(({ theme }) => ({
   gap: theme.spacing(5),
   gridTemplateColumns: "minmax(0, 1fr)",
   [theme.breakpoints.up("sm")]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
-  [theme.breakpoints.up("md")]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
+  [theme.breakpoints.up("md")]: {
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: theme.spacing(6),
+  },
+}));
+
+/** Un bien mis en avant seul : une carte horizontale plus large au lieu d'une colonne vide. */
+export const SpotlightGrid = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(5),
+  maxWidth: "48rem",
+}));
+
+/** Fiche d'un bien : les photos, puis le titre, les détails et le panneau d'action collant. */
+export const DetailLayout = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gridTemplateAreas: '"intro" "aside" "main"',
+  [theme.breakpoints.up("lg")]: {
+    gridTemplateColumns: "minmax(0, 1fr) minmax(18rem, 22rem)",
+    gridTemplateAreas: '"intro aside" "main aside"',
+    columnGap: theme.spacing(10),
+    alignItems: "start",
+  },
+}));
+
+/** Panneau latéral de la fiche : actions et contact, sous le pouce sur mobile. */
+export const DetailAside = styled("aside")(({ theme }) => ({
+  gridArea: "aside",
+  display: "grid",
+  gap: theme.spacing(5),
+  padding: theme.spacing(5),
+  borderRadius: v("radius-xl"),
+  background: v("surface-raised"),
+  boxShadow: v("shadow-1"),
+  [theme.breakpoints.up("lg")]: { position: "sticky", top: theme.spacing(20) },
+}));
+
+export const DetailMain = styled("div")(({ theme }) => ({
+  gridArea: "main",
+  display: "grid",
+  gap: theme.spacing(8),
+  alignContent: "start",
+  minWidth: 0,
+}));
+
+/** Texte de confiance ou d'aide dans un panneau latéral. */
+export const TrustText = styled("p")(({ theme }) => ({
+  ...theme.typography.bodySm,
+  color: v("ink-muted"),
+}));
+
+/** Bloc d'identité dans un panneau latéral (agence, coordonnées). */
+export const AsideBlock = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(3),
+  paddingTop: theme.spacing(4),
+  borderTop: `1px solid ${v("line")}`,
+}));
+
+/** Formulaire public en deux colonnes : saisie à gauche, récapitulatif du bien à droite. */
+export const SplitLayout = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  gridTemplateColumns: "minmax(0, 1fr)",
+  alignItems: "start",
+  [theme.breakpoints.up("lg")]: {
+    gridTemplateColumns: "minmax(0, 40rem) minmax(16rem, 21rem)",
+    justifyContent: "space-between",
+    gap: theme.spacing(8),
+  },
+}));
+
+/** Colonne de saisie d'un formulaire public : le formulaire remplit sa colonne. */
+export const FormBlock = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  alignContent: "start",
+  minWidth: 0,
+  "& form": { maxWidth: "100%" },
+}));
+
+/** Récapitulatif du bien à côté du formulaire public. */
+export const SideCard = styled("aside")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(4),
+  padding: theme.spacing(5),
+  borderRadius: v("radius-xl"),
+  background: v("surface-raised"),
+  boxShadow: v("shadow-1"),
+  [theme.breakpoints.up("lg")]: { position: "sticky", top: theme.spacing(20) },
+  "& h2": { ...theme.typography.titleMd, margin: 0 },
+  "& .meta": { ...theme.typography.bodySm, color: v("ink-muted") },
 }));
 
 /** Prix de la fiche : famille `display`, chiffres tabulaires (design-system.md §Type). */

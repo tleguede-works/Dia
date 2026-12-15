@@ -21,19 +21,27 @@ export type SiteHeaderProps = {
 // Sous 720 px la navigation se range derrière le bouton menu (design/components/SiteHeader).
 const COLLAPSE_QUERY = "@media (max-width: 719.95px)";
 
+const HEADER_MAX_WIDTH_PX = 1200;
+
 const Root = styled("header")(({ theme }) => ({
   position: "sticky",
   top: 0,
   zIndex: v("z-nav"),
-  display: "flex",
-  alignItems: "center",
-  gap: theme.spacing(4),
-  minHeight: 64,
-  padding: `0 ${theme.spacing(5)}`,
   background: v("surface-glass"),
   backdropFilter: `blur(${v("blur-glass")})`,
   borderBottom: `1px solid ${v("line")}`,
   "@supports not (backdrop-filter: blur(1px))": { background: v("surface-100") },
+  "& .inner": {
+    display: "flex",
+    alignItems: "center",
+    gap: theme.spacing(4),
+    width: "100%",
+    maxWidth: HEADER_MAX_WIDTH_PX,
+    minHeight: 64,
+    margin: "0 auto",
+    padding: `0 ${theme.spacing(5)}`,
+    [theme.breakpoints.up("sm")]: { paddingInline: theme.spacing(6) },
+  },
   "& .brand": {
     ...theme.typography.titleMd,
     display: "inline-flex",
@@ -51,34 +59,36 @@ export function SiteHeader({ brand, items = [], active, action }: SiteHeaderProp
   const [open, setOpen] = useState(false);
   return (
     <Root>
-      <Link className="brand" href="/">
-        {brand}
-      </Link>
-      <div className="spacer" />
-      {items.length > 0 && (
-        <div className="desktop">
-          <NavList items={items} active={active} label={fr.nav.site} orientation="horizontal" />
-        </div>
-      )}
-      {action}
-      {items.length > 0 && (
-        <div className="mobile">
-          <IconButton
-            icon="menu"
-            label={fr.nav.openMenu}
-            aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
-          />
-          <Sheet
-            open={open}
-            variant="drawer"
-            title={fr.nav.siteMenuTitle}
-            onClose={() => setOpen(false)}
-          >
-            <NavList items={items} active={active} label={fr.nav.site} />
-          </Sheet>
-        </div>
-      )}
+      <div className="inner">
+        <Link className="brand" href="/">
+          {brand}
+        </Link>
+        <div className="spacer" />
+        {items.length > 0 && (
+          <div className="desktop">
+            <NavList items={items} active={active} label={fr.nav.site} orientation="horizontal" />
+          </div>
+        )}
+        {action}
+        {items.length > 0 && (
+          <div className="mobile">
+            <IconButton
+              icon="menu"
+              label={fr.nav.openMenu}
+              aria-haspopup="dialog"
+              onClick={() => setOpen(true)}
+            />
+            <Sheet
+              open={open}
+              variant="drawer"
+              title={fr.nav.siteMenuTitle}
+              onClose={() => setOpen(false)}
+            >
+              <NavList items={items} active={active} label={fr.nav.site} />
+            </Sheet>
+          </div>
+        )}
+      </div>
     </Root>
   );
 }

@@ -13,6 +13,7 @@ import { fr } from "@/i18n/fr";
 import { siteRoutes, type SearchQuery } from "@/lib/routes";
 import type { SearchFacets } from "@/server/public";
 import { SEARCH_SORTS } from "@/server/public/schemas";
+import { v } from "@/theme/vars";
 
 export type SearchToolbarProps = { facets: SearchFacets | null; query: SearchQuery; total: number };
 
@@ -22,12 +23,25 @@ const Bar = styled("div")(({ theme }) => ({
   alignItems: "end",
   justifyContent: "space-between",
   gap: theme.spacing(4),
+  padding: theme.spacing(4),
+  borderRadius: v("radius-lg"),
+  background: v("surface-raised"),
+  boxShadow: v("shadow-1"),
+  [theme.breakpoints.down("sm")]: { alignItems: "stretch" },
 }));
 
 const Fields = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(5),
+}));
+
+const SortField = styled("div")(({ theme }) => ({
+  minWidth: 220,
+  [theme.breakpoints.down("sm")]: {
+    width: "100%",
+    "& > div": { width: "100%" },
+  },
 }));
 
 const toAmount = (value: string) => (value.trim() === "" ? undefined : Number(value));
@@ -65,12 +79,14 @@ export function SearchToolbar({ facets, query, total }: SearchToolbarProps) {
       >
         {fr.site.search.filters}
       </Button>
-      <Select
-        label={fr.site.search.sortLabel}
-        value={query.sort ?? "recommended"}
-        onChange={(event) => go({ ...query, sort: event.target.value as SearchQuery["sort"] })}
-        options={SEARCH_SORTS.map((sort) => ({ value: sort, label: fr.site.search.sorts[sort] }))}
-      />
+      <SortField>
+        <Select
+          label={fr.site.search.sortLabel}
+          value={query.sort ?? "recommended"}
+          onChange={(event) => go({ ...query, sort: event.target.value as SearchQuery["sort"] })}
+          options={SEARCH_SORTS.map((sort) => ({ value: sort, label: fr.site.search.sorts[sort] }))}
+        />
+      </SortField>
       <FiltersDrawer
         open={open}
         variant={isDesktop ? "drawer" : "sheet"}

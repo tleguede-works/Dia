@@ -7,7 +7,7 @@ import { fr } from "@/i18n/fr";
 import { crmData, INQUIRY_STATUSES, type InquiryItem } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { ListFilters, type FilterItem } from "../_components/list-filters";
-import { Stack } from "../_components/layout";
+import { Controls, Stack } from "../_components/layout";
 import { inquiryColumns } from "../_components/table-columns";
 import { screen } from "../_components/screen";
 
@@ -45,8 +45,10 @@ export default screen(async function InquiriesPage({ params, searchParams }: Pro
 
   return (
     <Stack>
-      <PageHeader title={text.title} description={ctx.agency.name} />
-      <ListFilters items={filters} label={text.title} />
+      <PageHeader title={text.title} />
+      <Controls>
+        <ListFilters items={filters} label={text.title} />
+      </Controls>
       {items.length === 0 ? (
         <EmptyState
           title={status ? text.list.filteredEmpty : text.list.emptyTitle}

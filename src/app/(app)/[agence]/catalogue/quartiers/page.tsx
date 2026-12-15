@@ -29,7 +29,7 @@ export default screen(async function CatalogNeighborhoodsPage({ params }: Props)
   return (
     <CatalogItemPage
       title={text.neighborhoods.title}
-      description={ctx.agency.name}
+
       actions={
         <ButtonLink href={`${base}/catalogue/quartiers/nouveau`} icon="plus">
           {text.neighborhoods.create}

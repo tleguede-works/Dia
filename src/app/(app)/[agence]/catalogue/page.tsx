@@ -29,7 +29,7 @@ export default screen(async function CatalogTypesPage({ params }: Props) {
   return (
     <CatalogItemPage
       title={text.types.title}
-      description={ctx.agency.name}
+
       actions={
         <ButtonLink href={`${base}/catalogue/types/nouveau`} icon="plus">
           {text.types.create}

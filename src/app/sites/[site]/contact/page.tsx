@@ -5,7 +5,7 @@ import { DescriptionList } from "@/components/dia/DescriptionList";
 import { fr } from "@/i18n/fr";
 import { formatPhone } from "@/lib/format/phone";
 import { getAgencyByHost } from "@/server/public";
-import { Page } from "../_components/layout";
+import { Page, PageIntro } from "../_components/layout";
 
 type ContactPageProps = { params: Promise<{ site: string }> };
 
@@ -17,11 +17,13 @@ async function ContactContent({ params }: ContactPageProps) {
   const text = fr.site.contact;
   return (
     <Page>
-      <h1>{text.title}</h1>
-      <p>{text.text(agency.response_delay_hours)}</p>
+      <PageIntro>
+        <h1>{text.title}</h1>
+        <p>{text.text(agency.response_delay_hours)}</p>
+      </PageIntro>
       <ContactActions phone={agency.phone_e164} whatsapp={agency.whatsapp_e164} size="lg" />
       <DescriptionList
-        columns={1}
+        columns={2}
         items={[
           { label: text.phone, value: formatPhone(agency.phone_e164) },
           ...(agency.email ? [{ label: text.email, value: agency.email }] : []),

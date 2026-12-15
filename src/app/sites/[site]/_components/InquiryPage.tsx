@@ -1,19 +1,30 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { ContactActions } from "@/components/dia/ContactActions";
 import { InquiryForm, VISIT_HORIZON_DAYS } from "@/modules/crm";
 import { fr } from "@/i18n/fr";
+import { formatPrice } from "@/lib/format/currency";
 import { addDays, todayIn } from "@/lib/format/dates";
 import { PROPERTY_STATUS } from "@/lib/property-status";
 import { siteRoutes } from "@/lib/routes";
 import { getAgencyByHost, getProperty } from "@/server/public";
-import { Page } from "./layout";
+import {
+  AsideBlock,
+  FormBlock,
+  Page,
+  PageIntro,
+  PriceText,
+  SideCard,
+  SplitLayout,
+  TrustText,
+} from "./layout";
 
 export type InquiryPageProps = {
   kind: "information" | "visit_request";
   params: Promise<{ site: string; reference: string; slug: string }>;
 };
 
-/** P-05 (question) et P-10 (visite sans compte) : l'écran résume le bien puis montre le formulaire. */
+/** P-05 (question) et P-10 (visite sans compte) : le formulaire et le bien concerné côte à côte. */
 export async function InquiryPage({ kind, params }: InquiryPageProps) {
   // « Aujourd'hui » dépend de l'heure : rendu à la requête, jamais préparé au build.
   await connection();
@@ -31,19 +42,46 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
     redirect(siteRoutes.question(property.reference, property.slug));
   }
   const today = todayIn(agency.timezone);
+  const details = [property.type?.name, property.neighborhood?.name, property.city?.name]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <Page>
-      <h1>{visit ? fr.site.inquiry.visitTitle : fr.site.inquiry.questionTitle}</h1>
-      <p>{fr.site.inquiry.about(property.title, property.reference)}</p>
-      {visit && <p>{fr.site.inquiry.freeVisit}</p>}
-      <InquiryForm
-        kind={kind}
-        reference={property.reference}
-        privacyHref={siteRoutes.legal("privacy")}
-        today={today}
-        lastDay={addDays(today, VISIT_HORIZON_DAYS)}
-        turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
-      />
+      <SplitLayout>
+        <FormBlock>
+          <PageIntro>
+            <h1>{visit ? fr.site.inquiry.visitTitle : fr.site.inquiry.questionTitle}</h1>
+            <p>{fr.site.inquiry.about(property.title, property.reference)}</p>
+            {visit && <p>{fr.site.inquiry.freeVisit}</p>}
+          </PageIntro>
+          <InquiryForm
+            kind={kind}
+            reference={property.reference}
+            privacyHref={siteRoutes.legal("privacy")}
+            today={today}
+            lastDay={addDays(today, VISIT_HORIZON_DAYS)}
+            turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
+          />
+        </FormBlock>
+        <SideCard aria-label={property.title}>
+          <h2>{property.title}</h2>
+          {details && <p className="meta">{details}</p>}
+          <p className="meta">{fr.site.property.reference(property.reference)}</p>
+          {property.price !== null && (
+            <PriceText>{formatPrice(property.price, property.period ?? "once")}</PriceText>
+          )}
+          <AsideBlock>
+            <strong>{agency.name}</strong>
+            <ContactActions
+              phone={agency.phone_e164}
+              whatsapp={agency.whatsapp_e164}
+              message={fr.site.property.whatsappMessage(property.reference, property.title)}
+              size="sm"
+            />
+          </AsideBlock>
+          <TrustText>{fr.site.property.trust}</TrustText>
+        </SideCard>
+      </SplitLayout>
     </Page>
   );
 }

@@ -17,7 +17,18 @@ import {
   type Agency,
   type PropertyDetail,
 } from "@/server/public";
-import { Actions, Page, PriceText, Section } from "../../../_components/layout";
+import {
+  Actions,
+  AsideBlock,
+  DetailAside,
+  DetailIntro,
+  DetailLayout,
+  DetailMain,
+  Page,
+  PriceText,
+  Section,
+  TrustText,
+} from "../../../_components/layout";
 import { PropertyContact } from "../../../_components/PropertyContact";
 import { PropertyGrid } from "../../../_components/PropertyGrid";
 import { PropertyPhotos } from "../../../_components/PropertyPhotos";
@@ -116,6 +127,9 @@ async function PropertyContent({ params }: PropertyPageProps) {
       i + 1,
     ),
   }));
+  const localization = [property.neighborhood?.name, property.city?.name]
+    .filter(Boolean)
+    .join(", ");
   return (
     <Page>
       <PropertyPhotos
@@ -123,53 +137,64 @@ async function PropertyContent({ params }: PropertyPageProps) {
         total={property.photo_count}
         galleryHref={siteRoutes.gallery(property.reference, property.slug)}
       />
-      <h1>{property.title}</h1>
-      <p>
-        {[property.neighborhood?.name, property.city?.name].filter(Boolean).join(", ")}
-        {" · "}
-        {fr.site.property.reference(property.reference)}
-      </p>
-      {property.price !== null && (
-        <PriceText>{formatPrice(property.price, property.period ?? "once")}</PriceText>
-      )}
-      {property.status === PROPERTY_STATUS.reserved && (
-        <>
-          <StatusPill tone="attention">{fr.site.property.reserved}</StatusPill>
-          <p>{fr.site.property.reservedHint}</p>
-        </>
-      )}
-      {property.is_stale && property.status !== PROPERTY_STATUS.reserved && (
-        <>
-          <StatusPill tone="attention">{fr.site.property.stale}</StatusPill>
-          <p>{fr.site.property.staleHint}</p>
-        </>
-      )}
-      <Section id="conditions" title={fr.site.property.conditions}>
-        <DescriptionList items={conditions(property)} />
-        <p>{fr.site.property.trust}</p>
-      </Section>
-      {property.description && (
-        <Section id="description" title={fr.site.property.description}>
-          <p>{property.description}</p>
-        </Section>
-      )}
-      {property.landmark_text && <p>{fr.site.property.landmark(property.landmark_text)}</p>}
-      {property.features.length > 0 && (
-        <Section id="caracteristiques" title={fr.site.property.features}>
-          <FeatureList
-            items={property.features.map((feature) => ({
-              label: featureLabel(feature),
-            }))}
-          />
-        </Section>
-      )}
-      <Actions>{mainAction(agency, property)}</Actions>
-      <PropertyContact
-        phone={agency.phone_e164}
-        whatsapp={agency.whatsapp_e164}
-        message={fr.site.property.whatsappMessage(property.reference, property.title)}
-        reference={property.reference}
-      />
+      <DetailLayout>
+        <DetailIntro>
+          <p className="meta">
+            {localization}
+            {" · "}
+            {fr.site.property.reference(property.reference)}
+          </p>
+          <h1>{property.title}</h1>
+          {property.price !== null && (
+            <PriceText>{formatPrice(property.price, property.period ?? "once")}</PriceText>
+          )}
+          {property.status === PROPERTY_STATUS.reserved && (
+            <div className="flags">
+              <StatusPill tone="attention">{fr.site.property.reserved}</StatusPill>
+              <span className="hint">{fr.site.property.reservedHint}</span>
+            </div>
+          )}
+          {property.is_stale && property.status !== PROPERTY_STATUS.reserved && (
+            <div className="flags">
+              <StatusPill tone="attention">{fr.site.property.stale}</StatusPill>
+              <span className="hint">{fr.site.property.staleHint}</span>
+            </div>
+          )}
+        </DetailIntro>
+        <DetailAside>
+          <Actions>{mainAction(agency, property)}</Actions>
+          <TrustText>{fr.site.property.trust}</TrustText>
+          <AsideBlock>
+            <strong>{agency.name}</strong>
+            <PropertyContact
+              phone={agency.phone_e164}
+              whatsapp={agency.whatsapp_e164}
+              message={fr.site.property.whatsappMessage(property.reference, property.title)}
+              reference={property.reference}
+            />
+          </AsideBlock>
+        </DetailAside>
+        <DetailMain>
+          <Section id="conditions" title={fr.site.property.conditions}>
+            <DescriptionList items={conditions(property)} />
+          </Section>
+          {property.description && (
+            <Section id="description" title={fr.site.property.description}>
+              <p>{property.description}</p>
+            </Section>
+          )}
+          {property.landmark_text && <p>{fr.site.property.landmark(property.landmark_text)}</p>}
+          {property.features.length > 0 && (
+            <Section id="caracteristiques" title={fr.site.property.features}>
+              <FeatureList
+                items={property.features.map((feature) => ({
+                  label: featureLabel(feature),
+                }))}
+              />
+            </Section>
+          )}
+        </DetailMain>
+      </DetailLayout>
       <TrackView reference={property.reference} />
       <Suspense fallback={null}>
         <Similar agencyId={agency.id} propertyId={property.id} />

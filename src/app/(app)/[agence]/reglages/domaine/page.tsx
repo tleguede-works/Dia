@@ -23,7 +23,7 @@ export default screen(async function SettingsDomainPage({ params }: Props) {
   const text = fr.bo.settings.domain;
 
   return (
-    <SettingsPage title={text.title} description={ctx.agency.name} base={base} active="domain">
+    <SettingsPage title={text.title} base={base} active="domain">
       <DescriptionList items={[{ label: text.hostname, value: settings.hostname }]} />
       <p>{text.readOnly}</p>
       <p>{text.note}</p>

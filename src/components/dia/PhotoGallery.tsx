@@ -21,17 +21,26 @@ const DETAIL_WIDTH_PX = 1280;
 const DETAIL_HEIGHT_PX = 960;
 const THUMB_COUNT = 2;
 
+const DESKTOP_GALLERY_HEIGHT_PX = 440;
+
 const Root = styled("div")(({ theme }) => ({
   position: "relative",
   display: "grid",
   gap: theme.spacing(2),
   overflow: "hidden",
   borderRadius: v("radius-lg"),
-  // Mobile : une seule image 4:3 et le bouton ; mosaïque dès la tablette.
+  // Mobile : une seule image 4:3 et le bouton ; mosaïque à hauteur maîtrisée dès la tablette.
   gridTemplateColumns: "1fr",
-  [theme.breakpoints.up("md")]: { gridTemplateColumns: "2fr 1fr", gridTemplateRows: "1fr 1fr" },
-  "& .main": { aspectRatio: "4 / 3", [theme.breakpoints.up("md")]: { gridRow: "1 / span 2" } },
-  "& .thumb": { display: "none", [theme.breakpoints.up("md")]: { display: "block" } },
+  [theme.breakpoints.up("md")]: {
+    gridTemplateColumns: "2fr 1fr",
+    gridTemplateRows: "1fr 1fr",
+    height: DESKTOP_GALLERY_HEIGHT_PX,
+  },
+  "& .main": {
+    aspectRatio: "4 / 3",
+    [theme.breakpoints.up("md")]: { aspectRatio: "auto", gridRow: "1 / span 2", height: "100%" },
+  },
+  "& .thumb": { display: "none", [theme.breakpoints.up("md")]: { display: "block", minHeight: 0 } },
   "& .cell": { position: "relative", background: v("surface-200"), overflow: "hidden" },
   "& .cell img": { width: "100%", height: "100%", objectFit: "cover", display: "block" },
   "& .open": { position: "absolute", right: theme.spacing(3), bottom: theme.spacing(3) },

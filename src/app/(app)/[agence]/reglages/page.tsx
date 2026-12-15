@@ -24,7 +24,7 @@ export default screen(async function SettingsIdentityPage({ params }: Props) {
   return (
     <SettingsPage
       title={fr.bo.settings.identity.title}
-      description={ctx.agency.name}
+
       base={base}
       active="identity"
     >

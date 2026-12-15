@@ -30,7 +30,7 @@ export default screen(async function TeamPage({ params }: Props) {
     <Stack>
       <PageHeader
         title={text.title}
-        description={ctx.agency.name}
+
         actions={
           <ButtonLink href={`${base}/equipe/inviter`} icon="plus">
             {text.invite.title}

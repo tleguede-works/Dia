@@ -5,7 +5,7 @@ import { SettingsTabs, type SettingsTab } from "./tabs";
 
 export type SettingsPageProps = {
   title: string;
-  description: string;
+  description?: string;
   base: string;
   active: SettingsTab;
   children: ReactNode;

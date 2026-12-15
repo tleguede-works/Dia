@@ -26,7 +26,6 @@ async function SiteShell({ children, params }: SiteLayoutProps) {
     { id: "rent", label: fr.site.nav.rent, href: siteRoutes.search({ transaction: "rent" }) },
     { id: "buy", label: fr.site.nav.buy, href: siteRoutes.search({ transaction: "sale" }) },
     { id: "land", label: fr.site.nav.land, href: siteRoutes.search({ type: landType }) },
-    { id: "contact", label: fr.site.nav.contact, href: siteRoutes.contact() },
   ];
   const legalLinks = (["legal_notice", "privacy", "terms"] as const).map((kind) => ({
     label: fr.site.legal[kind],

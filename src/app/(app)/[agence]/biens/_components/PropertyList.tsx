@@ -24,12 +24,10 @@ const Grid = styled("div")(({ theme }) => ({
   gap: theme.spacing(5),
   gridTemplateColumns: "1fr",
   [theme.breakpoints.up("sm")]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
-  [theme.breakpoints.up("lg")]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
-}));
-const Tile = styled("div")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(2),
-  alignContent: "start",
+  [theme.breakpoints.up("lg")]: {
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: theme.spacing(6),
+  },
 }));
 const Meta = styled("div")(({ theme }) => ({
   ...theme.typography.caption,
@@ -62,25 +60,24 @@ export function PropertyList({
           ? STALE_AFTER_DAYS - (daysSince(item.confirmedAt) ?? STALE_AFTER_DAYS)
           : null;
         return (
-          <Tile key={item.id}>
-            <Meta>
-              <Reference>{item.reference}</Reference>
-              {status && <StatusPill tone={status.tone}>{status.label}</StatusPill>}
-              {item.isStale && <Flag>{fr.bo.properties.list.stale}</Flag>}
-              {item.isHidden && <Flag>{fr.bo.properties.list.hidden}</Flag>}
-              {remaining !== null && <DeadlineTag days={remaining} />}
-            </Meta>
-            <PropertyCard
-              title={item.title}
-              district={item.neighborhoodName}
-              price={item.price}
-              per={item.period === "month" || item.period === "year" ? item.period : undefined}
-              tag={item.isFeatured ? fr.bo.properties.list.featured : undefined}
-              href={
-                confirmLinks ? `${base}/biens/${item.id}/confirmer` : `${base}/biens/${item.id}`
-              }
-            />
-          </Tile>
+          <PropertyCard
+            key={item.id}
+            title={item.title}
+            district={item.neighborhoodName}
+            price={item.price}
+            per={item.period === "month" || item.period === "year" ? item.period : undefined}
+            tag={item.isFeatured ? fr.bo.properties.list.featured : undefined}
+            href={confirmLinks ? `${base}/biens/${item.id}/confirmer` : `${base}/biens/${item.id}`}
+            meta={
+              <Meta>
+                <Reference>{item.reference}</Reference>
+                {status && <StatusPill tone={status.tone}>{status.label}</StatusPill>}
+                {item.isStale && <Flag>{fr.bo.properties.list.stale}</Flag>}
+                {item.isHidden && <Flag>{fr.bo.properties.list.hidden}</Flag>}
+                {remaining !== null && <DeadlineTag days={remaining} />}
+              </Meta>
+            }
+          />
         );
       })}
     </Grid>

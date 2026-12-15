@@ -4,7 +4,7 @@ import { Stack } from "../../_components/layout";
 
 export type CatalogItemPageProps = {
   title: string;
-  description: string;
+  description?: string;
   breadcrumb?: readonly BreadcrumbItem[];
   actions?: ReactNode;
   children: ReactNode;

@@ -24,7 +24,7 @@ export default screen(async function SettingsVisitsPage({ params }: Props) {
   return (
     <SettingsPage
       title={fr.bo.settings.visits.title}
-      description={ctx.agency.name}
+
       base={base}
       active="visits"
     >

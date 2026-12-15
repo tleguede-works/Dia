@@ -28,7 +28,7 @@ export default screen(async function SettingsLegalPage({ params }: Props) {
   return (
     <SettingsPage
       title={fr.bo.settings.legal.title}
-      description={ctx.agency.name}
+
       base={base}
       active="legal"
     >

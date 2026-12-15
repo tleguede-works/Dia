@@ -11,7 +11,7 @@ import { can } from "@/lib/permissions";
 import { CONTACT_STAGES, crmData, type ContactItem } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { ListFilters, ListSearch, type FilterItem } from "../_components/list-filters";
-import { Stack } from "../_components/layout";
+import { Controls, Stack } from "../_components/layout";
 import { screen } from "../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.contacts.title };
@@ -54,7 +54,7 @@ export default screen(async function ContactsPage({ params, searchParams }: Prop
     <Stack>
       <PageHeader
         title={text.title}
-        description={ctx.agency.name}
+
         actions={
           can(ctx.role, "contact.create") ? (
             <ButtonLink href={`${base}/contacts/nouveau`} icon="plus">
@@ -63,14 +63,16 @@ export default screen(async function ContactsPage({ params, searchParams }: Prop
           ) : undefined
         }
       />
-      <ListSearch
-        label={text.list.searchLabel}
-        placeholder={text.list.searchPlaceholder}
-        defaultValue={q}
-        submitLabel={fr.field.searchLabel}
-        hidden={{ etape: stage }}
-      />
-      <ListFilters items={filters} label={text.title} />
+      <Controls>
+        <ListSearch
+          label={text.list.searchLabel}
+          placeholder={text.list.searchPlaceholder}
+          defaultValue={q}
+          submitLabel={fr.field.searchLabel}
+          hidden={{ etape: stage }}
+        />
+        <ListFilters items={filters} label={text.title} />
+      </Controls>
       {items.length === 0 ? (
         <EmptyState
           title={filtered ? text.list.filteredEmpty : text.list.emptyTitle}

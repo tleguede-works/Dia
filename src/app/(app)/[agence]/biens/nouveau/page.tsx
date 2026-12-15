@@ -48,7 +48,7 @@ export default screen(async function NewPropertyPage({ params }: Props) {
     <Stack>
       <PageHeader
         title={fr.bo.properties.form.titleCreate}
-        description={ctx.agency.name}
+
         breadcrumb={[
           { label: fr.bo.properties.title, href: `${base}/biens` },
           { label: fr.bo.properties.create },

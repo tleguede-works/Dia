@@ -23,7 +23,7 @@ export default screen(async function NewContactPage({ params }: Props) {
     <Stack>
       <PageHeader
         title={fr.bo.contacts.form.titleCreate}
-        description={ctx.agency.name}
+
         breadcrumb={[
           { label: fr.bo.contacts.title, href: `${base}/contacts` },
           { label: fr.bo.contacts.form.titleCreate },

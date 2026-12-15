@@ -28,7 +28,7 @@ export default screen(async function CatalogFeaturesPage({ params }: Props) {
   return (
     <CatalogItemPage
       title={text.features.title}
-      description={ctx.agency.name}
+
       actions={
         <ButtonLink href={`${base}/catalogue/caracteristiques/nouveau`} icon="plus">
           {text.features.create}

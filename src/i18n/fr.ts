@@ -7,6 +7,7 @@ export const fr = {
   bo: boTexts,
   labels,
   common: {
+    brand: "DIA",
     close: "Fermer",
     notProvided: "Non renseigné",
     unavailable: "non disponible",

@@ -3,9 +3,13 @@ import { fr } from "@/i18n/fr";
 import { PROPERTY_STATUS } from "@/lib/property-status";
 import { siteRoutes } from "@/lib/routes";
 import type { PropertyCard as PropertyCardData } from "@/server/public";
-import { CardGrid } from "./layout";
+import { CardGrid, SpotlightGrid } from "./layout";
 
-export type PropertyGridProps = { items: readonly PropertyCardData[] };
+export type PropertyGridProps = {
+  items: readonly PropertyCardData[];
+  /** Un bien seul mis en avant : carte horizontale plus lisible qu'une colonne vide. */
+  spotlight?: boolean;
+};
 
 /** Étiquette d'une carte : l'état prime sur la mise en avant ; la couleur n'est jamais seule (mot). */
 export function cardTag(item: PropertyCardData): string | undefined {
@@ -14,12 +18,14 @@ export function cardTag(item: PropertyCardData): string | undefined {
   return item.is_featured ? fr.site.property.featuredTag : undefined;
 }
 
-export function PropertyGrid({ items }: PropertyGridProps) {
+export function PropertyGrid({ items, spotlight = false }: PropertyGridProps) {
+  const Grid = spotlight && items.length === 1 ? SpotlightGrid : CardGrid;
   return (
-    <CardGrid>
+    <Grid>
       {items.map((item) => (
         <PropertyCard
           key={item.id}
+          layout={spotlight && items.length === 1 ? "list" : "grid"}
           href={siteRoutes.property(item.reference, item.slug)}
           photo={item.cover?.variants.list}
           photoAlt={fr.site.property.altPhoto(
@@ -42,6 +48,6 @@ export function PropertyGrid({ items }: PropertyGridProps) {
           tag={cardTag(item)}
         />
       ))}
-    </CardGrid>
+    </Grid>
   );
 }
