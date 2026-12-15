@@ -13,3 +13,6 @@ modules:
       lint: npm run lint
       typecheck: npx tsc --noEmit
       test: npm test
+review_exempt:
+  - path: public/demo/**
+    reason: photos de démonstration binaires, vérifiées visuellement ; sources dans docs/credits-images.md
