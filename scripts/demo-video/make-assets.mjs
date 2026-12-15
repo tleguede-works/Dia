@@ -1,5 +1,10 @@
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+const ROOT = process.env.DEMO_VIDEO_DIR ?? path.join(os.tmpdir(), "dia-video");
+const ASSETS = path.join(ROOT, "assets");
+fs.mkdirSync(ASSETS, { recursive: true });
 const figtree = fs.readFileSync("design/fonts/figtree-latin.woff2").toString("base64");
 const fraunces = fs.readFileSync("design/fonts/fraunces-latin.woff2").toString("base64");
 const FONTS = `@font-face{font-family:Figtree;src:url(data:font/woff2;base64,${figtree}) format('woff2');font-weight:300 900;font-style:normal}@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,${fraunces}) format('woff2');font-weight:100 900;font-style:normal}`;
@@ -68,21 +73,27 @@ const lowers = [
   ["08", "Espace agence", "Contacts"],
   ["09", "Espace agence", "Catalogue, équipe et réglages"],
 ];
+const systemChrome =
+  process.platform === "win32"
+    ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    : "/usr/bin/google-chrome";
+const executablePath =
+  process.env.PLAYWRIGHT_CHROMIUM_PATH ?? (fs.existsSync(systemChrome) ? systemChrome : undefined);
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath,
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 for (const [name, html] of Object.entries(cards)) {
   await page.setContent(`<style>${baseCss}</style>${html}`);
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `/tmp/dia-video/assets/${name}.png` });
+  await page.screenshot({ path: path.join(ASSETS, `${name}.png`) });
 }
 for (const [num, cat, title] of lowers) {
   const html = `<style>${baseCss}html,body{background:transparent !important}</style><div class="overlay"><div class="lower"><span class="num">${num}</span><span>${title}</span><span class="sep"></span><span class="cat">${cat}</span></div></div>`;
   await page.setContent(html);
   await page.waitForTimeout(150);
-  await page.screenshot({ path: `/tmp/dia-video/assets/lower-${num}.png`, omitBackground: true });
+  await page.screenshot({ path: path.join(ASSETS, `lower-${num}.png`), omitBackground: true });
 }
 await browser.close();
 console.log("assets ok");

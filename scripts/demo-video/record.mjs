@@ -1,10 +1,13 @@
 // Enregistre les scènes de démonstration DIA (serveur local de production, source mock).
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 const APP = process.env.DEMO_APP_URL ?? "http://app.localhost:3000";
 const SITE = process.env.DEMO_SITE_URL ?? "http://demo-habitat.localhost:3000";
-const OUT = process.env.DEMO_VIDEO_DIR ?? "/tmp/dia-video/raw";
+const ROOT = process.env.DEMO_VIDEO_DIR ?? path.join(os.tmpdir(), "dia-video");
+const OUT = path.join(ROOT, "raw");
 mkdirSync(OUT, { recursive: true });
 
 const CURSOR = `(() => {
@@ -26,8 +29,15 @@ const CURSOR = `(() => {
   else mount();
 })();`;
 
+const systemChrome =
+  process.platform === "win32"
+    ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    : "/usr/bin/google-chrome";
+const executablePath =
+  process.env.PLAYWRIGHT_CHROMIUM_PATH ?? (existsSync(systemChrome) ? systemChrome : undefined);
+
 const browser = await chromium.launch({
-  executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH ?? "/usr/bin/google-chrome",
+  executablePath,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--force-color-profile=srgb"],
 });
 
@@ -359,10 +369,12 @@ for (const scene of selectedScenes) {
   const elapsed = Date.now() - started;
   const remaining = scene.target - elapsed;
   if (remaining > 0) await s.wait(remaining);
-  const path = await s.done();
-  results.push({ id: scene.id, path, elapsed, target: scene.target });
-  console.log(scene.id, "elapsed", elapsed, "target", scene.target, path);
+  const recorded = await s.done();
+  const output = path.join(OUT, `${scene.id}.webm`);
+  copyFileSync(recorded, output);
+  results.push({ id: scene.id, path: output, elapsed, target: scene.target });
+  console.log(scene.id, "elapsed", elapsed, "target", scene.target, output);
 }
 await browser.close();
-writeFileSync("/tmp/dia-video/raw-map.json", JSON.stringify(results, null, 2));
+writeFileSync(path.join(ROOT, "raw-map.json"), JSON.stringify(results, null, 2));
 console.log(JSON.stringify(results));

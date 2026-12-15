@@ -1,9 +1,10 @@
 // Assemble la vidéo de présentation DIA : cartons, scènes, voix off et fondus.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
-const ROOT = process.env.DEMO_VIDEO_DIR ?? "/tmp/dia-video";
+const ROOT = process.env.DEMO_VIDEO_DIR ?? path.join(os.tmpdir(), "dia-video");
 const OUT = process.env.DEMO_VIDEO_OUT ?? "video-presentation-dia.mp4";
 const SCENES_DIR = path.join(ROOT, "scenes");
 mkdirSync(SCENES_DIR, { recursive: true });
