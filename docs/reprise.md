@@ -2,6 +2,32 @@
 
 Ce fichier permet à un autre agent (OpenCode, Claude Code) de reprendre le chantier sans rien redécouvrir. Donne-le en premier : « Lis `docs/reprise.md`, puis `AGENTS.md`, puis continue au point 3. »
 
+## 0. Session du 15/12/2026 : design, vidéo de présentation et conversion
+
+Trois branches de travail ont été produites à partir de `68842c7` (E6 validé) :
+
+- **`design/refonte-ui-ux`** : mise en page et hiérarchie (alignement hero/en-tête/pages/pied de page,
+  fiche P-03 et B-11 en deux colonnes, formulaire public en deux colonnes, marque DIA dans la barre
+  latérale, en-têtes du back-office débarrassés de l'agence dupliquée, panneaux de filtres et formulaires).
+  Tokens, couleurs et polices inchangés. Playwright : 158 parcours de production + 18 parcours de
+  développement (`/composants` 16/16, sélecteur de rôle 2/2).
+- **`conversion/optimisation-parcours`** : audit `docs/audit-conversion.md` et six améliorations de
+  conversion (raccourcis d'intention, filtres actifs retirables, délai de réponse, champs obligatoires,
+  sortie WhatsApp sur le formulaire et la confirmation, création directe d'une visite). Tests
+  `e2e/conversion.spec.ts` et parcours publics vérifiés.
+- **`integration/design-conversion`** : fusion manuelle des deux branches, base de la démonstration
+  finale ; tests unitaires (475), build et parcours Playwright vérifiés.
+
+**Vidéo** : `video-presentation-dia.mp4` à la racine du dépôt (2 min 09, 1920×1080, voix off française,
+site public + back-office). Elle est ignorée par Git ; le pipeline reproductible est dans
+`scripts/demo-video/` (README). Le clip a été enregistré sur le build de production de la branche design.
+
+**Tokens** : la clé secrète Supabase complète de `dia-demo` a été récupérée via le navigateur et posée
+dans `.env.local` et dans les variables Vercel (production et preview). **Brevo** : le compte est connecté
+dans le navigateur, mais la génération d'une clé API/SMTP exige un code envoyé par e-mail à
+`tleguede@gmail.com` ; l'accès à cette boîte n'est pas disponible dans cette session. La clé et le SMTP
+restent donc à récupérer par le propriétaire (voir §7).
+
 ## 1. Où on en est
 
 - Dépôt : `tleguede-works/Dia`, branche **`claude/prompt-rule-smith-setup-nkdbzp`** (tout est commité et poussé).
