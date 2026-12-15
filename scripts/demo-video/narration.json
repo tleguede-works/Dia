@@ -7,32 +7,32 @@
   {
     "id": "02-site",
     "voice": "site",
-    "text": "Découvrez d'abord le site public de l'agence. Pensé d'abord pour le téléphone, il présente clairement les biens à la une et lance la recherche en un geste."
+    "text": "Découvrez le site public de l'agence, repensé pour aller à l'essentiel. Pensé d'abord pour le téléphone, il met en avant des biens illustrés par de vraies photos, claires et fidèles au terrain."
   },
   {
     "id": "03-recherche",
     "voice": "recherche",
-    "text": "La recherche se fait par transaction, type de bien, quartier et budget. Chaque filtre reste dans l'adresse de la page : le visiteur peut partager son résultat ou revenir en arrière sans rien perdre."
+    "text": "La recherche se fait par transaction, type de bien, quartier et budget. Les filtres actifs restent visibles et se retirent un à un, et chaque filtre garde sa place dans l'adresse de la page : le visiteur peut partager son résultat ou revenir en arrière sans rien perdre."
   },
   {
     "id": "04-fiche",
     "voice": "fiche",
-    "text": "Sur la fiche d'un bien, tout ce qui rassure est visible sans clic : le prix, les conditions d'entrée, les frais de visite, le message de confiance et les contacts WhatsApp et téléphone."
+    "text": "La fiche d'un bien met en valeur sa galerie photo, puis tout ce qui rassure sans clic : le prix, les conditions d'entrée, les frais de visite, le délai de réponse, le message de confiance et les contacts WhatsApp et téléphone."
   },
   {
     "id": "05-visite",
     "voice": "visite",
-    "text": "La demande de visite se fait sans créer de compte : un nom, un numéro WhatsApp, le jour souhaité. L'agence est prévenue et retrouve aussitôt la demande dans son espace de gestion."
+    "text": "La demande de visite se fait sans créer de compte : un nom, un numéro WhatsApp, le jour souhaité. Les champs obligatoires sont annoncés, l'agence est prévenue et retrouve aussitôt la demande dans son espace de gestion."
   },
   {
     "id": "06-connexion",
     "voice": "connexion",
-    "text": "Côté agence, chaque membre se connecte à son espace. Le tableau de bord met en avant l'essentiel : nouvelles demandes, visites à venir, biens à reconfirmer. Chaque rôle ne voit que ce qui le concerne."
+    "text": "Côté agence, chaque membre se connecte à son espace. Le tableau de bord et la navigation ont été épurés : nouvelles demandes, visites à venir, biens à reconfirmer. Chaque rôle ne voit que ce qui le concerne."
   },
   {
     "id": "07-biens",
     "voice": "biens",
-    "text": "La gestion des biens réunit la création guidée en cinq étapes, les photos, les conditions et la localisation. Le gestionnaire publie, met en avant, archive ou reconfirme un bien en quelques clics."
+    "text": "La gestion des biens réunit la création guidée en cinq étapes, les photos réelles, les conditions et la localisation. La liste et la fiche affichent les mêmes visuels que le site public. Le gestionnaire publie, met en avant, archive ou reconfirme un bien en quelques clics."
   },
   {
     "id": "08-demandes",
@@ -52,6 +52,6 @@
   {
     "id": "11-outro",
     "voice": "outro",
-    "text": "DIA, une seule plateforme pour le site public et le back-office de votre agence. Présentez vos biens et répondez plus vite à vos clients."
+    "text": "DIA, une seule plateforme pour le site public et le back-office de votre agence. Des biens qui se voient, un parcours plus fluide, et des clients suivis jusqu'à la visite."
   }
 ]

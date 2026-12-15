@@ -1,8 +1,7 @@
 // Construit les réponses de public_api à partir des fixtures, comme le fait la base (T-23) :
 // mêmes champs, mêmes règles de visibilité (F.1), de fraîcheur (H.3) et de mise en avant (H.6).
-import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 import { CITY, FEATURES, NEIGHBORHOODS, TYPES, daysAgo } from "@/server/public/fixtures-catalog";
+import { demoPhotoVariants, hasDemoPhotos } from "@/lib/demo-photos";
 import { featureId, nbId, propertyId, reference, slugify, typeId } from "@/lib/demo/ids";
 import type { RawProperty } from "@/server/public/fixtures-properties";
 import type { PropertyCard, PropertyDetail } from "./schemas";
@@ -11,9 +10,6 @@ import { HIDDEN_AFTER_DAYS, STALE_AFTER_DAYS } from "@/lib/freshness";
 
 // Photos de démonstration : de vraies photos libres de droits dans public/demo/ (ui-components.md
 // §Screens). Tant qu'elles n'y sont pas, un bien n'a aucune photo et l'écran affiche le motif de marque.
-const DEMO_DIR = join(process.cwd(), "public", "demo");
-const hasDemoPhotos = () =>
-  existsSync(DEMO_DIR) && readdirSync(DEMO_DIR).some((f) => /\.(webp|jpg)$/.test(f));
 const photoCount = (p: RawProperty) => (hasDemoPhotos() ? p.photos : 0);
 
 export const isVisible = (p: RawProperty) =>
@@ -28,10 +24,9 @@ export function comparablePrice(p: RawProperty): number | null {
 }
 
 function photo(p: RawProperty, position: number) {
-  const base = `/demo/${p.type}-${position}`;
   return {
     id: `${propertyId(p)}-p${position}`,
-    variants: { list: `${base}-list.webp`, detail: `${base}-detail.webp`, og: `${base}-og.jpg` },
+    variants: demoPhotoVariants(p.type, position),
     width: 1280,
     height: 960,
     position,

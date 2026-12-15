@@ -11,18 +11,20 @@ mkdirSync(SCENES_DIR, { recursive: true });
 // [id, durée visuelle, durée audio, numéro de bandeau]
 const scenes = [
   { id: "intro", kind: "card", image: "title.png", audio: "01-intro.mp3", dur: 6.0, fade: true },
-  { id: "02-site", audio: "02-site.mp3", dur: 10.4, lower: "01" },
-  { id: "03-recherche", audio: "03-recherche.mp3", dur: 13.2, lower: "02" },
-  { id: "04-fiche", audio: "04-fiche.mp3", dur: 11.5, lower: "03" },
-  { id: "05-visite", audio: "05-visite.mp3", dur: 14.7, lower: "04" },
-  { id: "06-connexion", audio: "06-connexion.mp3", dur: 14.7, lower: "05" },
-  { id: "07-biens", audio: "07-biens.mp3", dur: 12.9, lower: "06" },
+  { id: "02-site", audio: "02-site.mp3", dur: 12.8, lower: "01" },
+  { id: "03-recherche", audio: "03-recherche.mp3", dur: 16.5, lower: "02" },
+  { id: "04-fiche", audio: "04-fiche.mp3", dur: 13.8, lower: "03" },
+  { id: "05-visite", audio: "05-visite.mp3", dur: 16.2, lower: "04" },
+  { id: "06-connexion", audio: "06-connexion.mp3", dur: 17.2, lower: "05" },
+  { id: "07-biens", audio: "07-biens.mp3", dur: 17.2, lower: "06" },
   { id: "08-demandes", audio: "08-demandes.mp3", dur: 14.9, lower: "07" },
-  { id: "09-contacts", audio: "09-contacts.mp3", dur: 10.6, lower: "08" },
-  { id: "10-catalogue", audio: "10-catalogue.mp3", dur: 14.9, lower: "09" },
-  { id: "outro", kind: "card", image: "outro.png", audio: "11-outro.mp3", dur: 10.2, fade: true },
+  { id: "09-contacts", audio: "09-contacts.mp3", dur: 10.8, lower: "08" },
+  { id: "10-catalogue", audio: "10-catalogue.mp3", dur: 16.5, lower: "09" },
+  { id: "outro", kind: "card", image: "outro.png", audio: "11-outro.mp3", dur: 12.0, fade: true },
 ];
 const XFADE = 0.45;
+// Début de l'enregistrement Playwright : on retire le chargement initial de la page.
+const RAW_START = 0.8;
 
 function ff(args) {
   execFileSync("ffmpeg", ["-y", "-v", "error", ...args], { stdio: "inherit" });
@@ -59,7 +61,7 @@ for (const s of scenes) {
       "-c:v",
       "libx264",
       "-preset",
-      "medium",
+      "fast",
       "-crf",
       "18",
       "-pix_fmt",
@@ -94,7 +96,7 @@ for (const s of scenes) {
     "-i",
     audio,
     "-filter_complex",
-    `[0:v]trim=0:${total},setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=3,trim=0:${total}[base];` +
+    `[0:v]trim=${RAW_START}:${total + RAW_START},setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=3,trim=0:${total}[base];` +
       `[1:v]format=rgba,fade=in:st=0.35:d=0.35:alpha=1,fade=out:st=${fadeOut}:d=0.5:alpha=1[l];` +
       `[base][l]overlay=0:0:enable='between(t,0,4.2)'[v];` +
       `[2:a]adelay=400|400,apad,atrim=0:${total},asetpts=PTS-STARTPTS[a]`,
@@ -107,7 +109,7 @@ for (const s of scenes) {
     "-c:v",
     "libx264",
     "-preset",
-    "medium",
+    "fast",
     "-crf",
     "18",
     "-pix_fmt",
@@ -162,7 +164,7 @@ ff([
   "-c:v",
   "libx264",
   "-preset",
-  "slow",
+  "fast",
   "-crf",
   "19",
   "-pix_fmt",

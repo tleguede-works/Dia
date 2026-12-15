@@ -102,7 +102,7 @@ export default screen(async function PropertyPage({ params }: Props) {
           )}
         </DetailSide>
         <DetailMain>
-          <PhotoGallery photos={[]} total={detail.photoCount} />
+          <PhotoGallery photos={detail.photos} total={detail.photoCount} />
           <StatGrid>
             <StatCard label={text.views} value={detail.stats.views} icon="eye" />
             <StatCard label={text.inquiries} value={detail.stats.inquiries} icon="message" />
