@@ -62,6 +62,21 @@ export const Actions = styled("div")(({ theme }) => ({
   gap: theme.spacing(3),
 }));
 
+/** Note discrète d'un formulaire (champs obligatoires, précision). */
+export const FormNote = styled("p")(({ theme }) => ({
+  ...theme.typography.bodySm,
+  color: v("ink-muted"),
+}));
+
+/** Sortie de secours d'un formulaire ou d'une confirmation : contacter l'agence directement. */
+export const HelpBlock = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(3),
+  paddingTop: theme.spacing(5),
+  borderTop: `1px solid ${v("line")}`,
+  "& > p": { ...theme.typography.bodySm, color: v("ink-muted") },
+}));
+
 /** Photos pleine largeur, l'une sous l'autre : le rapport de chaque image est gardé (P-04). */
 export const PhotoColumn = styled("div")(({ theme }) => ({
   display: "grid",

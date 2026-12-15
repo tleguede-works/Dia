@@ -1,12 +1,14 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { ButtonLink } from "@/components/dia/Button";
 import { InquiryForm, VISIT_HORIZON_DAYS } from "@/modules/crm";
 import { fr } from "@/i18n/fr";
 import { addDays, todayIn } from "@/lib/format/dates";
 import { PROPERTY_STATUS } from "@/lib/property-status";
 import { siteRoutes } from "@/lib/routes";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { getAgencyByHost, getProperty } from "@/server/public";
-import { Page } from "./layout";
+import { FormNote, HelpBlock, Page } from "./layout";
 
 export type InquiryPageProps = {
   kind: "information" | "visit_request";
@@ -35,7 +37,9 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
     <Page>
       <h1>{visit ? fr.site.inquiry.visitTitle : fr.site.inquiry.questionTitle}</h1>
       <p>{fr.site.inquiry.about(property.title, property.reference)}</p>
+      <p>{fr.site.inquiry.responseTime(agency.response_delay_hours)}</p>
       {visit && <p>{fr.site.inquiry.freeVisit}</p>}
+      <FormNote>{fr.site.inquiry.requiredHint}</FormNote>
       <InquiryForm
         kind={kind}
         reference={property.reference}
@@ -44,6 +48,24 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
         lastDay={addDays(today, VISIT_HORIZON_DAYS)}
         turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
       />
+      {agency.whatsapp_e164 && (
+        <HelpBlock>
+          <p>{fr.site.inquiry.directTitle}</p>
+          <ButtonLink
+            href={whatsappUrl(
+              agency.whatsapp_e164,
+              fr.site.property.whatsappMessage(property.reference, property.title),
+            )}
+            variant="secondary"
+            size="sm"
+            icon="message"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {fr.contact.whatsapp}
+          </ButtonLink>
+        </HelpBlock>
+      )}
     </Page>
   );
 }

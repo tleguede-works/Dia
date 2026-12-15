@@ -5,14 +5,18 @@ import { useRef, useState } from "react";
 import { styled, useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { Button } from "@/components/dia/Button";
+import { Chip } from "@/components/dia/Chip";
 import { FiltersDrawer } from "@/components/dia/FiltersDrawer";
+import { Icon } from "@/components/dia/Icon";
 import { SegmentedControl } from "@/components/dia/SegmentedControl";
 import { Select } from "@/components/dia/Select";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
+import { formatFcfa } from "@/lib/format/currency";
 import { siteRoutes, type SearchQuery } from "@/lib/routes";
 import type { SearchFacets } from "@/server/public";
 import { SEARCH_SORTS } from "@/server/public/schemas";
+import { v } from "@/theme/vars";
 
 export type SearchToolbarProps = { facets: SearchFacets | null; query: SearchQuery; total: number };
 
@@ -28,6 +32,16 @@ const Fields = styled("div")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(5),
+}));
+
+const ActiveRow = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: theme.spacing(2),
+  flexBasis: "100%",
+  paddingTop: theme.spacing(3),
+  borderTop: `1px solid ${v("line")}`,
 }));
 
 const toAmount = (value: string) => (value.trim() === "" ? undefined : Number(value));
@@ -53,6 +67,54 @@ export function SearchToolbar({ facets, query, total }: SearchToolbarProps) {
   };
   const set = (patch: Partial<SearchQuery>) => setDraft((current) => ({ ...current, ...patch }));
 
+  type FilterKey = "transaction" | "type" | "city" | "neighborhood" | "price_min" | "price_max";
+  const active: { key: FilterKey; label: string; value: string }[] = [];
+  if (query.transaction) {
+    active.push({
+      key: "transaction",
+      label: fr.site.search.transaction,
+      value: fr.site.search.transactions[query.transaction],
+    });
+  }
+  if (query.type) {
+    active.push({
+      key: "type",
+      label: fr.site.search.type,
+      value: facets?.types.find((type) => type.id === query.type)?.name ?? query.type,
+    });
+  }
+  if (query.city) {
+    active.push({
+      key: "city",
+      label: fr.site.search.city,
+      value: facets?.cities.find((city) => city.id === query.city)?.name ?? query.city,
+    });
+  }
+  if (query.neighborhood) {
+    active.push({
+      key: "neighborhood",
+      label: fr.site.search.neighborhood,
+      value:
+        facets?.neighborhoods.find((item) => item.id === query.neighborhood)?.name ??
+        query.neighborhood,
+    });
+  }
+  if (query.price_min !== undefined) {
+    active.push({
+      key: "price_min",
+      label: fr.site.search.budgetMin,
+      value: formatFcfa(query.price_min),
+    });
+  }
+  if (query.price_max !== undefined) {
+    active.push({
+      key: "price_max",
+      label: fr.site.search.budgetMax,
+      value: formatFcfa(query.price_max),
+    });
+  }
+  const remove = (key: FilterKey) => go({ ...query, [key]: undefined } as SearchQuery);
+
   return (
     <Bar ref={trigger}>
       <Button
@@ -71,6 +133,23 @@ export function SearchToolbar({ facets, query, total }: SearchToolbarProps) {
         onChange={(event) => go({ ...query, sort: event.target.value as SearchQuery["sort"] })}
         options={SEARCH_SORTS.map((sort) => ({ value: sort, label: fr.site.search.sorts[sort] }))}
       />
+      {active.length > 0 && (
+        <ActiveRow aria-label={fr.site.search.activeFilters}>
+          {active.map((filter) => (
+            <Chip
+              key={filter.key}
+              onClick={() => remove(filter.key)}
+              aria-label={fr.site.search.removeFilter(`${filter.label} ${filter.value}`)}
+            >
+              {filter.label} : {filter.value}
+              <Icon name="x" size={14} />
+            </Chip>
+          ))}
+          <Button variant="ghost" size="sm" onClick={clear}>
+            {fr.site.search.clear}
+          </Button>
+        </ActiveRow>
+      )}
       <FiltersDrawer
         open={open}
         variant={isDesktop ? "drawer" : "sheet"}

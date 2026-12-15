@@ -89,7 +89,7 @@ test("la fiche n'envoie jamais l'adresse exacte (TRA-03)", async ({ request }) =
 
 test("un bien réservé n'a pas d'action de visite (PUB-13)", async ({ page }) => {
   await page.goto(`${SITE}/biens/DHA-0009/x`);
-  await expect(page.getByText("Réservé").first()).toBeVisible();
+  await expect(page.getByRole("main").getByText("Réservé").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Demander une visite" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Poser une question" })).toBeVisible();
 });

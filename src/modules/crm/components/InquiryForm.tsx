@@ -129,6 +129,7 @@ export function InquiryForm({
       <TextField
         label={text.name}
         autoComplete="name"
+        required
         error={errors.name?.message}
         {...register("name")}
       />
@@ -139,6 +140,7 @@ export function InquiryForm({
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
+        required
         error={errors.phone?.message}
         {...register("phone")}
       />
@@ -156,11 +158,13 @@ export function InquiryForm({
             type="date"
             min={today}
             max={lastDay}
+            required
             error={errors.preferredDate?.message}
             {...register("preferredDate")}
           />
           <Select
             label={text.period}
+            required
             error={errors.preferredPeriod?.message}
             options={DAY_PERIODS.map((period) => ({ value: period, label: text.periods[period] }))}
             {...register("preferredPeriod")}
@@ -176,7 +180,7 @@ export function InquiryForm({
         {...register("message")}
       />
       <div>
-        <Checkbox label={text.consent} {...register("consent")} />
+        <Checkbox label={text.consent} required {...register("consent")} />
         {errors.consent?.message && <p role="alert">{errors.consent.message}</p>}
         <Link href={privacyHref}>{text.privacy}</Link>
       </div>

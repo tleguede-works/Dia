@@ -164,6 +164,7 @@ async function PropertyContent({ params }: PropertyPageProps) {
         </Section>
       )}
       <Actions>{mainAction(agency, property)}</Actions>
+      <p>{fr.site.property.responseTime(agency.response_delay_hours)}</p>
       <PropertyContact
         phone={agency.phone_e164}
         whatsapp={agency.whatsapp_e164}
