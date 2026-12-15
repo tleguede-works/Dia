@@ -1,7 +1,9 @@
 # Revue de fin E6 — back-office sur données fictives
 
-Date : 2026-12-08. Périmètre : E6 (T-35 à T-47), source `DIA_DATA_SOURCE=mock`, sans base
-Supabase (Docker indisponible dans l'environnement de construction).
+Date : 2026-12-08, complétée le 2026-12-15. Périmètre : E6 (T-35 à T-47) et vérifications de
+sortie, source `DIA_DATA_SOURCE=mock`. Depuis le 14/12/2026, la branche de référence est celle
+des Codespaces (T-41 à T-47) ; le travail local T-41/T-42 est archivé dans la branche
+`archive/local-t41-t42-20261212`.
 
 ## Écrans livrés
 
@@ -31,17 +33,19 @@ permet de vérifier les permissions G.2 sans authentification réelle.
 
 ## Portes de qualité
 
-| Porte | Résultat |
+| Porte | Résultat (contrôle du 15/12/2026) |
 |---|---|
 | `npm run lint` | 0 erreur (un avertissement préexistant hors `src/`) |
 | `npx tsc --noEmit` | 0 erreur |
-| `npm test` | 460 tests, 0 échec |
+| `npm test` | 475 tests, 0 échec |
 | `npm run build` | code 0 |
 | Prettier | conforme |
-| Duplication | 2,88 % (seuil 3 %) |
-| Couverture | 86,0 % instructions, 80,0 % branches, 81,6 % fonctions, 89,1 % lignes |
-| Playwright | navigation 6/6 ; parcours des tâches 12/12, 16/16, 14/14, 12/12, 8/8 |
-| Base (`supabase db reset`, `supabase test db`) | **absente** : Docker indisponible ici, à lancer sur la machine du propriétaire |
+| Duplication | 2,90 % (seuil 3 %) |
+| Couverture | 87,4 % instructions, 82,0 % branches, 83,8 % fonctions, 90,6 % lignes |
+| `npm run types:check` | à jour (avec `npx supabase` v3.5.0 local) |
+| Playwright | sur build de production : site public 28/28 (dont le suivi `track`), navigation 6/6, parcours des tâches 12/12, 16/16, 14/14, 12/12, 24/24 ; sur `next dev` : `/composants` et sélecteur de rôle de démonstration (masqués en production) |
+| Base (`npx supabase start`, migration + seed, `npx supabase test db`) | **passe** : 18 migrations + seed chargés, 137/137 tests pgTAP sur 5 fichiers (Docker disponible ; la CLI v2 du PATH ignore `config.jsonc`, utiliser `npx supabase` v3) |
+| Base hébergée `dia-demo` | historique des migrations réaligné sur les 18 fichiers ; schéma vérifié identique au schéma local |
 
 ## Limites connues à la sortie d'E6
 
@@ -55,8 +59,12 @@ permet de vérifier les permissions G.2 sans authentification réelle.
   à trancher après ajout de vraies photos.
 - **Statut HTTP des fiches introuvables** : 200 avec la page E-01 (`docs/decisions-agent.md`,
   T-37), à revoir si le référencement l'exige.
-- **Base de données** : migrations, RLS, `public_api`, seed et tests pgTAP existent, mais n'ont pas
-  été rejoués ici ; ils restent à valider par `supabase db reset` et `supabase test db`.
+- **Base de données** : migrations, RLS, `public_api`, seed et 137 tests pgTAP validés le
+  15/12/2026 sur la pile Supabase locale (Docker, CLI v3.5). La base hébergée `dia-demo` a le même
+  schéma (migrations alignées) mais aucune donnée (seed non chargé) et sa clé secrète dans
+  `.env.local` est tronquée : les écritures réelles restent à brancher en E7.
+- **Suivi `track`** : les vues de P-03 et les clics WhatsApp sont comptés via `/api/track`, sans
+  cookie ni erreur visible (PUB-09, TRA-07) ; en source `mock`, les compteurs ne persistent pas.
 
 ## Suite
 
