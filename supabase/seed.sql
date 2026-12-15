@@ -22,9 +22,14 @@ begin
   update public.profile set full_name = p_name, phone_e164 = p_phone where user_id = p_id;
 end $$;
 
-select pg_temp.seed_user('00000000-0000-4000-8000-000000000a01', 'gestionnaire@demo-dia.test', 'Gestionnaire Démo', '+22890000011');
-select pg_temp.seed_user('00000000-0000-4000-8000-000000000a02', 'secretariat@demo-dia.test', 'Secrétariat Démo', '+22890000012');
-select pg_temp.seed_user('00000000-0000-4000-8000-000000000a03', 'agent@demo-dia.test', 'Agent Démo', '+22890000013');
+-- Appels dans un bloc DO : la CLI envoie le seed par lots et analyse tous les SELECT avant
+-- d'exécuter le CREATE FUNCTION pg_temp.seed_user de ce même lot.
+do $$
+begin
+  perform pg_temp.seed_user('00000000-0000-4000-8000-000000000a01', 'gestionnaire@demo-dia.test', 'Gestionnaire Démo', '+22890000011');
+  perform pg_temp.seed_user('00000000-0000-4000-8000-000000000a02', 'secretariat@demo-dia.test', 'Secrétariat Démo', '+22890000012');
+  perform pg_temp.seed_user('00000000-0000-4000-8000-000000000a03', 'agent@demo-dia.test', 'Agent Démo', '+22890000013');
+end $$;
 
 -- ---------------------------------------------------------------- agences
 insert into public.agency (id, name, slug, ref_prefix, primary_color, phone_e164, whatsapp_e164, email,
