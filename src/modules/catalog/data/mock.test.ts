@@ -143,3 +143,26 @@ describe("catalogue", () => {
     expect(foncier.some((n) => !n.isActive)).toBe(true);
   });
 });
+
+describe("cas limites de lecture", () => {
+  it("pagine et garde les biens d'une autre agence hors de portée", async () => {
+    const page1 = await mockCatalog.listProperties(ctx(), { page: 1 });
+    const page2 = await mockCatalog.listProperties(ctx(), { page: 2 });
+    expect(page1.items.length).toBe(Math.min(page1.total, 20));
+    expect(page2.items.length).toBe(Math.max(page1.total - 20, 0));
+    const foncier = await mockCatalog.getProperty(
+      ctx("manager", { agency: { ...ctx().agency, id: AGENCY_FONCIER } }),
+      idOf(2),
+    );
+    expect(foncier).toBeNull();
+  });
+
+  it("filtre les brouillons et complète la fiche du bien demandé", async () => {
+    const drafts = await mockCatalog.listProperties(ctx(), { status: "draft" });
+    expect(drafts.items.length).toBeGreaterThan(0);
+    expect(drafts.items.every((item) => item.status === "draft")).toBe(true);
+    const detail = await mockCatalog.getProperty(ctx(), idOf(2));
+    expect(detail?.description).toBeTruthy();
+    expect(detail?.neighborhoodId).toBeTruthy();
+  });
+});
