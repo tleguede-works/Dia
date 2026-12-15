@@ -12,14 +12,14 @@ const CURSOR = `(() => {
     if (document.getElementById("__dia_cursor")) return;
     const style = document.createElement("style");
     style.textContent = \`
-      #__dia_cursor { position: fixed; left: -100px; top: -100px; z-index: 2147483647; width: 24px; height: 24px; border-radius: 50%; background: rgba(28,24,19,.22); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); pointer-events: none; transform: translate(-50%,-50%); transition: width .12s ease, height .12s ease, background .12s ease; }
-      #__dia_cursor.click { width: 38px; height: 38px; background: rgba(194,83,31,.5); }
+      #__dia_cursor { box-sizing: border-box; position: fixed; left: -12px; top: -12px; z-index: 2147483647; width: 24px; height: 24px; border-radius: 50%; background: rgba(28,24,19,.22); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); pointer-events: none; will-change: transform; transform: translate3d(-120px,-120px,0); transition: transform .45s cubic-bezier(.22,.61,.36,1); }
+      #__dia_cursor.click { background: rgba(194,83,31,.55); box-shadow: 0 0 0 8px rgba(194,83,31,.18); }
     \`;
     document.documentElement.appendChild(style);
     const el = document.createElement("div");
     el.id = "__dia_cursor";
     document.documentElement.appendChild(el);
-    window.addEventListener("mousemove", (e) => { el.style.left = e.clientX + "px"; el.style.top = e.clientY + "px"; }, true);
+    window.addEventListener("mousemove", (e) => { el.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; }, true);
     window.addEventListener("mousedown", () => { el.classList.add("click"); setTimeout(() => el.classList.remove("click"), 220); }, true);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
@@ -56,15 +56,9 @@ function makeScene(name, { auth = true } = {}) {
       const pos = { x: 820, y: 460 };
       const wait = (ms) => page.waitForTimeout(ms);
       async function glide(x, y, ms = 550) {
-        const sx = pos.x,
-          sy = pos.y;
-        const steps = Math.max(8, Math.round(ms / 22));
-        for (let i = 1; i <= steps; i++) {
-          const t = i / steps;
-          const e = 1 - Math.pow(1 - t, 3);
-          await page.mouse.move(sx + (x - sx) * e, sy + (y - sy) * e);
-          await wait(ms / steps);
-        }
+        // Le curseur suit la souris par transition CSS : un seul événement suffit et la vidéo reste fluide.
+        await page.mouse.move(x, y);
+        await wait(ms);
         pos.x = x;
         pos.y = y;
       }
@@ -117,7 +111,7 @@ function makeScene(name, { auth = true } = {}) {
 const scenes = [
   {
     id: "02-site",
-    target: 10500,
+    target: 12400,
     async run({ page, wait, glide, point, open, scrollBy }) {
       await open(`${SITE}/`);
       await wait(600);
@@ -128,49 +122,62 @@ const scenes = [
       await wait(700);
       await glide(900, 760, 650);
       await wait(500);
-      await scrollBy(380, 650);
-      await wait(400);
+      await scrollBy(520, 700);
+      await wait(500);
+      await glide(700, 600, 650);
+      await wait(500);
     },
   },
   {
     id: "03-recherche",
-    target: 13000,
+    target: 16000,
     async run({ page, wait, glide, point, click, open, scrollBy }) {
-      await open(`${SITE}/biens?transaction=rent`);
-      await wait(700);
-      await click(page.getByRole("button", { name: "Filtres" }), { after: 750 });
-      await wait(400);
-      await click(page.getByRole("dialog").getByText("Acheter", { exact: true }), { after: 350 });
-      await wait(350);
-      await click(page.getByRole("button", { name: /Afficher .*résultat/ }), { after: 900 });
-      await wait(700);
-      await page.waitForLoadState("load");
-      await wait(500);
-      await glide(520, 560, 650);
-      await wait(350);
+      await open(`${SITE}/biens?transaction=rent&price_max=200000`);
+      await wait(900);
+      await click(page.getByRole("button", { name: /Retirer le filtre Transaction Louer/ }), {
+        ms: 550,
+        pause: 250,
+        after: 900,
+      });
+      await wait(600);
+      await click(page.getByRole("button", { name: /Retirer le filtre Budget maximum/ }), {
+        ms: 550,
+        pause: 250,
+        after: 900,
+      });
+      await wait(800);
+      await glide(520, 520, 650);
+      await wait(300);
       await scrollBy(320, 650);
+      await wait(300);
       await glide(950, 620, 550);
+      await wait(300);
+      await scrollBy(340, 650);
       await wait(400);
     },
   },
   {
     id: "04-fiche",
-    target: 11600,
+    target: 13400,
     async run({ page, wait, glide, point, click, open, scrollBy }) {
       await open(`${SITE}/biens/DHA-0002/appartement-lumineux-a-tokoin`);
       await wait(900);
+      await glide(600, 420, 750);
+      await wait(450);
+      await glide(1120, 440, 650);
+      await wait(400);
       await point(page.getByRole("link", { name: "Demander une visite" }), { ms: 700, pause: 350 });
       await wait(500);
       await point(page.getByRole("link", { name: /WhatsApp/ }), { ms: 550, pause: 300 });
       await wait(400);
       await scrollBy(500, 700);
       await glide(760, 650, 600);
-      await wait(400);
+      await wait(450);
     },
   },
   {
     id: "05-visite",
-    target: 11800,
+    target: 13000,
     async run({ page, wait, glide, point, click, type, open }) {
       await open(`${SITE}/biens/DHA-0002/appartement-lumineux-a-tokoin/visite`);
       await wait(500);
@@ -200,7 +207,7 @@ const scenes = [
   },
   {
     id: "06-connexion",
-    target: 14500,
+    target: 14200,
     auth: false,
     async run({ page, wait, glide, point, click, type, open, scrollBy }) {
       await open(`${APP}/connexion`);
@@ -231,19 +238,23 @@ const scenes = [
   },
   {
     id: "07-biens",
-    target: 12600,
+    target: 16800,
     async run({ page, wait, glide, point, click, type, open, scrollBy }) {
       await open(`${APP}/demo-habitat/biens`);
       await wait(500);
       await glide(500, 380, 550);
       await wait(250);
+      await glide(980, 420, 600);
+      await wait(400);
       await click(
         page.getByRole("link").filter({ hasText: "Appartement lumineux à Tokoin" }).first(),
         { ms: 550, pause: 250, after: 800 },
       );
       await wait(500);
-      await glide(950, 690, 550);
-      await wait(300);
+      await glide(520, 450, 650);
+      await wait(450);
+      await glide(1050, 480, 600);
+      await wait(350);
       await click(page.getByRole("link", { name: "Modifier" }), {
         ms: 500,
         pause: 200,
@@ -253,7 +264,7 @@ const scenes = [
       await point(page.getByText("Informations", { exact: true }).first(), { ms: 480, pause: 200 });
       await wait(350);
       await scrollBy(280, 480);
-      await wait(300);
+      await wait(450);
     },
   },
   {
@@ -283,7 +294,7 @@ const scenes = [
   },
   {
     id: "09-contacts",
-    target: 10600,
+    target: 10200,
     async run({ page, wait, glide, point, click, open, scrollBy }) {
       await open(`${APP}/demo-habitat/contacts`);
       await wait(700);
@@ -300,36 +311,43 @@ const scenes = [
   },
   {
     id: "10-catalogue",
-    target: 12800,
+    target: 16000,
     async run({ page, wait, glide, point, click, open, scrollBy }) {
       await open(`${APP}/demo-habitat/catalogue`);
-      await wait(650);
-      await glide(620, 500, 600);
       await wait(350);
+      await glide(620, 500, 450);
+      await wait(200);
       await click(page.getByRole("link", { name: /Quartiers/ }), {
-        ms: 550,
-        pause: 250,
-        after: 900,
+        ms: 400,
+        pause: 150,
+        after: 600,
+      });
+      await wait(350);
+      await open(`${APP}/demo-habitat/equipe`);
+      await wait(350);
+      await point(page.getByRole("link", { name: /Inviter un membre/ }), { ms: 400, pause: 150 });
+      await wait(250);
+      await open(`${APP}/demo-habitat/reglages`);
+      await wait(400);
+      await glide(560, 360, 450);
+      await wait(200);
+      await click(page.getByRole("main").getByRole("link", { name: "Visites", exact: true }), {
+        ms: 450,
+        pause: 150,
+        after: 800,
       });
       await wait(600);
-      await open(`${APP}/demo-habitat/equipe`);
-      await wait(650);
-      await point(page.getByRole("link", { name: /Inviter un membre/ }), { ms: 600, pause: 250 });
-      await wait(450);
-      await open(`${APP}/demo-habitat/reglages`);
-      await wait(650);
-      await glide(560, 360, 550);
-      await wait(400);
-      await open(`${APP}/demo-habitat/reglages/visites`);
-      await wait(700);
-      await scrollBy(220, 600);
-      await wait(500);
+      await scrollBy(180, 450);
+      await wait(300);
     },
   },
 ];
 
+const only = process.env.DEMO_ONLY?.split(",").filter(Boolean);
+const selectedScenes = only ? scenes.filter((scene) => only.includes(scene.id)) : scenes;
+
 const results = [];
-for (const scene of scenes) {
+for (const scene of selectedScenes) {
   const s = await makeScene(scene.id, { auth: scene.auth !== false });
   const started = Date.now();
   try {

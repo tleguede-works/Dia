@@ -17,10 +17,15 @@ Trois branches de travail ont été produites à partir de `68842c7` (E6 validé
   `e2e/conversion.spec.ts` et parcours publics vérifiés.
 - **`integration/design-conversion`** : fusion manuelle des deux branches, base de la démonstration
   finale ; tests unitaires (475), build et parcours Playwright vérifiés.
+- **`media/photos-reelles-video`** : 27 photos Pexels libres de droits (81 fichiers dans `public/demo/`,
+  `-list.webp` 480×360, `-detail.webp` 1280×960, `-og.jpg` 1200×630 ; sources dans
+  `docs/credits-images.md`), branchées sur le site public et le back-office (B-10/B-15/B-11) par
+  `src/lib/demo-photos.ts` ; narration et vidéo refaites avec les photos réelles.
 
-**Vidéo** : `video-presentation-dia.mp4` à la racine du dépôt (2 min 09, 1920×1080, voix off française,
-site public + back-office). Elle est ignorée par Git ; le pipeline reproductible est dans
-`scripts/demo-video/` (README). Le clip a été enregistré sur le build de production de la branche design.
+**Vidéo** : `video-presentation-dia.mp4` à la racine du dépôt (2 min 29, 1920×1080, voix off française,
+site public + back-office avec photos réelles). Elle est ignorée par Git ; le pipeline reproductible est
+dans `scripts/demo-video/` (README). Le clip a été enregistré sur le build de production de la branche
+`media/photos-reelles-video`.
 
 **Tokens** : la clé secrète Supabase complète de `dia-demo` a été récupérée via le navigateur et posée
 dans `.env.local` et dans les variables Vercel (production et preview). **Brevo** : le compte est connecté
@@ -35,12 +40,14 @@ restent donc à récupérer par le propriétaire (voir §7).
 - **E6 (écrans sur données fictives) terminé** : 59 écrans MVP (site public P-01 à P-11 et C-04/C-08, back-office B-01 à B-68, pages système E-01 à E-05), `docs/revue-e6.md` écrit. Source `DIA_DATA_SOURCE=mock`.
 - **Ajouts du 15/12/2026** :
   - `supabase/seed.sql` : appels `pg_temp.seed_user(...)` dans un bloc `do $$` (la CLI exécute le seed par lots ; sans cela `supabase db reset` échouait).
+  - **Photos de démonstration** : `public/demo/` contient 27 emplacements réels (81 fichiers, crédits
+    dans `docs/credits-images.md`) ; P-01/P-02/P-03/P-04 et B-10/B-11 affichent les photos au lieu du motif.
   - **Base locale réellement validée** (Docker disponible) : `npx supabase start` (CLI v3.5), 18 migrations + seed chargés, `npx supabase test db` : **137/137 tests pgTAP sur 5 fichiers**.
   - Tests des sources `mock` cascade/CRM ajoutés (couverture branches repassée à 82 %).
   - Suivi `track` du site public : `POST /api/track` + `TrackView` (vue sur P-03) + `PropertyContact` (clic WhatsApp) ; sans cookie, échec silencieux (PUB-09, TRA-07).
   - Projet Supabase hébergé `dia-demo` (ref `qhftkccxzhgahqmwlehk`) : historique `supabase_migrations.schema_migrations` réaligné sur les 18 fichiers locaux ; schéma vérifié identique (hash des colonnes, politiques, triggers, enums ; fonctions identiques hors commentaires/espaces). La base est vide de données (0 agence).
   - Projet Vercel `dia-demo` (`prj_vLMKpJ9iHZZ2kkpzxw5E3xtvJ5Me`) : variables d'environnement complétées (URL et clé publiable Supabase, clés Turnstile de test, `IP_HASH_SALT`, `JOBS_SECRET`) et hôte canonique `dia-demo-pearl.vercel.app` ; source `mock` conservée pour la démo E6.
-- Portes au 15/12/2026 : `npm run lint` 0 erreur, `npx tsc --noEmit` 0 erreur, `npm test` **475 tests**, couverture **87,4 % instructions / 82,0 % branches / 83,8 % fonctions / 90,6 % lignes**, duplication 2,90 %, `npm run build` OK, `npm run types:check` OK (avec `npx supabase` v3), pgTAP **137/137**.
+- Portes au 15/12/2026 : `npm run lint` 0 erreur, `npx tsc --noEmit` 0 erreur, `npm test` **478 tests**, couverture **87,6 % instructions / 82,0 % branches / 84,0 % fonctions / 90,9 % lignes**, duplication 3,00 %, `npm run build` OK, `npm run types:check` OK (avec `npx supabase` v3), pgTAP **137/137**.
 - Playwright : 28/28 sur `e2e/site-public.spec.ts` (dont le nouveau suivi `track`) sur le build de production. Le reste de la suite tourne sur le build de production (`npm run build && npm start`, réutilisé par Playwright) sauf deux vérifications de développement : `/composants` et le sélecteur de rôle de démonstration (masqués quand `NODE_ENV=production`), à lancer sur `next dev`.
 
 ## 2. Comment travailler (obligatoire)
@@ -75,7 +82,6 @@ L'étape suivante est **E7 — brancher les fonctionnalités sur la vraie base**
 - **T-51 à T-56** : implémenter les `data/supabase.ts` des 4 modules (`platform`, `catalog`, `crm`, `notifications`), brancher les Server Actions (elles valident aujourd'hui puis répondent sans écrire), l'envoi des photos (URL signée + variantes navigateur), `/api/jobs/notifications` + `EmailSender`, la fraîcheur, les réglages avec `revalidateTag`.
 - **T-57** : tests d'isolation RLS (les 137 tests pgTAP existants couvrent déjà structure, isolation, triggers, `public_api`, seed).
 - **T-58** : parcours e2e sur `DIA_DATA_SOURCE=supabase` (la base locale chargée par `seed.sql` le permet désormais : `npx supabase start`, puis clés de `npx supabase status -o env`).
-- **Photos de démonstration** : `public/demo/` est vide (motif de marque en attendant) ; à fournir (`<type>-<n>-{list,detail,og}` libres de droits, sans personne).
 - **E8** : nécessite les accès/validations du propriétaire (Vercel Pro, Supabase Pro, domaine des agences pilotes, SMTP de production, juriste, Sentry). Voir `docs/plan.md` §E8 ; ne pas créer `dia-prod` sans le propriétaire.
 - Hors tâches : T-19 (`AGENTS.md`, approbation du propriétaire), T-48 (revue visuelle du propriétaire), L-5 (MUI ou HTML sur les pages publiques, à remesurer avec de vraies photos).
 
