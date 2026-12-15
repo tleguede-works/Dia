@@ -39,7 +39,9 @@ test("envoie une demande de visite sans compte et annonce le délai de réponse 
   await page.waitForTimeout(150);
   await page.getByRole("button", { name: "Envoyer ma demande de visite" }).click();
   await expect(page).toHaveURL(/\/visite\/envoyee$/);
-  await expect(page.getByText("Votre demande de visite est envoyée")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Votre demande de visite est envoyée" }),
+  ).toBeVisible();
   await expect(page.getByText(/sous 24 h/)).toBeVisible();
 });
 
@@ -53,7 +55,7 @@ test("envoie une question sur un bien (PUB-06)", async ({ page }) => {
   await page.waitForTimeout(150);
   await page.getByRole("button", { name: "Envoyer ma question" }).click();
   await expect(page).toHaveURL(/\/question\/envoyee$/);
-  await expect(page.getByText("Votre question est envoyée")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Votre question est envoyée" })).toBeVisible();
 });
 
 test("signale chaque champ invalide sous le champ et garde la saisie", async ({ page }) => {
@@ -89,7 +91,10 @@ test("renvoie la demande de visite vers la question quand l'agence n'offre que l
   page,
 }) => {
   await page.goto(`${FONCIER}/biens/DFO-0001/terrain-de-600-m-a-sagbado/visite`);
-  await expect(page).toHaveURL(/\/question$/);
+  await expect(page.getByRole("heading", { name: "Poser une question" })).toBeVisible({
+    timeout: 15_000,
+  });
+  expect(new URL(page.url()).pathname).toMatch(/\/question$/);
 });
 
 test("redirige un slug différent vers le bon (H.10)", async ({ page }) => {

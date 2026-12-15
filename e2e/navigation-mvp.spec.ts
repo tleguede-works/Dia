@@ -106,6 +106,7 @@ async function expectScreen(page: Page, url: string) {
 }
 
 test("section C : les écrans publics s'ouvrent (P-01 à P-11, C-08)", async ({ page }) => {
+  test.setTimeout(240_000); // une quinzaine d'écrans enchaînés
   for (const route of PUBLIC_ROUTES) await expectScreen(page, `${PUBLIC_HOST}${route}`);
   await page.goto(PUBLIC_HOST);
   const menuButton = page.getByRole("button", { name: "Ouvrir le menu" });
@@ -120,6 +121,7 @@ test("section C : les écrans d'accès et système s'ouvrent (B-01, B-03, B-04, 
 });
 
 test("section C : les écrans du back-office s'ouvrent (B-05 à B-68)", async ({ page }) => {
+  test.setTimeout(240_000); // une quarantaine d'écrans enchaînés
   await loginManager(page);
   for (const route of MANAGER_ROUTES) await expectScreen(page, route);
   // E-01 : un identifiant de bien inconnu donne la page introuvable.

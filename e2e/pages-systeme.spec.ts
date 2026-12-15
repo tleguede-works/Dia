@@ -24,7 +24,8 @@ for (const { name, url, title } of PAGES) {
 }
 
 test("renvoie E-01 (404) pour une adresse inconnue du domaine applicatif", async ({ page }) => {
-  const response = await page.goto("/cette-page-n-existe-pas");
+  // Deux segments : un segment seul correspond au motif /[agence] (agence inconnue → accès refusé).
+  const response = await page.goto("/cette-page-n-existe-pas/introuvable");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/introuvable/);
 });
