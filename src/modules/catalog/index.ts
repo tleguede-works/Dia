@@ -40,6 +40,7 @@ export type {
   PropertyDetailView,
   PropertyFilters,
   PropertyListItem,
+  PropertyPhoto,
   TypeItem,
 } from "./types";
 export {

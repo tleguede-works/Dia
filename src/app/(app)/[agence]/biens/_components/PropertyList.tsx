@@ -67,6 +67,12 @@ export function PropertyList({
             price={item.price}
             per={item.period === "month" || item.period === "year" ? item.period : undefined}
             tag={item.isFeatured ? fr.bo.properties.list.featured : undefined}
+            photo={item.photo ?? undefined}
+            photoAlt={fr.site.property.altPhoto(
+              item.typeName || fr.common.notProvided,
+              item.neighborhoodName,
+              1,
+            )}
             href={confirmLinks ? `${base}/biens/${item.id}/confirmer` : `${base}/biens/${item.id}`}
             meta={
               <Meta>

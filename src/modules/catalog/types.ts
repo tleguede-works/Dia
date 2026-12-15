@@ -22,6 +22,8 @@ export type PropertyListItem = {
   publishedAt: string | null;
 };
 
+export type PropertyPhoto = { src: string; alt: string };
+
 export type PropertyDetailView = PropertyListItem & {
   description: string | null;
   advanceMonths: number | null;
@@ -29,6 +31,7 @@ export type PropertyDetailView = PropertyListItem & {
   landmark: string | null;
   featuredUntil: string | null;
   photoCount: number;
+  photos: PropertyPhoto[];
   /** Adresse exacte : absente sans `property.exact_address` (TRA-03). */
   exactAddress: { address: string; accessNotes: string | null } | null;
   features: { name: string; value: string }[];

@@ -91,6 +91,19 @@ describe("getProperty", () => {
     expect(detail?.neighborhoodId).not.toBe("");
     expect(detail?.stats).toEqual({ views: 0, inquiries: 0, whatsappClicks: 0 });
   });
+
+  it("expose les photos réelles du bien et leur couverture", async () => {
+    const detail = await mockCatalog.getProperty(ctx(), idOf(2));
+    expect(detail?.photo).toBe("/demo/appartement-1-list.webp");
+    expect(detail?.photos).toHaveLength(4);
+    expect(detail?.photos[0]).toEqual({
+      src: "/demo/appartement-1-detail.webp",
+      alt: "Appartement à Tokoin, photo 1",
+    });
+
+    const list = await mockCatalog.listProperties(ctx(), { q: "DHA-0002" });
+    expect(list.items[0]?.photo).toBe("/demo/appartement-1-list.webp");
+  });
 });
 
 describe("listPropertiesToConfirm", () => {
