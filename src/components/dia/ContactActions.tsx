@@ -12,6 +12,8 @@ export type ContactActionsProps = {
   size?: ButtonSize;
   /** Message prérempli de la conversation (texte de src/i18n/fr.ts). */
   message?: string;
+  /** Rappel au clic du bouton WhatsApp (compteur PUB-09) ; l'ouverture du lien n'attend pas. */
+  onWhatsAppClick?: () => void;
 };
 
 const Root = styled("div")(({ theme }) => ({
@@ -21,7 +23,13 @@ const Root = styled("div")(({ theme }) => ({
 }));
 
 /** Appel direct et WhatsApp, toujours en texte : visibles hors ligne, sans logo de tiers. */
-export function ContactActions({ phone, whatsapp, size = "md", message }: ContactActionsProps) {
+export function ContactActions({
+  phone,
+  whatsapp,
+  size = "md",
+  message,
+  onWhatsAppClick,
+}: ContactActionsProps) {
   if (!phone && !whatsapp) return null;
   return (
     <Root>
@@ -33,6 +41,7 @@ export function ContactActions({ phone, whatsapp, size = "md", message }: Contac
           href={whatsappUrl(whatsapp, message)}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={onWhatsAppClick}
         >
           {fr.contact.whatsapp}
         </ButtonLink>

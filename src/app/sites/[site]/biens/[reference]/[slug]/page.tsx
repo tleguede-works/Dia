@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/dia/Button";
-import { ContactActions } from "@/components/dia/ContactActions";
 import { DescriptionList } from "@/components/dia/DescriptionList";
 import { FeatureList } from "@/components/dia/FeatureList";
 import { StatusPill } from "@/components/dia/StatusPill";
@@ -19,8 +18,10 @@ import {
   type PropertyDetail,
 } from "@/server/public";
 import { Actions, Page, PriceText, Section } from "../../../_components/layout";
+import { PropertyContact } from "../../../_components/PropertyContact";
 import { PropertyGrid } from "../../../_components/PropertyGrid";
 import { PropertyPhotos } from "../../../_components/PropertyPhotos";
+import { TrackView } from "../../../_components/TrackView";
 
 type PropertyPageProps = { params: Promise<{ site: string; reference: string; slug: string }> };
 
@@ -163,11 +164,13 @@ async function PropertyContent({ params }: PropertyPageProps) {
         </Section>
       )}
       <Actions>{mainAction(agency, property)}</Actions>
-      <ContactActions
+      <PropertyContact
         phone={agency.phone_e164}
         whatsapp={agency.whatsapp_e164}
         message={fr.site.property.whatsappMessage(property.reference, property.title)}
+        reference={property.reference}
       />
+      <TrackView reference={property.reference} />
       <Suspense fallback={null}>
         <Similar agencyId={agency.id} propertyId={property.id} />
       </Suspense>

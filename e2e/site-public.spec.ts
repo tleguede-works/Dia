@@ -66,6 +66,19 @@ test("la fiche montre prix, conditions, confiance et contact sans clic", async (
   expect(await smallTargets(page)).toEqual([]);
 });
 
+// PUB-09, TRA-07 : une vue est comptée après le rendu, sans cookie ni identifiant de session.
+test("la fiche compte une vue après le rendu, sans cookie", async ({ page }) => {
+  const tracked: string[] = [];
+  page.on("request", (req) => {
+    if (req.url().endsWith("/api/track")) tracked.push(req.postData() ?? "");
+  });
+  await page.goto(`${SITE}/biens/DHA-0002/appartement-lumineux-a-tokoin`);
+  await expect.poll(() => tracked.some((body) => body.includes('"kind":"view"'))).toBe(true);
+  await expect.poll(() => tracked.filter((body) => body.includes('"kind":"view"')).length).toBe(1);
+  const cookies = await page.context().cookies(SITE);
+  expect(cookies).toEqual([]);
+});
+
 test("la fiche n'envoie jamais l'adresse exacte (TRA-03)", async ({ request }) => {
   const html = await (
     await request.get(`${SITE}/biens/DHA-0002/appartement-lumineux-a-tokoin`)
