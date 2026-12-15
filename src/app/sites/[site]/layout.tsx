@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/dia/SiteFooter";
 import { SiteHeader } from "@/components/dia/SiteHeader";
 import { fr } from "@/i18n/fr";
 import { siteRoutes } from "@/lib/routes";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { getAgencyByHost, getSearchFacets } from "@/server/public";
 import { AgencyContact } from "./_components/AgencyContact";
 import { SiteSkeleton } from "./_components/SiteSkeleton";
@@ -45,8 +46,26 @@ async function SiteShell({ children, params }: SiteLayoutProps) {
       <main id="contenu">{children}</main>
       <SiteFooter
         brand={agency.name}
+        about={fr.site.footer.about}
+        nav={[
+          ...items.slice(1).map(({ label, href }) => ({ label, href })),
+          { label: fr.site.nav.contact, href: siteRoutes.contact() },
+        ]}
         links={legalLinks}
         contact={<AgencyContact agency={agency} />}
+        action={
+          // Secondaire : l'action principale reste celle de la page (ui-components.md §Screens).
+          <ButtonLink
+            href={whatsappUrl(agency.whatsapp_e164)}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="sm"
+            variant="secondary"
+            icon="message"
+          >
+            {fr.contact.whatsapp}
+          </ButtonLink>
+        }
       />
     </BrandThemeProvider>
   );

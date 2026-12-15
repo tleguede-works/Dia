@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { v } from "@/theme/vars";
 
@@ -43,24 +42,6 @@ export const DetailIntro = styled("header")(({ theme }) => ({
   "& .hint": { ...theme.typography.bodySm, color: v("ink-muted") },
 }));
 
-const SectionRoot = styled("section")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  gap: theme.spacing(4),
-  "& > h2": { ...theme.typography.displayMd, margin: 0 },
-}));
-
-export type SectionProps = { title: string; children: ReactNode; id?: string };
-
-export function Section({ title, children, id }: SectionProps) {
-  return (
-    <SectionRoot aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      {children}
-    </SectionRoot>
-  );
-}
-
 /** Une colonne à 360 px, deux dès 720 px, trois dès 1024 px : les cartes ne défilent jamais en travers. */
 export const CardGrid = styled("div")(({ theme }) => ({
   display: "grid",
@@ -73,11 +54,10 @@ export const CardGrid = styled("div")(({ theme }) => ({
   },
 }));
 
-/** Un bien mis en avant seul : une carte horizontale plus large au lieu d'une colonne vide. */
+/** Un bien mis en avant seul : une grande carte pleine largeur au lieu d'une colonne vide. */
 export const SpotlightGrid = styled("div")(({ theme }) => ({
   display: "grid",
   gap: theme.spacing(5),
-  maxWidth: "48rem",
 }));
 
 /** Fiche d'un bien : les photos, puis le titre, les détails et le panneau d'action collant. */
@@ -102,8 +82,13 @@ export const DetailAside = styled("aside")(({ theme }) => ({
   padding: theme.spacing(5),
   borderRadius: v("radius-xl"),
   background: v("surface-raised"),
-  boxShadow: v("shadow-1"),
+  border: `1px solid ${v("line")}`,
+  boxShadow: v("shadow-2"),
+  [theme.breakpoints.up("sm")]: { padding: theme.spacing(6) },
   [theme.breakpoints.up("lg")]: { position: "sticky", top: theme.spacing(20) },
+  // Boutons pleine largeur : une colonne d'actions nette, des cibles faciles au pouce.
+  "& [data-variant]": { width: "100%", justifyContent: "center" },
+  "& strong": { ...theme.typography.titleSm },
 }));
 
 export const DetailMain = styled("div")(({ theme }) => ({
@@ -112,6 +97,22 @@ export const DetailMain = styled("div")(({ theme }) => ({
   gap: theme.spacing(8),
   alignContent: "start",
   minWidth: 0,
+  // Un filet entre les rubriques de la fiche : chaque bloc se lit d'un coup d'œil.
+  "&& > section + section": {
+    marginTop: 0,
+    paddingTop: theme.spacing(8),
+    borderTop: `1px solid ${v("line")}`,
+  },
+  "& p": { ...theme.typography.body, maxWidth: "65ch" },
+}));
+
+/** Repère de quartier sous la description : une ligne à icône, sans adresse exacte. */
+export const Landmark = styled("p")(({ theme }) => ({
+  display: "flex",
+  gap: theme.spacing(2),
+  alignItems: "start",
+  color: v("ink-muted"),
+  "& svg": { flexShrink: 0, marginTop: theme.spacing(0.5) },
 }));
 
 /** Texte de confiance ou d'aide dans un panneau latéral. */
@@ -152,15 +153,36 @@ export const FormBlock = styled("div")(({ theme }) => ({
 
 /** Récapitulatif du bien à côté du formulaire public. */
 export const SideCard = styled("aside")(({ theme }) => ({
-  display: "grid",
-  gap: theme.spacing(4),
-  padding: theme.spacing(5),
+  overflow: "hidden",
   borderRadius: v("radius-xl"),
+  border: `1px solid ${v("line")}`,
   background: v("surface-raised"),
-  boxShadow: v("shadow-1"),
+  boxShadow: v("shadow-2"),
   [theme.breakpoints.up("lg")]: { position: "sticky", top: theme.spacing(20) },
+  "& .photo": { aspectRatio: "16 / 10", background: v("surface-200") },
+  "& .photo img": { width: "100%", height: "100%", objectFit: "cover", display: "block" },
+  "& .body": {
+    display: "grid",
+    gap: theme.spacing(4),
+    padding: theme.spacing(5),
+    [theme.breakpoints.up("sm")]: { padding: theme.spacing(6) },
+  },
   "& h2": { ...theme.typography.titleMd, margin: 0 },
   "& .meta": { ...theme.typography.bodySm, color: v("ink-muted") },
+  "& [data-variant]": { width: "100%", justifyContent: "center" },
+  "& strong": { ...theme.typography.titleSm },
+}));
+
+/** Engagements de l'agence sous le titre d'un formulaire : une ligne cochée par promesse. */
+export const Reassurance = styled("ul")(({ theme }) => ({
+  ...theme.typography.body,
+  display: "grid",
+  gap: theme.spacing(2),
+  margin: `${theme.spacing(2)} 0 0`,
+  padding: 0,
+  listStyle: "none",
+  "& li": { display: "flex", gap: theme.spacing(2), alignItems: "start" },
+  "& svg": { flexShrink: 0, marginTop: theme.spacing(0.5), color: v("positive") },
 }));
 
 /** Prix de la fiche : famille `display`, chiffres tabulaires (design-system.md §Type). */

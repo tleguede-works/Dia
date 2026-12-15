@@ -41,7 +41,8 @@ test("le formulaire explique les champs obligatoires et propose WhatsApp", async
   await expect(page.getByText("L'agence vous répond sur WhatsApp sous 24 h.")).toBeVisible();
   await expect(page.getByLabel("Votre nom")).toHaveAttribute("required", "");
   await expect(page.getByLabel("Numéro WhatsApp")).toHaveAttribute("required", "");
-  const direct = page.getByRole("link", { name: "Écrire sur WhatsApp" });
+  // Le pied de page a aussi un lien WhatsApp : on vise celui du contenu.
+  const direct = page.getByRole("main").getByRole("link", { name: "Écrire sur WhatsApp" });
   await expect(direct).toBeVisible();
   await expect(direct).toHaveAttribute("href", /^https:\/\/wa\.me\/228/);
 });
@@ -51,11 +52,12 @@ test("la confirmation garde un contact direct avec l'agence", async ({ page }) =
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Votre demande de visite est envoyée",
   );
-  await expect(page.getByRole("link", { name: "Écrire sur WhatsApp" })).toHaveAttribute(
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Écrire sur WhatsApp" })).toHaveAttribute(
     "href",
     /^https:\/\/wa\.me\/228/,
   );
-  await expect(page.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", /^tel:\+228/);
+  await expect(main.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", /^tel:\+228/);
 });
 
 test("la liste des visites permet d'en programmer une directement", async ({ page }) => {

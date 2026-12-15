@@ -86,10 +86,19 @@ const SidebarFooter = styled("div")(({ theme }) => ({
   borderTop: `1px solid ${v("line")}`,
 }));
 
-function activeOf(items: readonly NavItem[], pathname: string): string | undefined {
+// L'accueil ne s'active que sur sa propre adresse : sinon toute page sans entrée (réglages,
+// notifications) surlignait « Accueil ».
+export function activeOf(
+  items: readonly NavItem[],
+  pathname: string,
+  home: string,
+): string | undefined {
   return [...items]
     .sort((a, b) => b.href.length - a.href.length)
-    .find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.id;
+    .find(
+      (item) =>
+        pathname === item.href || (item.href !== home && pathname.startsWith(`${item.href}/`)),
+    )?.id;
 }
 
 /** Cadre du back-office : barre latérale dès 900 px, barre basse en dessous ; cloche et menu utilisateur en haut. */
@@ -111,7 +120,7 @@ export function Frame({
   const pathname = usePathname();
   const [, startTransition] = useTransition();
   const home = `/${slug}`;
-  const active = activeOf(items, pathname);
+  const active = activeOf(items, pathname, home);
 
   const entries: MenuEntry[] = [
     ...menuLinks.map((link) => ({ label: link.label, onSelect: () => router.push(link.href) })),

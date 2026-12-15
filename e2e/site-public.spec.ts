@@ -61,7 +61,7 @@ test("la fiche montre prix, conditions, confiance et contact sans clic", async (
   await expect(page.getByText(/150.000.FCFA/)).toBeVisible();
   await expect(page.getByText("On ne paie jamais avant d'avoir visité.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Demander une visite" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /WhatsApp/ })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: /WhatsApp/ })).toBeVisible();
   await noHorizontalScroll(page);
   expect(await smallTargets(page)).toEqual([]);
 });

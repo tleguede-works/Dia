@@ -6,12 +6,12 @@ import { fr } from "@/i18n/fr";
 import { siteRoutes } from "@/lib/routes";
 import { getAgencyByHost, getHomeSections, getSearchFacets } from "@/server/public";
 import { notFound } from "next/navigation";
-import { Actions, Page, Section } from "./_components/layout";
+import { Actions, Page } from "./_components/layout";
+import { groupSections, SECTION_ORDER, type SectionKey } from "./_components/home-sections";
+import { Section, SectionRow } from "./_components/Section";
 import { PropertyGrid } from "./_components/PropertyGrid";
 
 type SitePageProps = { params: Promise<{ site: string }> };
-
-const SECTION_ORDER = ["featured", "new", "rent", "sale", "land"] as const;
 
 // P-01 : « À la une », « Nouveautés », puis une rubrique par catégorie ; toute rubrique vide est masquée (PUB-01).
 async function HomeContent({ params }: SitePageProps) {
@@ -24,6 +24,13 @@ async function HomeContent({ params }: SitePageProps) {
   ]);
   const visible = SECTION_ORDER.filter((key) => sections[key].length > 0);
   const landType = facets?.types.find((type) => type.name === "Terrain")?.id;
+  const sectionSearch = {
+    featured: undefined,
+    new: siteRoutes.search({ sort: "newest" }),
+    rent: siteRoutes.search({ transaction: "rent" }),
+    sale: siteRoutes.search({ transaction: "sale" }),
+    land: landType ? siteRoutes.search({ type: landType }) : undefined,
+  } satisfies Record<SectionKey, string | undefined>;
   return (
     <>
       <Hero title={fr.site.home.heroTitle} text={fr.site.home.heroText}>
@@ -58,15 +65,37 @@ async function HomeContent({ params }: SitePageProps) {
         {visible.length === 0 && (
           <EmptyState title={fr.site.home.empty.title} text={fr.site.home.empty.text} />
         )}
-        {visible.map((key) => (
-          <Section key={key} id={`rubrique-${key}`} title={fr.site.home[key]}>
-            <PropertyGrid items={sections[key]} spotlight={key === "featured"} />
-          </Section>
-        ))}
+        {groupSections(visible, sections).map((group) => {
+          const rendered = group.map((key) => (
+            <Section
+              key={key}
+              id={`rubrique-${key}`}
+              title={fr.site.home[key]}
+              more={
+                sectionSearch[key]
+                  ? { label: fr.site.home.seeSection, href: sectionSearch[key] }
+                  : undefined
+              }
+            >
+              <PropertyGrid
+                items={sections[key]}
+                spotlight={key === "featured"}
+                single={group.length > 1}
+              />
+            </Section>
+          ));
+          return group.length > 1 ? (
+            <SectionRow key={group.join("-")}>{rendered}</SectionRow>
+          ) : (
+            rendered
+          );
+        })}
         {visible.length > 0 && (
-          <ButtonLink href={siteRoutes.search()} variant="secondary">
-            {fr.site.home.seeAll}
-          </ButtonLink>
+          <Actions sx={{ justifyContent: "center", marginTop: 6 }}>
+            <ButtonLink href={siteRoutes.search()} variant="secondary">
+              {fr.site.home.seeAll}
+            </ButtonLink>
+          </Actions>
         )}
       </Page>
     </>

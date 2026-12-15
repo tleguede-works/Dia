@@ -28,7 +28,8 @@ export type PropertyCardProps = {
   tag?: string;
   /** Référence, statut, échéance : une ligne d'information au-dessus du prix (back-office). */
   meta?: ReactNode;
-  layout?: "grid" | "list";
+  /** `feature` : un bien mis en avant seul, grande photo (variante `detail`) et texte à côté. */
+  layout?: "grid" | "list" | "feature";
   /** Destination de la fiche : la carte est un seul lien, atteignable au clavier. */
   href: string;
 };
@@ -52,6 +53,10 @@ const Root = styled(Link)(({ theme }) => ({
     flexDirection: "row",
     [theme.breakpoints.down("sm")]: { flexDirection: "column" },
   },
+  "&[data-layout='feature']": {
+    borderRadius: v("radius-xl"),
+    [theme.breakpoints.up("md")]: { flexDirection: "row", alignItems: "stretch" },
+  },
 }));
 
 const PhotoBox = styled("div")(({ theme }) => ({
@@ -64,6 +69,7 @@ const PhotoBox = styled("div")(({ theme }) => ({
     width: `min(${LIST_PHOTO_WIDTH_PX / 2}px, 40%)`,
     [theme.breakpoints.down("sm")]: { width: "100%" },
   },
+  "[data-layout='feature'] &": { [theme.breakpoints.up("md")]: { width: "58%" } },
 }));
 
 const Tag = styled("span")(({ theme }) => ({
@@ -84,6 +90,15 @@ const Body = styled("div")(({ theme }) => ({
   gap: theme.spacing(1),
   padding: theme.spacing(4),
   minWidth: 0,
+  "[data-layout='feature'] &": {
+    gap: theme.spacing(2),
+    padding: theme.spacing(6),
+    [theme.breakpoints.up("md")]: { justifyContent: "center", padding: theme.spacing(10) },
+    // Titre puis quartier, puis le prix : le bien se présente avant son prix.
+    "& h3": { ...theme.typography.displayMd, order: -2 },
+    "& .place": { ...theme.typography.body, order: -1, marginBottom: theme.spacing(3) },
+    "& ul": { marginTop: theme.spacing(4) },
+  },
 }));
 
 const Meta = styled("div")(({ theme }) => ({
@@ -158,7 +173,7 @@ export function PropertyCard({
           {price === null ? fr.property.priceMissing : formatPrice(price, per ?? "once")}
         </Price>
         <Title>{title}</Title>
-        <Place>{city ? `${district}, ${city}` : district}</Place>
+        <Place className="place">{city ? `${district}, ${city}` : district}</Place>
         {facts.length > 0 && (
           <Facts>
             {facts.map((fact) => (

@@ -10,6 +10,8 @@ export const settingsTexts = {
   identity: {
     title: "Identité et marque",
     subtitle: "Ces informations apparaissent sur votre site public.",
+    groupBrand: "Marque",
+    groupContact: "Coordonnées publiques",
     name: "Nom de l'agence",
     primaryColor: "Couleur principale",
     colorHint: "Code hexadécimal, par exemple #1F5C4D. Le contraste doit atteindre 4,5:1.",

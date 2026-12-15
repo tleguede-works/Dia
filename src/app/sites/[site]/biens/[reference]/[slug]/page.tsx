@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/dia/Button";
+import { Icon } from "@/components/dia/Icon";
 import { DescriptionList } from "@/components/dia/DescriptionList";
 import { FeatureList } from "@/components/dia/FeatureList";
 import { StatusPill } from "@/components/dia/StatusPill";
@@ -24,15 +25,20 @@ import {
   DetailIntro,
   DetailLayout,
   DetailMain,
+  Landmark,
   Page,
   PriceText,
-  Section,
   TrustText,
 } from "../../../_components/layout";
+import { Section } from "../../../_components/Section";
 import { PropertyContact } from "../../../_components/PropertyContact";
 import { PropertyGrid } from "../../../_components/PropertyGrid";
 import { PropertyPhotos } from "../../../_components/PropertyPhotos";
 import { TrackView } from "../../../_components/TrackView";
+
+// Trois biens similaires : une ligne pleine sur ordinateur, une liste courte sur mobile.
+const SIMILAR_SHOWN = 3;
+const LANDMARK_ICON_PX = 18;
 
 type PropertyPageProps = { params: Promise<{ site: string; reference: string; slug: string }> };
 
@@ -108,7 +114,7 @@ async function Similar({ agencyId, propertyId }: { agencyId: string; propertyId:
   if (similar.length === 0) return null;
   return (
     <Section id="similaires" title={fr.site.property.similar}>
-      <PropertyGrid items={similar} />
+      <PropertyGrid items={similar.slice(0, SIMILAR_SHOWN)} />
     </Section>
   );
 }
@@ -122,7 +128,7 @@ async function PropertyContent({ params }: PropertyPageProps) {
   const photos = property.photos.map((photo, i) => ({
     src: photo.variants.detail,
     alt: fr.site.property.altPhoto(
-      property.type?.name ?? "Bien",
+      property.type?.name ?? fr.site.property.genericType,
       property.neighborhood?.name ?? "",
       i + 1,
     ),
@@ -172,19 +178,25 @@ async function PropertyContent({ params }: PropertyPageProps) {
               whatsapp={agency.whatsapp_e164}
               message={fr.site.property.whatsappMessage(property.reference, property.title)}
               reference={property.reference}
+              emphasis="secondary"
             />
           </AsideBlock>
         </DetailAside>
         <DetailMain>
           <Section id="conditions" title={fr.site.property.conditions}>
-            <DescriptionList items={conditions(property)} />
+            <DescriptionList items={conditions(property)} variant="tiles" />
           </Section>
-          {property.description && (
+          {(property.description || property.landmark_text) && (
             <Section id="description" title={fr.site.property.description}>
-              <p>{property.description}</p>
+              {property.description && <p>{property.description}</p>}
+              {property.landmark_text && (
+                <Landmark>
+                  <Icon name="pin" size={LANDMARK_ICON_PX} />
+                  <span>{fr.site.property.landmark(property.landmark_text)}</span>
+                </Landmark>
+              )}
             </Section>
           )}
-          {property.landmark_text && <p>{fr.site.property.landmark(property.landmark_text)}</p>}
           {property.features.length > 0 && (
             <Section id="caracteristiques" title={fr.site.property.features}>
               <FeatureList

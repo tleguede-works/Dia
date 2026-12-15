@@ -2,7 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
-import { BackOfficeForm, FormFeedback } from "@/components/back-office/form-shell";
+import {
+  BackOfficeFieldset,
+  BackOfficeForm,
+  BackOfficeRow,
+  FormFeedback,
+} from "@/components/back-office/form-shell";
 import { Button } from "@/components/dia/Button";
 import { TextField } from "@/components/dia/TextField";
 import { fr } from "@/i18n/fr";
@@ -48,53 +53,63 @@ export function IdentityForm({ agencySlug, defaults, backHref }: IdentityFormPro
     <BackOfficeForm onSubmit={handleSubmit(save)} noValidate aria-label={text.title}>
       <FormFeedback notice={notice} failure={failure} backHref={backHref} />
       <p>{text.subtitle}</p>
-      <TextField
-        label={text.name}
-        maxLength={80}
-        error={errors.name?.message}
-        {...register("name")}
-      />
-      <TextField
-        label={text.primaryColor}
-        hint={text.colorHint}
-        maxLength={7}
-        error={errors.primaryColor?.message}
-        {...register("primaryColor")}
-      />
-      <TextField
-        label={text.phone}
-        type="tel"
-        inputMode="tel"
-        error={errors.phone?.message}
-        {...register("phone")}
-      />
-      <TextField
-        label={text.whatsapp}
-        type="tel"
-        inputMode="tel"
-        error={errors.whatsapp?.message}
-        {...register("whatsapp")}
-      />
-      <TextField
-        label={text.email}
-        type="email"
-        error={errors.email?.message}
-        {...register("email")}
-      />
-      <TextField
-        label={text.address}
-        maxLength={200}
-        error={errors.address?.message}
-        {...register("address")}
-      />
-      <TextField
-        label={text.openingHours}
-        multiline
-        rows={2}
-        maxLength={200}
-        error={errors.openingHours?.message}
-        {...register("openingHours")}
-      />
+      <BackOfficeFieldset>
+        <legend>{text.groupBrand}</legend>
+        <BackOfficeRow>
+          <TextField
+            label={text.name}
+            maxLength={80}
+            error={errors.name?.message}
+            {...register("name")}
+          />
+          <TextField
+            label={text.primaryColor}
+            hint={text.colorHint}
+            maxLength={7}
+            error={errors.primaryColor?.message}
+            {...register("primaryColor")}
+          />
+        </BackOfficeRow>
+      </BackOfficeFieldset>
+      <BackOfficeFieldset>
+        <legend>{text.groupContact}</legend>
+        <BackOfficeRow>
+          <TextField
+            label={text.phone}
+            type="tel"
+            inputMode="tel"
+            error={errors.phone?.message}
+            {...register("phone")}
+          />
+          <TextField
+            label={text.whatsapp}
+            type="tel"
+            inputMode="tel"
+            error={errors.whatsapp?.message}
+            {...register("whatsapp")}
+          />
+        </BackOfficeRow>
+        <TextField
+          label={text.email}
+          type="email"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <TextField
+          label={text.address}
+          maxLength={200}
+          error={errors.address?.message}
+          {...register("address")}
+        />
+        <TextField
+          label={text.openingHours}
+          multiline
+          rows={2}
+          maxLength={200}
+          error={errors.openingHours?.message}
+          {...register("openingHours")}
+        />
+      </BackOfficeFieldset>
       <Button type="submit" loading={pending}>
         {text.submit}
       </Button>

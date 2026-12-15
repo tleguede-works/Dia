@@ -36,7 +36,7 @@ async function PhotosContent({ params }: PhotosPageProps) {
               key={photo.id}
               src={photo.variants.detail}
               alt={fr.site.property.altPhoto(
-                property.type?.name ?? "Bien",
+                property.type?.name ?? fr.site.property.genericType,
                 property.neighborhood?.name ?? "",
                 i + 1,
               )}

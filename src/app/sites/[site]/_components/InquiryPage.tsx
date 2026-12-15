@@ -1,6 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import Image from "next/image";
 import { ContactActions } from "@/components/dia/ContactActions";
+import { Icon } from "@/components/dia/Icon";
 import { InquiryForm, VISIT_HORIZON_DAYS } from "@/modules/crm";
 import { fr } from "@/i18n/fr";
 import { formatPrice } from "@/lib/format/currency";
@@ -15,10 +17,14 @@ import {
   Page,
   PageIntro,
   PriceText,
+  Reassurance,
   SideCard,
   SplitLayout,
   TrustText,
 } from "./layout";
+
+const SUMMARY_PHOTO_WIDTH_PX = 480;
+const CHECK_ICON_PX = 18;
 
 export type InquiryPageProps = {
   kind: "information" | "visit_request";
@@ -53,10 +59,20 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
           <PageIntro>
             <h1>{visit ? fr.site.inquiry.visitTitle : fr.site.inquiry.questionTitle}</h1>
             <p>{fr.site.inquiry.about(property.title, property.reference)}</p>
-            <p>{fr.site.inquiry.responseTime(agency.response_delay_hours)}</p>
-            {visit && <p>{fr.site.inquiry.freeVisit}</p>}
-            <FormNote>{fr.site.inquiry.requiredHint}</FormNote>
+            <Reassurance>
+              <li>
+                <Icon name="check" size={CHECK_ICON_PX} />
+                {fr.site.inquiry.responseTime(agency.response_delay_hours)}
+              </li>
+              {visit && (
+                <li>
+                  <Icon name="check" size={CHECK_ICON_PX} />
+                  {fr.site.inquiry.freeVisit}
+                </li>
+              )}
+            </Reassurance>
           </PageIntro>
+          <FormNote>{fr.site.inquiry.requiredHint}</FormNote>
           <InquiryForm
             kind={kind}
             reference={property.reference}
@@ -67,22 +83,40 @@ export async function InquiryPage({ kind, params }: InquiryPageProps) {
           />
         </FormBlock>
         <SideCard aria-label={property.title}>
-          <h2>{property.title}</h2>
-          {details && <p className="meta">{details}</p>}
-          <p className="meta">{fr.site.property.reference(property.reference)}</p>
-          {property.price !== null && (
-            <PriceText>{formatPrice(property.price, property.period ?? "once")}</PriceText>
+          {property.cover && (
+            <div className="photo">
+              <Image
+                src={property.cover.variants.list}
+                alt={fr.site.property.altPhoto(
+                  property.type?.name ?? fr.site.property.genericType,
+                  property.neighborhood?.name ?? "",
+                  1,
+                )}
+                width={SUMMARY_PHOTO_WIDTH_PX}
+                height={(SUMMARY_PHOTO_WIDTH_PX * 10) / 16}
+                unoptimized
+              />
+            </div>
           )}
-          <AsideBlock>
-            <strong>{agency.name}</strong>
-            <ContactActions
-              phone={agency.phone_e164}
-              whatsapp={agency.whatsapp_e164}
-              message={fr.site.property.whatsappMessage(property.reference, property.title)}
-              size="sm"
-            />
-          </AsideBlock>
-          <TrustText>{fr.site.property.trust}</TrustText>
+          <div className="body">
+            <h2>{property.title}</h2>
+            {details && <p className="meta">{details}</p>}
+            <p className="meta">{fr.site.property.reference(property.reference)}</p>
+            {property.price !== null && (
+              <PriceText>{formatPrice(property.price, property.period ?? "once")}</PriceText>
+            )}
+            <AsideBlock>
+              <strong>{agency.name}</strong>
+              <ContactActions
+                phone={agency.phone_e164}
+                whatsapp={agency.whatsapp_e164}
+                message={fr.site.property.whatsappMessage(property.reference, property.title)}
+                size="sm"
+                emphasis="secondary"
+              />
+            </AsideBlock>
+            <TrustText>{fr.site.property.trust}</TrustText>
+          </div>
         </SideCard>
       </SplitLayout>
     </Page>

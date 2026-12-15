@@ -14,6 +14,8 @@ export type ContactActionsProps = {
   message?: string;
   /** Rappel au clic du bouton WhatsApp (compteur PUB-09) ; l'ouverture du lien n'attend pas. */
   onWhatsAppClick?: () => void;
+  /** `secondary` quand l'écran a déjà son action principale (une seule par écran). */
+  emphasis?: "primary" | "secondary";
 };
 
 const Root = styled("div")(({ theme }) => ({
@@ -29,13 +31,14 @@ export function ContactActions({
   size = "md",
   message,
   onWhatsAppClick,
+  emphasis = "primary",
 }: ContactActionsProps) {
   if (!phone && !whatsapp) return null;
   return (
     <Root>
       {whatsapp && (
         <ButtonLink
-          variant="primary"
+          variant={emphasis}
           size={size}
           icon="message"
           href={whatsappUrl(whatsapp, message)}

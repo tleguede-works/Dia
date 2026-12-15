@@ -11,7 +11,13 @@ const CARD_QUERY = "@media (max-width: 639.95px)";
 
 export const DataTableRoot = styled("table")(({ theme }) => ({
   width: "100%",
-  borderCollapse: "collapse",
+  // Tableau posé sur un panneau : filet, rayon et fond `surface-raised`, comme les autres blocs.
+  borderCollapse: "separate",
+  borderSpacing: 0,
+  overflow: "hidden",
+  borderRadius: v("radius-lg"),
+  border: `1px solid ${v("line")}`,
+  background: v("surface-raised"),
   ...theme.typography.body,
   "& caption, & .sr": VISUALLY_HIDDEN,
   "& th": {
@@ -19,6 +25,7 @@ export const DataTableRoot = styled("table")(({ theme }) => ({
     padding: `${theme.spacing(3)} ${theme.spacing(4)}`,
     textAlign: "left",
     color: v("ink-muted"),
+    background: v("surface-200"),
     borderBottom: `1px solid ${v("line")}`,
   },
   "& td": {
@@ -26,6 +33,7 @@ export const DataTableRoot = styled("table")(({ theme }) => ({
     borderBottom: `1px solid ${v("line")}`,
     verticalAlign: "middle",
   },
+  "& tbody tr:last-of-type td": { borderBottom: 0 },
   "& tbody tr:hover": { background: v("surface-200") },
   "& [data-align='right']": { textAlign: "right" },
   "& [data-num='true']": { fontVariantNumeric: "tabular-nums" },
@@ -55,6 +63,11 @@ export const DataTableRoot = styled("table")(({ theme }) => ({
 
 function cardStyles(theme: { spacing: (n: number) => string }) {
   return {
+    // En cartes, chaque ligne porte son propre panneau : le tableau redevient transparent.
+    border: 0,
+    borderRadius: 0,
+    background: "none",
+    overflow: "visible",
     "& thead": VISUALLY_HIDDEN,
     "& tbody, & tr, & td": { display: "block" },
     "& tr": {
@@ -62,7 +75,7 @@ function cardStyles(theme: { spacing: (n: number) => string }) {
       padding: theme.spacing(4),
       borderRadius: v("radius-lg"),
       background: v("surface-raised"),
-      boxShadow: v("shadow-1"),
+      border: `1px solid ${v("line")}`,
     },
     "& td": {
       display: "flex",

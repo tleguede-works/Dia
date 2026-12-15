@@ -19,8 +19,11 @@ const Root = styled("ul")(({ theme }) => ({
   margin: 0,
   padding: 0,
   listStyle: "none",
-  gridTemplateColumns: "repeat(var(--cols), 1fr)",
+  // Une colonne sous 520 px, comme DescriptionList : un libellé long ne se coupe pas en trois lignes.
+  gridTemplateColumns: "minmax(0, 1fr)",
+  "@media (min-width: 520px)": { gridTemplateColumns: "repeat(var(--cols), minmax(0, 1fr))" },
   "& li": { display: "flex", alignItems: "center", gap: theme.spacing(3) },
+  "& li svg": { flexShrink: 0 },
   // Un équipement absent reste visible, barré et annoncé « non disponible ».
   "& li[data-off='true']": { color: v("ink-subtle"), textDecoration: "line-through" },
   "& .sr": VISUALLY_HIDDEN,

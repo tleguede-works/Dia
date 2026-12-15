@@ -7,8 +7,10 @@ import { CardGrid, SpotlightGrid } from "./layout";
 
 export type PropertyGridProps = {
   items: readonly PropertyCardData[];
-  /** Un bien seul mis en avant : carte horizontale plus lisible qu'une colonne vide. */
+  /** Un bien seul mis en avant : grande carte pleine largeur plutôt qu'une colonne vide. */
   spotlight?: boolean;
+  /** Rubrique d'un seul bien placée dans une ligne de rubriques : la carte occupe toute sa colonne. */
+  single?: boolean;
 };
 
 /** Étiquette d'une carte : l'état prime sur la mise en avant ; la couleur n'est jamais seule (mot). */
@@ -18,18 +20,19 @@ export function cardTag(item: PropertyCardData): string | undefined {
   return item.is_featured ? fr.site.property.featuredTag : undefined;
 }
 
-export function PropertyGrid({ items, spotlight = false }: PropertyGridProps) {
-  const Grid = spotlight && items.length === 1 ? SpotlightGrid : CardGrid;
+export function PropertyGrid({ items, spotlight = false, single = false }: PropertyGridProps) {
+  const feature = spotlight && items.length === 1;
+  const Grid = feature || single ? SpotlightGrid : CardGrid;
   return (
     <Grid>
       {items.map((item) => (
         <PropertyCard
           key={item.id}
-          layout={spotlight && items.length === 1 ? "list" : "grid"}
+          layout={feature ? "feature" : "grid"}
           href={siteRoutes.property(item.reference, item.slug)}
-          photo={item.cover?.variants.list}
+          photo={feature ? item.cover?.variants.detail : item.cover?.variants.list}
           photoAlt={fr.site.property.altPhoto(
-            item.type?.name ?? "Bien",
+            item.type?.name ?? fr.site.property.genericType,
             item.neighborhood?.name ?? "",
             1,
           )}

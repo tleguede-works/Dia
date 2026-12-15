@@ -16,6 +16,8 @@ function globalCss(): string {
     buildFontFaceCss(),
     `html{-webkit-text-size-adjust:100%;}`,
     `body{background:${v("surface-100")};color:${v("ink")};}`,
+    // Un lien sans style propre prend la couleur de marque, jamais le bleu du navigateur.
+    `a{color:${v("brand")};text-underline-offset:0.2em;}`,
     `:focus-visible{outline:${FOCUS_RING_WIDTH_PX}px solid ${v("focus")};outline-offset:${FOCUS_RING_OFFSET_PX}px;}`,
     `@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;` +
       `animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}`,

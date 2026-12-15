@@ -29,6 +29,24 @@ export const BackOfficeRow = styled("div")(({ theme }) => ({
   "@media (min-width: 720px)": { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
 }));
 
+/** Groupe de champs titré : un formulaire long se lit par blocs (marque, coordonnées…). */
+export const BackOfficeFieldset = styled("fieldset")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(4),
+  minWidth: 0,
+  margin: 0,
+  padding: 0,
+  border: 0,
+  "& + &": { paddingTop: theme.spacing(6), borderTop: `1px solid ${v("line")}` },
+  "& legend": {
+    ...theme.typography.titleSm,
+    padding: 0,
+    marginBottom: theme.spacing(4),
+    float: "left",
+    width: "100%",
+  },
+}));
+
 export type FormDuplicate = { href: string; title: string; label: string };
 
 export type FormFeedbackProps = {

@@ -28,7 +28,10 @@ const Crumbs = styled("nav")(({ theme }) => ({
     margin: 0,
     padding: 0,
     listStyle: "none",
+    alignItems: "center",
   },
+  // Chaque élément a la hauteur de la cible tactile : lien, séparateur et page courante s'alignent.
+  "& li": { display: "inline-flex", alignItems: "center", minHeight: 44 },
   "& li + li::before": { content: '"/"', marginRight: theme.spacing(2) },
   "& a": { display: "inline-flex", alignItems: "center", minHeight: 44, color: v("brand") },
 }));
