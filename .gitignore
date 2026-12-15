@@ -12,3 +12,6 @@ coverage/
 .claude/
 # Copies des polices de design/fonts (scripts/copy-fonts.mjs)
 /public/fonts/
+
+# Vidéo de présentation générée localement
+/video-presentation-dia.mp4

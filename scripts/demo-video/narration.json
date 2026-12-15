@@ -1,0 +1,57 @@
+[
+  {
+    "id": "01-intro",
+    "voice": "intro",
+    "text": "DIA, la plateforme pensée pour les agences immobilières au Togo."
+  },
+  {
+    "id": "02-site",
+    "voice": "site",
+    "text": "Découvrez d'abord le site public de l'agence. Pensé d'abord pour le téléphone, il présente clairement les biens à la une et lance la recherche en un geste."
+  },
+  {
+    "id": "03-recherche",
+    "voice": "recherche",
+    "text": "La recherche se fait par transaction, type de bien, quartier et budget. Chaque filtre reste dans l'adresse de la page : le visiteur peut partager son résultat ou revenir en arrière sans rien perdre."
+  },
+  {
+    "id": "04-fiche",
+    "voice": "fiche",
+    "text": "Sur la fiche d'un bien, tout ce qui rassure est visible sans clic : le prix, les conditions d'entrée, les frais de visite, le message de confiance et les contacts WhatsApp et téléphone."
+  },
+  {
+    "id": "05-visite",
+    "voice": "visite",
+    "text": "La demande de visite se fait sans créer de compte : un nom, un numéro WhatsApp, le jour souhaité. L'agence est prévenue et retrouve aussitôt la demande dans son espace de gestion."
+  },
+  {
+    "id": "06-connexion",
+    "voice": "connexion",
+    "text": "Côté agence, chaque membre se connecte à son espace. Le tableau de bord met en avant l'essentiel : nouvelles demandes, visites à venir, biens à reconfirmer. Chaque rôle ne voit que ce qui le concerne."
+  },
+  {
+    "id": "07-biens",
+    "voice": "biens",
+    "text": "La gestion des biens réunit la création guidée en cinq étapes, les photos, les conditions et la localisation. Le gestionnaire publie, met en avant, archive ou reconfirme un bien en quelques clics."
+  },
+  {
+    "id": "08-demandes",
+    "voice": "demandes",
+    "text": "Les demandes arrivent dans une file unique : on qualifie, on refuse avec un motif, on convertit en visite. Les visites sont planifiées avec un agent, puis marquées effectuées ou client absent."
+  },
+  {
+    "id": "09-contacts",
+    "voice": "contacts",
+    "text": "Chaque contact garde son historique, son étape et son consentement. L'anonymisation reste possible en un geste, avec une confirmation explicite."
+  },
+  {
+    "id": "10-catalogue",
+    "voice": "catalogue",
+    "text": "Le catalogue reprend les types de biens, les caractéristiques et les quartiers. L'équipe s'invite avec un rôle précis, et les réglages permettent d'ajuster la marque, le mode de visite et les textes légaux."
+  },
+  {
+    "id": "11-outro",
+    "voice": "outro",
+    "text": "DIA, une seule plateforme pour le site public et le back-office de votre agence. Présentez vos biens et répondez plus vite à vos clients."
+  }
+]
