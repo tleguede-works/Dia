@@ -24,7 +24,7 @@ const Root = styled("dl")(({ theme }) => ({
   gridTemplateColumns: "1fr",
   "@media (min-width: 520px)": { gridTemplateColumns: "repeat(var(--cols), 1fr)" },
   "& dt": { ...theme.typography.caption, color: v("ink-muted") },
-  "& dd": { ...theme.typography.body, margin: 0, color: v("ink") },
+  "& dd": { ...theme.typography.body, margin: 0, color: v("ink"), overflowWrap: "anywhere" },
   "&[data-variant='tiles']": {
     gap: theme.spacing(3),
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",

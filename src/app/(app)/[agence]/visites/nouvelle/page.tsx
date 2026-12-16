@@ -13,6 +13,7 @@ import {
 import { platformData } from "@/modules/platform";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../_components/layout";
+import { FormLayout, formContext } from "../../_components/form-layout";
 import { screen } from "../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.visits.schedule.titleCreate };
@@ -42,6 +43,7 @@ export default screen(async function NewVisitPage({ params, searchParams }: Prop
     platformData.getSettings(ctx),
   ]);
   const base = `/${ctx.agency.slug}`;
+  const context = inquiry ? await formContext(ctx, base, inquiry) : undefined;
   const today = todayIn(settings.timezone);
   const defaults: VisitFormDefaults = {
     date: inquiry?.preferredDate ?? addDays(today, 1),
@@ -68,16 +70,18 @@ export default screen(async function NewVisitPage({ params, searchParams }: Prop
             : [{ label: fr.bo.visits.title, href: `${base}/visites` }, { label: text.titleCreate }]
         }
       />
-      <VisitForm
-        agencySlug={ctx.agency.slug}
-        mode="create"
-        inquiryId={inquiry?.id}
-        defaults={defaults}
-        agents={agents.map((agent) => ({ value: agent.id, label: agent.name }))}
-        today={today}
-        backHref={inquiry ? `${base}/demandes/${inquiry.id}` : `${base}/visites`}
-        teamHref={`${base}/equipe`}
-      />
+      <FormLayout context={context}>
+        <VisitForm
+          agencySlug={ctx.agency.slug}
+          mode="create"
+          inquiryId={inquiry?.id}
+          defaults={defaults}
+          agents={agents.map((agent) => ({ value: agent.id, label: agent.name }))}
+          today={today}
+          backHref={inquiry ? `${base}/demandes/${inquiry.id}` : `${base}/visites`}
+          teamHref={`${base}/equipe`}
+        />
+      </FormLayout>
     </Stack>
   );
 });

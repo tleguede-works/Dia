@@ -11,6 +11,7 @@ import { ListFilters, type FilterItem } from "../_components/list-filters";
 import { Controls, Stack } from "../_components/layout";
 import { visitColumns } from "../_components/table-columns";
 import { screen } from "../_components/screen";
+import { withThumbs, type WithThumb } from "../_components/with-thumbs";
 
 export const metadata: Metadata = { title: fr.bo.visits.title };
 
@@ -26,7 +27,7 @@ export default screen(async function VisitsPage({ params, searchParams }: Props)
   const { ctx } = await requireContext(agence);
   const base = `/${ctx.agency.slug}`;
   const when = query.quand === "passe" ? "past" : "upcoming";
-  const items = await crmData.listVisits(ctx, { when });
+  const items = await withThumbs(ctx, await crmData.listVisits(ctx, { when }));
   const text = fr.bo.visits;
   const filters: FilterItem[] = [
     {
@@ -75,7 +76,7 @@ export default screen(async function VisitsPage({ params, searchParams }: Props)
           }
         />
       ) : (
-        <DataTable<VisitItem>
+        <DataTable<WithThumb<VisitItem>>
           caption={text.title}
           rows={items}
           rowHref={(row) => `${base}/visites/${row.id}`}

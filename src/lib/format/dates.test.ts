@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_TIMEZONE, formatDate, formatDateLong, formatTime, todayIn } from "./dates";
+import {
+  DEFAULT_TIMEZONE,
+  formatDate,
+  formatDateLong,
+  formatDayMonth,
+  formatTime,
+  todayIn,
+} from "./dates";
 
 describe("formats de date et d'heure", () => {
   it("formate « 05/12/2026 »", () => {
@@ -24,6 +31,19 @@ describe("formats de date et d'heure", () => {
     expect(formatTime("2026-12-05T13:30:00Z", "Europe/Paris")).toBe("14 h 30");
     expect(formatDate("2026-12-05T23:30:00Z", "Europe/Paris")).toBe("06/12/2026");
     expect(formatDate("2026-12-05T23:30:00Z")).toBe("05/12/2026");
+  });
+});
+
+describe("formatDayMonth", () => {
+  it("donne le jour et le mois abrégé d'une case d'agenda", () => {
+    expect(formatDayMonth("2026-12-17T10:00:00Z")).toEqual({ day: "17", month: "déc." });
+  });
+
+  it("suit le fuseau de l'agence au passage de minuit", () => {
+    expect(formatDayMonth("2026-12-31T23:30:00Z", "Europe/Paris")).toEqual({
+      day: "1",
+      month: "janv.",
+    });
   });
 });
 

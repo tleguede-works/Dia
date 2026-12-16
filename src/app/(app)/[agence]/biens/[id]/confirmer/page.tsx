@@ -8,6 +8,7 @@ import { PROPERTY_STATUS } from "@/lib/property-status";
 import { catalogData, ConfirmPropertyForm } from "@/modules/catalog";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, propertyContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.properties.confirm.title };
@@ -29,6 +30,7 @@ export default screen(async function ConfirmPropertyPage({ params }: Props) {
   }
 
   const base = `/${ctx.agency.slug}`;
+  const context = await propertyContext(ctx, base, detail);
   return (
     <Stack>
       <PageHeader
@@ -40,11 +42,13 @@ export default screen(async function ConfirmPropertyPage({ params }: Props) {
           { label: fr.bo.properties.detail.confirm },
         ]}
       />
-      <ConfirmPropertyForm
-        agencySlug={ctx.agency.slug}
-        propertyId={detail.id}
-        staleDays={daysSince(detail.confirmedAt)}
-      />
+      <FormLayout context={context}>
+        <ConfirmPropertyForm
+          agencySlug={ctx.agency.slug}
+          propertyId={detail.id}
+          staleDays={daysSince(detail.confirmedAt)}
+        />
+      </FormLayout>
     </Stack>
   );
 });

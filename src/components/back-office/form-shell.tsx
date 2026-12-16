@@ -12,13 +12,20 @@ export const BackOfficeForm = styled("form")(({ theme }) => ({
   display: "grid",
   gap: theme.spacing(5),
   width: "100%",
-  maxWidth: "44rem",
-  padding: theme.spacing(6),
-  borderRadius: v("radius-xl"),
+  maxWidth: "46rem",
+  padding: theme.spacing(5),
+  borderRadius: v("radius-lg"),
+  border: `1px solid ${v("line")}`,
   background: v("surface-raised"),
   boxShadow: v("shadow-1"),
   color: v("ink"),
-  [theme.breakpoints.down("sm")]: { padding: theme.spacing(4) },
+  [theme.breakpoints.up("sm")]: { padding: theme.spacing(8) },
+  // Le bouton d'envoi ferme le panneau : aligné à droite dès 600 px, pleine largeur sur
+  // téléphone (sous le pouce).
+  "& > button[type='submit']:last-child": {
+    marginTop: theme.spacing(2),
+    [theme.breakpoints.up("sm")]: { justifySelf: "end", minWidth: "14rem" },
+  },
 }));
 
 /** Deux champs côte à côte dès 720 px (jour et heure). */

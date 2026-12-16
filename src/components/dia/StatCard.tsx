@@ -18,11 +18,17 @@ export type StatCardProps = {
   loading?: boolean;
 };
 
+// Icône (et flèche du lien) en tête, puis libellé et chiffre : le libellé a toute la largeur de
+// la carte, il tient dans une demi-largeur de 360 px sans se couper au milieu d'un mot.
 const cardStyles = (theme: Theme): CSSObject => ({
-  display: "flex",
-  alignItems: "flex-start",
-  gap: theme.spacing(4),
-  padding: theme.spacing(5),
+  display: "grid",
+  alignContent: "start",
+  gap: theme.spacing(3),
+  minWidth: 0,
+  padding: theme.spacing(4),
+  [theme.breakpoints.up("sm")]: { padding: theme.spacing(5) },
+  "& .head": { display: "flex", alignItems: "center", justifyContent: "space-between" },
+  "& .body": { display: "grid", gap: theme.spacing(1), minWidth: 0 },
   borderRadius: v("radius-lg"),
   background: v("surface-raised"),
   color: v("ink"),
@@ -32,8 +38,8 @@ const cardStyles = (theme: Theme): CSSObject => ({
     display: "grid",
     placeItems: "center",
     flex: "none",
-    width: 40,
-    height: 40,
+    width: 36,
+    height: 36,
     borderRadius: "50%",
     background: v("surface-200"),
     color: v("ink-muted"),
@@ -47,10 +53,18 @@ const cardStyles = (theme: Theme): CSSObject => ({
 const Root = styled("div")(({ theme }) => cardStyles(theme));
 const LinkRoot = styled("a")(({ theme }) => ({
   ...cardStyles(theme),
+  transition: `box-shadow ${v("duration-fast")} ${v("ease-out")}`,
   "&:hover": { boxShadow: v("shadow-2") },
+  "&:hover .go": { color: v("brand") },
+  "& .go": { color: v("ink-subtle") },
 }));
 
-const Label = styled("span")(({ theme }) => ({ ...theme.typography.label, color: v("ink-muted") }));
+const Label = styled("span")(({ theme }) => ({
+  ...theme.typography.label,
+  minWidth: 0,
+  color: v("ink-muted"),
+  hyphens: "auto",
+}));
 const Value = styled("span")(({ theme }) => ({ ...theme.typography.displayMd, display: "block" }));
 const Hint = styled("span")(({ theme }) => ({ ...theme.typography.bodySm, color: v("ink-muted") }));
 
@@ -66,12 +80,17 @@ export function StatCard({
 }: StatCardProps) {
   const content = (
     <>
-      {icon && (
-        <span className="icon">
-          <Icon name={icon} size={20} />
-        </span>
+      {(icon || href) && (
+        <div className="head">
+          {icon && (
+            <span className="icon">
+              <Icon name={icon} size={18} />
+            </span>
+          )}
+          {href && <Icon name="arrow-right" size={16} className="go" />}
+        </div>
       )}
-      <div>
+      <div className="body">
         <Label>{label}</Label>
         {loading ? <Skeleton w={64} h={32} /> : <Value>{value}</Value>}
         {hint && !loading && <Hint>{hint}</Hint>}

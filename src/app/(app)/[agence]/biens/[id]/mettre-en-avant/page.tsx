@@ -9,6 +9,7 @@ import { catalogData, FeaturePropertyForm } from "@/modules/catalog";
 import { platformData } from "@/modules/platform";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, propertyContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.properties.feature.title };
@@ -30,6 +31,7 @@ export default screen(async function FeaturePropertyPage({ params }: Props) {
   ]);
   if (!detail) notFound();
   const base = `/${ctx.agency.slug}`;
+  const context = await propertyContext(ctx, base, detail);
   const today = todayIn(settings.timezone);
   const limitReached = !detail.isFeatured && counts.featured >= settings.maxFeatured;
 
@@ -52,12 +54,14 @@ export default screen(async function FeaturePropertyPage({ params }: Props) {
       {limitReached && (
         <Banner tone="attention">{fr.bo.properties.feature.limit(settings.maxFeatured)}</Banner>
       )}
-      <FeaturePropertyForm
-        agencySlug={ctx.agency.slug}
-        propertyId={detail.id}
-        today={today}
-        defaultUntil={detail.featuredUntil ?? addDays(today, DEFAULT_FEATURE_DAYS)}
-      />
+      <FormLayout context={context}>
+        <FeaturePropertyForm
+          agencySlug={ctx.agency.slug}
+          propertyId={detail.id}
+          today={today}
+          defaultUntil={detail.featuredUntil ?? addDays(today, DEFAULT_FEATURE_DAYS)}
+        />
+      </FormLayout>
     </Stack>
   );
 });

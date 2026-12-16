@@ -119,6 +119,15 @@ export const mockCatalog: CatalogData = {
       .map((p) => view(ctx, p));
   },
 
+  async getPropertyPhotos(ctx, ids) {
+    const wanted = new Set(ids);
+    return Object.fromEntries(
+      mine(ctx)
+        .filter((p) => wanted.has(p.id))
+        .map((p) => [p.id, view(ctx, p).photo]),
+    );
+  },
+
   async getCounts(ctx) {
     const list = mine(ctx);
     const byStatus: Partial<Record<Tables<"property">["status"], number>> = {};

@@ -6,6 +6,7 @@ import { can } from "@/lib/permissions";
 import { crmData, INQUIRY_TERMINAL_STATUSES, InquiryProcessForm } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, formContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.inquiries.process.title };
@@ -23,6 +24,7 @@ export default screen(async function ProcessInquiryPage({ params }: Props) {
   const base = `/${ctx.agency.slug}`;
   if (INQUIRY_TERMINAL_STATUSES.has(inquiry.status)) redirect(`${base}/demandes/${inquiry.id}`);
 
+  const context = await formContext(ctx, base, inquiry);
   return (
     <Stack>
       <PageHeader
@@ -34,11 +36,13 @@ export default screen(async function ProcessInquiryPage({ params }: Props) {
           { label: fr.bo.inquiries.process.title },
         ]}
       />
-      <InquiryProcessForm
-        agencySlug={ctx.agency.slug}
-        inquiryId={inquiry.id}
-        backHref={`${base}/demandes/${inquiry.id}`}
-      />
+      <FormLayout context={context}>
+        <InquiryProcessForm
+          agencySlug={ctx.agency.slug}
+          inquiryId={inquiry.id}
+          backHref={`${base}/demandes/${inquiry.id}`}
+        />
+      </FormLayout>
     </Stack>
   );
 });

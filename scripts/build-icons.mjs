@@ -2,6 +2,7 @@
 // `--check` échoue si le fichier généré diffère : un SVG modifié sans régénération est détecté.
 import { format, resolveConfig } from "prettier";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const SRC = new URL("../design/icons/", import.meta.url);
 const OUT = new URL("../src/components/dia/icon-paths.ts", import.meta.url);
@@ -30,11 +31,16 @@ ${lines.join("\n")}
 export type IconName = keyof typeof ICON_PATHS;
 `;
 
-// La sortie passe par Prettier : elle est identique à celle de `npm run format`.
-const content = await format(raw, { ...(await resolveConfig(OUT.pathname)), parser: "typescript" });
+// La sortie passe par Prettier : elle est identique à celle de `npm run format`. `fileURLToPath`
+// et non `URL.pathname` : sous Windows, « /C:/… » ne trouve pas .prettierrc.json.
+const content = await format(raw, {
+  ...(await resolveConfig(fileURLToPath(OUT))),
+  parser: "typescript",
+});
 
 if (process.argv.includes("--check")) {
-  const current = readFileSync(OUT, "utf8");
+  // Une extraction Git sous Windows peut convertir les fins de ligne en CRLF : seul le contenu compte.
+  const current = readFileSync(OUT, "utf8").replace(/\r\n/g, "\n");
   if (current !== content) {
     console.error("icon-paths.ts est périmé : lancez `node scripts/build-icons.mjs`.");
     process.exit(1);

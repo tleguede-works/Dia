@@ -8,6 +8,7 @@ import { crmData, VisitForm, VISIT_ACTIVE_STATUSES, type VisitFormDefaults } fro
 import { platformData } from "@/modules/platform";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, formContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.visits.schedule.titleEdit };
@@ -40,6 +41,7 @@ export default screen(async function EditVisitPage({ params }: Props) {
   };
   const text = fr.bo.visits.schedule;
 
+  const context = await formContext(ctx, base, visit);
   return (
     <Stack>
       <PageHeader
@@ -51,16 +53,18 @@ export default screen(async function EditVisitPage({ params }: Props) {
           { label: text.titleEdit },
         ]}
       />
-      <VisitForm
-        agencySlug={ctx.agency.slug}
-        mode="edit"
-        visitId={visit.id}
-        defaults={defaults}
-        agents={agents.map((agent) => ({ value: agent.id, label: agent.name }))}
-        today={todayIn(zone)}
-        backHref={`${base}/visites/${visit.id}`}
-        teamHref={`${base}/equipe`}
-      />
+      <FormLayout context={context}>
+        <VisitForm
+          agencySlug={ctx.agency.slug}
+          mode="edit"
+          visitId={visit.id}
+          defaults={defaults}
+          agents={agents.map((agent) => ({ value: agent.id, label: agent.name }))}
+          today={todayIn(zone)}
+          backHref={`${base}/visites/${visit.id}`}
+          teamHref={`${base}/equipe`}
+        />
+      </FormLayout>
     </Stack>
   );
 });

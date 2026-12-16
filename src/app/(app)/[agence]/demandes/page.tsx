@@ -10,6 +10,7 @@ import { ListFilters, type FilterItem } from "../_components/list-filters";
 import { Controls, Stack } from "../_components/layout";
 import { inquiryColumns } from "../_components/table-columns";
 import { screen } from "../_components/screen";
+import { withThumbs, type WithThumb } from "../_components/with-thumbs";
 
 export const metadata: Metadata = { title: fr.bo.inquiries.title };
 
@@ -27,7 +28,7 @@ export default screen(async function InquiriesPage({ params, searchParams }: Pro
   const { ctx } = await requireContext(agence);
   const base = `/${ctx.agency.slug}`;
   const status = STATUS_TABS.find((value) => value === query.statut);
-  const items = await crmData.listInquiries(ctx, { status });
+  const items = await withThumbs(ctx, await crmData.listInquiries(ctx, { status }));
   const text = fr.bo.inquiries;
   const label = (value: string) =>
     (fr.labels.inquiry as Record<string, { label: string }>)[value]?.label ?? value;
@@ -62,7 +63,7 @@ export default screen(async function InquiriesPage({ params, searchParams }: Pro
           }
         />
       ) : (
-        <DataTable<InquiryItem>
+        <DataTable<WithThumb<InquiryItem>>
           caption={text.title}
           rows={items}
           rowHref={(row) => `${base}/demandes/${row.id}`}

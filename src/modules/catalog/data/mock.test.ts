@@ -131,6 +131,19 @@ describe("getCounts", () => {
   });
 });
 
+describe("getPropertyPhotos", () => {
+  it("renvoie la vignette des biens demandés de l'agence", async () => {
+    const photos = await mockCatalog.getPropertyPhotos(ctx(), [idOf(2)]);
+    expect(photos[idOf(2)]).toBe("/demo/appartement-1-list.webp");
+  });
+
+  it("ignore les biens d'une autre agence", async () => {
+    const other = ctx("manager", { agency: { ...ctx().agency, id: AGENCY_FONCIER } });
+    const photos = await mockCatalog.getPropertyPhotos(other, [idOf(2)]);
+    expect(photos).toEqual({});
+  });
+});
+
 describe("catalogue", () => {
   it("liste les types actifs de l'agence avec leur nombre de biens", async () => {
     const types = await mockCatalog.listTypes(ctx());

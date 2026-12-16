@@ -11,6 +11,8 @@ export type DataTableColumn<Row> = {
   /** Montant, date ou nombre : chiffres tabulaires. */
   num?: boolean;
   render?: (row: Row) => ReactNode;
+  /** Cellule à vignette ou initiales (MediaCell) : en carte, elle s'affiche sans libellé. */
+  media?: boolean;
 };
 
 export type DataTableRow = { id: string | number; photo?: string; photoAlt?: string };
@@ -85,6 +87,7 @@ export function DataTable<Row extends DataTableRow>({
                   data-label={column.label}
                   data-align={column.align ?? "left"}
                   data-num={column.num ?? false}
+                  data-media={column.media || undefined}
                 >
                   {index === 0 && rowHref ? (
                     <a className="cell-link" href={rowHref(row)}>

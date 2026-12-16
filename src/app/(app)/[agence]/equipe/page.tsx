@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/dia/Button";
 import { DataTable } from "@/components/dia/DataTable";
+import { MediaCell } from "@/components/dia/MediaCell";
 import { EmptyState } from "@/components/dia/EmptyState";
 import { PageHeader } from "@/components/dia/PageHeader";
 import { StatusPill } from "@/components/dia/StatusPill";
@@ -53,8 +54,14 @@ export default screen(async function TeamPage({ params }: Props) {
           rows={members}
           rowHref={(row) => `${base}/equipe/${row.id}`}
           columns={[
-            { key: "name", label: text.columns.name },
-            { key: "email", label: text.columns.email },
+            {
+              key: "name",
+              label: text.columns.name,
+              media: true,
+              render: (row) => (
+                <MediaCell person={row.name} title={row.name} subtitle={row.email} />
+              ),
+            },
             {
               key: "role",
               label: text.columns.role,

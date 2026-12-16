@@ -34,6 +34,15 @@ export function formatTime(input: DateInput, zone: string = DEFAULT_TIMEZONE): s
   return inZone(input, zone).format(TIME_FORMAT);
 }
 
+/** Jour et mois abrégé d'une case d'agenda : « 17 » et « déc. ». */
+export function formatDayMonth(
+  input: DateInput,
+  zone: string = DEFAULT_TIMEZONE,
+): { day: string; month: string } {
+  const date = inZone(input, zone);
+  return { day: date.format("D"), month: date.format("MMM") };
+}
+
 /** Date calendaire « aujourd'hui » dans un fuseau, au format `YYYY-MM-DD` (champ jour de P-10, H.6). */
 export function todayIn(zone: string = DEFAULT_TIMEZONE, now: DateInput = Date.now()): string {
   return dayjs(now).tz(zone).format("YYYY-MM-DD");

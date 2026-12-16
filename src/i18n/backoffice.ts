@@ -5,6 +5,7 @@ import { teamTexts } from "./backoffice-team";
 import { contactTexts } from "./backoffice-contacts";
 import { inquiryTexts } from "./backoffice-inquiries";
 import { visitTexts } from "./backoffice-visits";
+import { panelTexts } from "./backoffice-panels";
 
 export const boTexts = {
   roles: { manager: "Gestionnaire", secretary: "Secrétariat", agent: "Agent" },
@@ -68,6 +69,8 @@ export const boTexts = {
   home: {
     title: "Tableau de bord",
     greeting: (name: string) => `Bonjour ${name}`,
+    today: (date: string) => `Aujourd'hui, ${date}`,
+    toConfirmTitle: "Disponibilité à reconfirmer",
     toProcess: "Demandes à traiter",
     upcomingVisits: "Prochaines visites",
     cards: {
@@ -248,6 +251,7 @@ export const boTexts = {
   },
   inquiries: inquiryTexts,
   visits: visitTexts,
+  panels: panelTexts,
 
   catalog: catalogTexts,
   contacts: contactTexts,

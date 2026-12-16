@@ -29,11 +29,11 @@ export type PropertyActionsProps = {
 const text = fr.bo.properties;
 const ARCHIVE_REASONS = ["rented", "sold", "unavailable", "other"] as const;
 
+// Colonne de boutons pleine largeur dans le panneau latéral : l'action principale d'abord.
 const Row = styled("div")(({ theme }) => ({
-  display: "flex",
-  flexWrap: "wrap",
+  display: "grid",
   gap: theme.spacing(3),
-  alignItems: "center",
+  "& > *": { width: "100%" },
 }));
 const Missing = styled("ul")(({ theme }) => ({
   ...theme.typography.bodySm,
@@ -104,6 +104,11 @@ export function PropertyActions({
         </Banner>
       )}
       <Row>
+        {canPublish && (isDraft || isArchived) && (
+          <Button icon="upload" loading={pending} disabled={missing.length > 0} onClick={publish}>
+            {text.detail.publish}
+          </Button>
+        )}
         {canEdit && (
           <ButtonLink href={editHref} variant="secondary" icon="edit">
             {text.detail.edit}
@@ -118,11 +123,6 @@ export function PropertyActions({
           <ButtonLink href={confirmHref} variant="secondary" icon="check">
             {text.detail.confirm}
           </ButtonLink>
-        )}
-        {canPublish && (isDraft || isArchived) && (
-          <Button icon="upload" loading={pending} disabled={missing.length > 0} onClick={publish}>
-            {text.detail.publish}
-          </Button>
         )}
         {canArchive && !isArchived && (
           <Button variant="danger" icon="trash" onClick={() => setArchiveOpen(true)}>

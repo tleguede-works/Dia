@@ -7,6 +7,7 @@ export const supabaseCatalog: CatalogData = {
   getProperty: () => notWired("catalog.getProperty"),
   listPropertiesToConfirm: () => notWired("catalog.listPropertiesToConfirm"),
   getCounts: () => notWired("catalog.getCounts"),
+  getPropertyPhotos: () => notWired("catalog.getPropertyPhotos"),
   listTypes: () => notWired("catalog.listTypes"),
   listFeatures: () => notWired("catalog.listFeatures"),
   listNeighborhoods: () => notWired("catalog.listNeighborhoods"),

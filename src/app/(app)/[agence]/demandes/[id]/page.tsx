@@ -4,14 +4,18 @@ import { ButtonLink } from "@/components/dia/Button";
 import { ContactActions } from "@/components/dia/ContactActions";
 import { DescriptionList } from "@/components/dia/DescriptionList";
 import { DetailHeader } from "@/components/dia/DetailHeader";
+import { MediaCell } from "@/components/dia/MediaCell";
+import { Panel } from "@/components/dia/Panel";
+import { RowList } from "@/components/dia/RowList";
 import { fr } from "@/i18n/fr";
 import { formatDate } from "@/lib/format/dates";
 import { formatPhone } from "@/lib/format/phone";
 import { can } from "@/lib/permissions";
 import { crmData, INQUIRY_CONVERTIBLE_STATUSES, INQUIRY_TERMINAL_STATUSES } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
-import { Block, Row, Stack } from "../../_components/layout";
+import { DetailGrid, DetailMain, DetailSide, Quote, Row, Stack } from "../../_components/layout";
 import { screen } from "../../_components/screen";
+import { withThumbs } from "../../_components/with-thumbs";
 
 export const metadata: Metadata = { title: fr.bo.inquiries.title };
 
@@ -25,6 +29,7 @@ export default screen(async function InquiryPage({ params }: Props) {
   if (!inquiry) notFound();
 
   const base = `/${ctx.agency.slug}`;
+  const [thumb] = (await withThumbs(ctx, [inquiry])).map((row) => row.thumb);
   const text = fr.bo.inquiries.detail;
   const status = fr.labels.inquiry[inquiry.status];
   const canProcess =
@@ -60,67 +65,80 @@ export default screen(async function InquiryPage({ params }: Props) {
           </Row>
         }
       />
-      <Block aria-labelledby="contact">
-        <h2 id="contact">{text.contact}</h2>
-        <DescriptionList
-          items={[
-            { label: text.contact, value: inquiry.contactName },
-            {
-              label: fr.bo.profile.phone,
-              value: inquiry.contactPhone
-                ? formatPhone(inquiry.contactPhone)
-                : fr.bo.common.emptyValue,
-            },
-          ]}
-        />
-        <ContactActions
-          phone={inquiry.contactPhone ?? undefined}
-          whatsapp={inquiry.contactPhone ?? undefined}
-          message={text.replyMessage(inquiry.propertyTitle)}
-        />
-      </Block>
-      <Block aria-labelledby="bien">
-        <h2 id="bien">{text.property}</h2>
-        <p>
-          {inquiry.propertyReference} · {inquiry.propertyTitle}
-        </p>
-        <ButtonLink href={`${base}/biens/${inquiry.propertyId}`} variant="secondary">
-          {text.openProperty}
-        </ButtonLink>
-      </Block>
-      <Block aria-labelledby="message">
-        <h2 id="message">{text.message}</h2>
-        <p>{inquiry.message ?? text.noMessage}</p>
-        {inquiry.preferredDate && (
-          <DescriptionList
-            items={[
-              { label: text.preferredDate, value: formatDate(inquiry.preferredDate) },
-              {
-                label: text.preferredPeriod,
-                value: fr.labels.period[inquiry.preferredPeriod ?? "any"],
-              },
-            ]}
-          />
-        )}
-      </Block>
-      {inquiry.refusalReason && (
-        <Block aria-labelledby="refus">
-          <h2 id="refus">{text.refusalReason}</h2>
-          <p>{inquiry.refusalReason}</p>
-        </Block>
-      )}
-      {inquiry.visitId && (
-        <Block aria-labelledby="visite">
-          <h2 id="visite">{text.visit}</h2>
-          <ButtonLink
-            href={`${base}/visites/${inquiry.visitId}`}
-            variant="secondary"
-            icon="calendar"
-          >
-            {text.openVisit}
-          </ButtonLink>
-        </Block>
-      )}
+      <DetailGrid>
+        <DetailSide>
+          <Panel id="contact" title={text.contact} icon="user">
+            <MediaCell
+              person={inquiry.contactName}
+              title={inquiry.contactName}
+              subtitle={
+                inquiry.contactPhone ? formatPhone(inquiry.contactPhone) : fr.bo.common.emptyValue
+              }
+              size="md"
+            />
+            <ContactActions
+              phone={inquiry.contactPhone ?? undefined}
+              whatsapp={inquiry.contactPhone ?? undefined}
+              message={text.replyMessage(inquiry.propertyTitle)}
+            />
+          </Panel>
+        </DetailSide>
+        <DetailMain>
+          <Panel id="message" title={text.message} icon="message">
+            <Quote>{inquiry.message ?? text.noMessage}</Quote>
+            {inquiry.preferredDate && (
+              <DescriptionList
+                variant="tiles"
+                items={[
+                  { label: text.preferredDate, value: formatDate(inquiry.preferredDate) },
+                  {
+                    label: text.preferredPeriod,
+                    value: fr.labels.period[inquiry.preferredPeriod ?? "any"],
+                  },
+                ]}
+              />
+            )}
+          </Panel>
+          <Panel id="bien" title={text.property} icon="building" flush>
+            <RowList
+              label={text.property}
+              items={[
+                {
+                  id: inquiry.propertyId,
+                  href: `${base}/biens/${inquiry.propertyId}`,
+                  primary: (
+                    <MediaCell
+                      photo={thumb}
+                      title={inquiry.propertyTitle}
+                      subtitle={inquiry.propertyReference}
+                      size="md"
+                    />
+                  ),
+                  status: <span className="link">{text.openProperty}</span>,
+                },
+              ]}
+            />
+          </Panel>
+          {inquiry.refusalReason && (
+            <Panel id="refus" title={text.refusalReason} icon="x">
+              <p>{inquiry.refusalReason}</p>
+            </Panel>
+          )}
+          {inquiry.visitId && (
+            <Panel id="visite" title={text.visit} icon="calendar">
+              <div>
+                <ButtonLink
+                  href={`${base}/visites/${inquiry.visitId}`}
+                  variant="secondary"
+                  icon="calendar"
+                >
+                  {text.openVisit}
+                </ButtonLink>
+              </div>
+            </Panel>
+          )}
+        </DetailMain>
+      </DetailGrid>
     </Stack>
   );
 });

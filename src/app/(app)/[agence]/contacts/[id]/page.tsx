@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Banner } from "@/components/dia/Banner";
 import { ButtonLink } from "@/components/dia/Button";
 import { DescriptionList } from "@/components/dia/DescriptionList";
 import { DetailHeader } from "@/components/dia/DetailHeader";
+import { MediaCell } from "@/components/dia/MediaCell";
+import { Panel } from "@/components/dia/Panel";
+import { RowList } from "@/components/dia/RowList";
 import { Timeline } from "@/components/dia/Timeline";
 import { fr } from "@/i18n/fr";
-import { formatDate } from "@/lib/format/dates";
+import { formatDate, formatDayMonth, formatTime } from "@/lib/format/dates";
 import { formatPhone } from "@/lib/format/phone";
 import { can } from "@/lib/permissions";
 import { crmData } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
-import { Block, Row, Stack } from "../../_components/layout";
+import { DetailGrid, DetailMain, DetailSide, Row, Stack } from "../../_components/layout";
+import { Pill } from "../../_components/pills";
 import { screen } from "../../_components/screen";
+import { withThumbs } from "../../_components/with-thumbs";
 
 export const metadata: Metadata = { title: fr.bo.contacts.title };
 
@@ -27,6 +31,10 @@ export default screen(async function ContactPage({ params }: Props) {
   if (!contact) notFound();
 
   const base = `/${ctx.agency.slug}`;
+  const [inquiries, visits] = await Promise.all([
+    withThumbs(ctx, contact.inquiries),
+    withThumbs(ctx, contact.visits),
+  ]);
   const text = fr.bo.contacts.detail;
   const stage = fr.labels.stage[contact.stage];
   const canEdit = can(ctx.role, "contact.update") && !contact.anonymized;
@@ -36,6 +44,7 @@ export default screen(async function ContactPage({ params }: Props) {
     <Stack>
       <DetailHeader
         title={contact.anonymized ? text.anonymized : contact.name}
+        person={contact.anonymized ? undefined : contact.name}
         subtitle={
           contact.anonymized ? undefined : contact.phone ? formatPhone(contact.phone) : undefined
         }
@@ -80,72 +89,95 @@ export default screen(async function ContactPage({ params }: Props) {
           {text.anonymizedText}
         </Banner>
       )}
-      {!contact.anonymized && (
-        <Block aria-labelledby="coordonnees">
-          <h2 id="coordonnees">{text.consent}</h2>
-          <DescriptionList
-            items={[
-              { label: fr.bo.profile.email, value: contact.email ?? fr.bo.common.emptyValue },
-              {
-                label: text.consentAt,
-                value: contact.consentAt ? formatDate(contact.consentAt) : fr.bo.common.emptyValue,
-              },
-              {
-                label: text.consent,
-                value: contact.consentSource
-                  ? fr.labels.consent[contact.consentSource]
-                  : fr.bo.common.emptyValue,
-              },
-            ]}
-          />
-        </Block>
-      )}
-      <Block aria-labelledby="demandes">
-        <h2 id="demandes">{text.inquiries}</h2>
-        {contact.inquiries.length === 0 ? (
-          <p>{text.noInquiries}</p>
-        ) : (
-          <ul>
-            {contact.inquiries.map((inquiry) => (
-              <li key={inquiry.id}>
-                <Link href={`${base}/demandes/${inquiry.id}`}>
-                  {formatDate(inquiry.createdAt)} · {inquiry.propertyTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Block>
-      <Block aria-labelledby="visites">
-        <h2 id="visites">{text.visits}</h2>
-        {contact.visits.length === 0 ? (
-          <p>{text.noVisits}</p>
-        ) : (
-          <ul>
-            {contact.visits.map((visit) => (
-              <li key={visit.id}>
-                <Link href={`${base}/visites/${visit.id}`}>
-                  {formatDate(visit.startsAt)} · {visit.propertyTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Block>
-      <Block aria-labelledby="historique">
-        <h2 id="historique">{text.events}</h2>
-        {contact.events.length === 0 ? (
-          <p>{text.noEvents}</p>
-        ) : (
-          <Timeline
-            items={contact.events.map((event) => ({
-              title: fr.labels.contactEvent[event.type],
-              time: formatDate(event.at),
-              text: event.text || undefined,
-            }))}
-          />
-        )}
-      </Block>
+      <DetailGrid>
+        <DetailSide>
+          {!contact.anonymized && (
+            <Panel id="coordonnees" title={text.consent} icon="lock">
+              <DescriptionList
+                columns={1}
+                items={[
+                  {
+                    label: fr.bo.profile.phone,
+                    value: contact.phone ? formatPhone(contact.phone) : fr.bo.common.emptyValue,
+                  },
+                  { label: fr.bo.profile.email, value: contact.email ?? fr.bo.common.emptyValue },
+                  {
+                    label: text.consentAt,
+                    value: contact.consentAt
+                      ? formatDate(contact.consentAt)
+                      : fr.bo.common.emptyValue,
+                  },
+                  {
+                    label: text.consent,
+                    value: contact.consentSource
+                      ? fr.labels.consent[contact.consentSource]
+                      : fr.bo.common.emptyValue,
+                  },
+                ]}
+              />
+            </Panel>
+          )}
+        </DetailSide>
+        <DetailMain>
+          <Panel id="demandes" title={text.inquiries} icon="message" flush={inquiries.length > 0}>
+            {inquiries.length === 0 ? (
+              <p>{text.noInquiries}</p>
+            ) : (
+              <RowList
+                label={text.inquiries}
+                items={inquiries.map((inquiry) => ({
+                  id: inquiry.id,
+                  href: `${base}/demandes/${inquiry.id}`,
+                  primary: (
+                    <MediaCell
+                      photo={inquiry.thumb}
+                      title={inquiry.propertyTitle}
+                      subtitle={`${fr.labels.kind[inquiry.kind]} · ${formatDate(inquiry.createdAt)}`}
+                      size="md"
+                    />
+                  ),
+                  status: <Pill group="inquiry" value={inquiry.status} />,
+                }))}
+              />
+            )}
+          </Panel>
+          <Panel id="visites" title={text.visits} icon="calendar" flush={visits.length > 0}>
+            {visits.length === 0 ? (
+              <p>{text.noVisits}</p>
+            ) : (
+              <RowList
+                label={text.visits}
+                items={visits.map((visit) => ({
+                  id: visit.id,
+                  href: `${base}/visites/${visit.id}`,
+                  date: { ...formatDayMonth(visit.startsAt), time: formatTime(visit.startsAt) },
+                  primary: (
+                    <MediaCell
+                      photo={visit.thumb}
+                      title={visit.propertyTitle}
+                      subtitle={visit.propertyReference}
+                    />
+                  ),
+                  status: <Pill group="visit" value={visit.status} />,
+                }))}
+              />
+            )}
+          </Panel>
+          <Panel id="historique" title={text.events} icon="clock">
+            {contact.events.length === 0 ? (
+              <p>{text.noEvents}</p>
+            ) : (
+              <Timeline
+                items={contact.events.map((event) => ({
+                  title: fr.labels.contactEvent[event.type],
+                  time: formatDate(event.at),
+                  text: event.text || undefined,
+                }))}
+              />
+            )}
+          </Panel>
+        </DetailMain>
+      </DetailGrid>
     </Stack>
   );
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/dia/Button";
 import { DataTable } from "@/components/dia/DataTable";
+import { MediaCell } from "@/components/dia/MediaCell";
 import { EmptyState } from "@/components/dia/EmptyState";
 import { PageHeader } from "@/components/dia/PageHeader";
 import { StatusPill } from "@/components/dia/StatusPill";
@@ -95,12 +96,17 @@ export default screen(async function ContactsPage({ params, searchParams }: Prop
           rows={items}
           rowHref={(row) => `${base}/contacts/${row.id}`}
           columns={[
-            { key: "name", label: text.columns.name },
             {
-              key: "phone",
-              label: text.columns.phone,
-              num: true,
-              render: (row) => (row.phone ? formatPhone(row.phone) : fr.bo.common.emptyValue),
+              key: "name",
+              label: text.columns.name,
+              media: true,
+              render: (row) => (
+                <MediaCell
+                  person={row.name}
+                  title={row.name}
+                  subtitle={row.phone ? formatPhone(row.phone) : fr.bo.common.emptyValue}
+                />
+              ),
             },
             {
               key: "stage",

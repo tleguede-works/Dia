@@ -48,6 +48,7 @@ export const DataTableRoot = styled("table")(({ theme }) => ({
   "& .thumb img": { width: "100%", height: "100%", objectFit: "cover", display: "block" },
   "& a.cell-link": {
     display: "inline-flex",
+    maxWidth: "100%",
     alignItems: "center",
     minHeight: 44,
     color: v("ink"),
@@ -85,7 +86,11 @@ function cardStyles(theme: { spacing: (n: number) => string }) {
       border: 0,
     },
     "& td::before": { content: "attr(data-label)", color: v("ink-muted") },
-    "& td.photo-cell::before, & td.title-cell::before": { content: "none" },
+    "& td.photo-cell::before, & td.title-cell::before, & td[data-media]::before": {
+      content: "none",
+    },
+    "& td[data-media]": { justifyContent: "flex-start" },
+    "& td.title-cell": { paddingBottom: theme.spacing(2) },
     "& td.photo-cell": { justifyContent: "flex-start" },
     "& td[data-align='right']": { textAlign: "left" },
   };

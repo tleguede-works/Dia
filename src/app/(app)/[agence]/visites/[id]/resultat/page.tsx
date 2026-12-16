@@ -7,6 +7,7 @@ import { scopeOf } from "@/lib/permissions";
 import { crmData, VISIT_ACTIVE_STATUSES, VisitOutcomeForm } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, formContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.visits.outcome.title };
@@ -28,6 +29,7 @@ export default screen(async function VisitOutcomePage({ params }: Props) {
     redirect(`${base}/visites/${visit.id}`);
   }
 
+  const context = await formContext(ctx, base, visit);
   return (
     <Stack>
       <PageHeader
@@ -42,11 +44,13 @@ export default screen(async function VisitOutcomePage({ params }: Props) {
       {Date.parse(visit.startsAt) > Date.now() ? (
         <Banner tone="attention">{fr.bo.visits.outcome.tooEarly}</Banner>
       ) : (
-        <VisitOutcomeForm
-          agencySlug={ctx.agency.slug}
-          visitId={visit.id}
-          backHref={`${base}/visites/${visit.id}`}
-        />
+        <FormLayout context={context}>
+          <VisitOutcomeForm
+            agencySlug={ctx.agency.slug}
+            visitId={visit.id}
+            backHref={`${base}/visites/${visit.id}`}
+          />
+        </FormLayout>
       )}
     </Stack>
   );

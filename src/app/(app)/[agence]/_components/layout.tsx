@@ -74,13 +74,67 @@ export const DetailMain = styled("div")(({ theme }) => ({
   minWidth: 0,
 }));
 
+// Colonne latérale d'une fiche : des panneaux, collants dès 1200 px pour garder les actions en vue.
 export const DetailSide = styled("aside")(({ theme }) => ({
   gridArea: "side",
   display: "grid",
-  gap: theme.spacing(5),
-  padding: theme.spacing(5),
-  borderRadius: v("radius-xl"),
-  background: v("surface-raised"),
-  boxShadow: v("shadow-1"),
+  gap: theme.spacing(6),
+  alignContent: "start",
+  minWidth: 0,
   [theme.breakpoints.up("lg")]: { position: "sticky", top: theme.spacing(24) },
+}));
+
+/** Deux colonnes dès 1200 px : le contenu principal et une colonne de contexte. */
+export const Columns = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  alignItems: "start",
+  minWidth: 0,
+  [theme.breakpoints.up("lg")]: {
+    gridTemplateColumns: "minmax(0, 1.6fr) minmax(0, 1fr)",
+    gap: theme.spacing(8),
+  },
+}));
+
+/** Pile de panneaux dans une colonne. */
+export const Column = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  minWidth: 0,
+}));
+
+/** Petits compteurs d'une fiche : autant de colonnes que la largeur le permet. */
+export const MiniStats = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(3),
+  gridTemplateColumns: "repeat(auto-fit, minmax(8.5rem, 1fr))",
+}));
+
+/** Message laissé par un visiteur : citation sur fond en creux, filet de la marque à gauche. */
+export const Quote = styled("blockquote")(({ theme }) => ({
+  ...theme.typography.body,
+  margin: 0,
+  padding: theme.spacing(4, 5),
+  borderLeft: `3px solid ${v("brand")}`,
+  borderRadius: v("radius-md"),
+  background: v("surface-200"),
+  color: v("ink"),
+  whiteSpace: "pre-line",
+  overflowWrap: "anywhere",
+}));
+
+/** Formulaire à gauche, rappel du contexte à droite dès 1200 px (en dessous sur mobile). */
+export const FormGrid = styled("div")(({ theme }) => ({
+  display: "grid",
+  gap: theme.spacing(6),
+  alignItems: "start",
+  gridTemplateAreas: '"form" "context"',
+  "& > .form": { gridArea: "form", minWidth: 0 },
+  "& > .context": { gridArea: "context", minWidth: 0 },
+  [theme.breakpoints.up("lg")]: {
+    gridTemplateColumns: "minmax(0, 46rem) minmax(16rem, 22rem)",
+    gridTemplateAreas: '"form context"',
+    gap: theme.spacing(8),
+    "& > .context": { gridArea: "context", position: "sticky", top: theme.spacing(24) },
+  },
 }));

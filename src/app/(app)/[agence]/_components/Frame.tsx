@@ -42,7 +42,18 @@ const Root = styled("div")(({ theme }) => ({
   background: v("surface-100"),
   color: v("ink"),
   [theme.breakpoints.up("md")]: { gridTemplateColumns: "15rem minmax(0, 1fr)" },
-  "& .side": { display: "none", [theme.breakpoints.up("md")]: { display: "block" } },
+  // La barre latérale reste en place et défile seule : le défilement de la page ne l'emporte pas.
+  "& .side": {
+    display: "none",
+    [theme.breakpoints.up("md")]: {
+      display: "block",
+      position: "sticky",
+      top: 0,
+      height: "100dvh",
+      overflowY: "auto",
+      overscrollBehavior: "contain",
+    },
+  },
   "& .bottom": { [theme.breakpoints.up("md")]: { display: "none" } },
   "& .content": {
     minWidth: 0,

@@ -8,6 +8,7 @@ import { catalogData, PropertyForm } from "@/modules/catalog";
 import { platformData } from "@/modules/platform";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, propertyContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 import { toOptions } from "../../_components/options";
 
@@ -32,6 +33,7 @@ export default screen(async function EditPropertyPage({ params }: Props) {
   ]);
   if (!detail) notFound();
   const base = `/${ctx.agency.slug}`;
+  const context = await propertyContext(ctx, base, detail);
 
   return (
     <Stack>
@@ -44,38 +46,41 @@ export default screen(async function EditPropertyPage({ params }: Props) {
           { label: fr.bo.properties.detail.edit },
         ]}
       />
-      <PropertyForm
-        agencySlug={ctx.agency.slug}
-        mode="edit"
-        propertyId={detail.id}
-        defaults={{
-          title: detail.title,
-          transaction: detail.transaction ?? "rent",
-          typeId: detail.typeId,
-          neighborhoodId: detail.neighborhoodId,
-          price: detail.price === null ? "" : String(detail.price),
-          period: detail.period ?? "month",
-          description: detail.description ?? "",
-          advanceMonths: monthsText(detail.advanceMonths),
-          depositMonths: monthsText(detail.depositMonths),
-          featureIds: detail.featureIds,
-          landmark: detail.landmark ?? "",
-          address: detail.exactAddress?.address ?? "",
-          accessNotes: detail.exactAddress?.accessNotes ?? "",
-        }}
-        types={toOptions(types)}
-        neighborhoods={toOptions(neighborhoods)}
-        features={toOptions(features)}
-        minPhotos={settings.minPhotos}
-        canPublish={can(ctx.role, "property.publish")}
-        requireMinPhotos={
-          detail.status === PROPERTY_STATUS.published || detail.status === PROPERTY_STATUS.reserved
-        }
-        initialPhotoCount={detail.photoCount}
-        listHref={`${base}/biens`}
-        backHref={`${base}/biens/${detail.id}`}
-        backLabel={fr.bo.properties.backToProperty}
-      />
+      <FormLayout context={context}>
+        <PropertyForm
+          agencySlug={ctx.agency.slug}
+          mode="edit"
+          propertyId={detail.id}
+          defaults={{
+            title: detail.title,
+            transaction: detail.transaction ?? "rent",
+            typeId: detail.typeId,
+            neighborhoodId: detail.neighborhoodId,
+            price: detail.price === null ? "" : String(detail.price),
+            period: detail.period ?? "month",
+            description: detail.description ?? "",
+            advanceMonths: monthsText(detail.advanceMonths),
+            depositMonths: monthsText(detail.depositMonths),
+            featureIds: detail.featureIds,
+            landmark: detail.landmark ?? "",
+            address: detail.exactAddress?.address ?? "",
+            accessNotes: detail.exactAddress?.accessNotes ?? "",
+          }}
+          types={toOptions(types)}
+          neighborhoods={toOptions(neighborhoods)}
+          features={toOptions(features)}
+          minPhotos={settings.minPhotos}
+          canPublish={can(ctx.role, "property.publish")}
+          requireMinPhotos={
+            detail.status === PROPERTY_STATUS.published ||
+            detail.status === PROPERTY_STATUS.reserved
+          }
+          initialPhotoCount={detail.photoCount}
+          listHref={`${base}/biens`}
+          backHref={`${base}/biens/${detail.id}`}
+          backLabel={fr.bo.properties.backToProperty}
+        />
+      </FormLayout>
     </Stack>
   );
 });

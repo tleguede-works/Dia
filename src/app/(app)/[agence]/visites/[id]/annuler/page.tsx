@@ -6,6 +6,7 @@ import { can } from "@/lib/permissions";
 import { CancelVisitForm, crmData, VISIT_TERMINAL_STATUSES } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
 import { Stack } from "../../../_components/layout";
+import { FormLayout, formContext } from "../../../_components/form-layout";
 import { screen } from "../../../_components/screen";
 
 export const metadata: Metadata = { title: fr.bo.visits.cancel.title };
@@ -23,6 +24,7 @@ export default screen(async function CancelVisitPage({ params }: Props) {
   const base = `/${ctx.agency.slug}`;
   if (VISIT_TERMINAL_STATUSES.has(visit.status)) redirect(`${base}/visites/${visit.id}`);
 
+  const context = await formContext(ctx, base, visit);
   return (
     <Stack>
       <PageHeader
@@ -34,11 +36,13 @@ export default screen(async function CancelVisitPage({ params }: Props) {
           { label: fr.bo.visits.cancel.title },
         ]}
       />
-      <CancelVisitForm
-        agencySlug={ctx.agency.slug}
-        visitId={visit.id}
-        backHref={`${base}/visites/${visit.id}`}
-      />
+      <FormLayout context={context}>
+        <CancelVisitForm
+          agencySlug={ctx.agency.slug}
+          visitId={visit.id}
+          backHref={`${base}/visites/${visit.id}`}
+        />
+      </FormLayout>
     </Stack>
   );
 });

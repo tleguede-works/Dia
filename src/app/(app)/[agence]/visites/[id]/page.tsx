@@ -5,14 +5,18 @@ import { ButtonLink } from "@/components/dia/Button";
 import { ContactActions } from "@/components/dia/ContactActions";
 import { DescriptionList } from "@/components/dia/DescriptionList";
 import { DetailHeader } from "@/components/dia/DetailHeader";
+import { MediaCell } from "@/components/dia/MediaCell";
+import { Panel } from "@/components/dia/Panel";
+import { RowList } from "@/components/dia/RowList";
 import { fr } from "@/i18n/fr";
-import { formatDate, formatTime } from "@/lib/format/dates";
+import { formatDate, formatDateLong, formatTime } from "@/lib/format/dates";
 import { formatPhone } from "@/lib/format/phone";
 import { can, scopeOf } from "@/lib/permissions";
 import { crmData, VISIT_ACTIVE_STATUSES, VISIT_TERMINAL_STATUSES } from "@/modules/crm";
 import { requireContext } from "@/server/auth";
-import { Block, Row, Stack } from "../../_components/layout";
+import { DetailGrid, DetailMain, DetailSide, Row, Stack } from "../../_components/layout";
 import { screen } from "../../_components/screen";
+import { withThumbs } from "../../_components/with-thumbs";
 
 export const metadata: Metadata = { title: fr.bo.visits.title };
 
@@ -26,6 +30,7 @@ export default screen(async function VisitPage({ params }: Props) {
   if (!visit) notFound();
 
   const base = `/${ctx.agency.slug}`;
+  const [thumb] = (await withThumbs(ctx, [visit])).map((row) => row.thumb);
   const text = fr.bo.visits.detail;
   const status = fr.labels.visit[visit.status];
   const outcomeScope = scopeOf(ctx.role, "visit.update_status");
@@ -41,14 +46,10 @@ export default screen(async function VisitPage({ params }: Props) {
     <Stack>
       <DetailHeader
         title={visit.propertyTitle}
-        subtitle={`${visit.propertyReference} · ${visit.contactName}`}
+        subtitle={`${formatDateLong(visit.startsAt)} · ${formatTime(visit.startsAt)} · ${visit.propertyReference}`}
         status={{ tone: status.tone, label: status.label }}
         backHref={`${base}/visites`}
         backLabel={text.backToList}
-        meta={[
-          { label: fr.bo.common.date, value: formatDate(visit.startsAt) },
-          { label: fr.bo.common.date, value: formatTime(visit.startsAt) },
-        ]}
         actions={
           <Row>
             {canEdit && (
@@ -91,47 +92,68 @@ export default screen(async function VisitPage({ params }: Props) {
           )}
         </Banner>
       )}
-      <Block aria-labelledby="details">
-        <h2 id="details">{text.when}</h2>
-        <DescriptionList
-          items={[
-            {
-              label: text.when,
-              value: `${formatDate(visit.startsAt)} · ${formatTime(visit.startsAt)}`,
-            },
-            { label: text.property, value: `${visit.propertyReference} · ${visit.propertyTitle}` },
-            { label: text.contact, value: visit.contactName },
-            {
-              label: text.agent,
-              value: visit.agentName ?? fr.bo.common.emptyValue,
-            },
-          ]}
-        />
-      </Block>
-      <Block aria-labelledby="contact">
-        <h2 id="contact">{text.contact}</h2>
-        <DescriptionList
-          items={[
-            {
-              label: fr.bo.profile.phone,
-              value: visit.contactPhone ? formatPhone(visit.contactPhone) : fr.bo.common.emptyValue,
-            },
-          ]}
-        />
-        <ContactActions phone={visit.contactPhone ?? undefined} />
-      </Block>
-      {visit.inquiryId && (
-        <Block aria-labelledby="demande">
-          <h2 id="demande">{text.inquiry}</h2>
-          <ButtonLink
-            href={`${base}/demandes/${visit.inquiryId}`}
-            variant="secondary"
-            icon="message"
-          >
-            {text.openInquiry}
-          </ButtonLink>
-        </Block>
-      )}
+      <DetailGrid>
+        <DetailSide>
+          <Panel id="contact" title={text.contact} icon="user">
+            <MediaCell
+              person={visit.contactName}
+              title={visit.contactName}
+              subtitle={
+                visit.contactPhone ? formatPhone(visit.contactPhone) : fr.bo.common.emptyValue
+              }
+              size="md"
+            />
+            <ContactActions phone={visit.contactPhone ?? undefined} />
+          </Panel>
+        </DetailSide>
+        <DetailMain>
+          <Panel id="details" title={fr.bo.panels.visit} icon="calendar">
+            <DescriptionList
+              variant="tiles"
+              items={[
+                {
+                  label: text.when,
+                  value: `${formatDateLong(visit.startsAt)} · ${formatTime(visit.startsAt)}`,
+                },
+                { label: text.agent, value: visit.agentName ?? fr.bo.common.emptyValue },
+              ]}
+            />
+          </Panel>
+          <Panel id="bien" title={text.property} icon="building" flush>
+            <RowList
+              label={text.property}
+              items={[
+                {
+                  id: visit.propertyId,
+                  href: `${base}/biens/${visit.propertyId}`,
+                  primary: (
+                    <MediaCell
+                      photo={thumb}
+                      title={visit.propertyTitle}
+                      subtitle={visit.propertyReference}
+                      size="md"
+                    />
+                  ),
+                  status: <span className="link">{fr.bo.panels.openProperty}</span>,
+                },
+              ]}
+            />
+          </Panel>
+          {visit.inquiryId && (
+            <Panel id="demande" title={text.inquiry} icon="message">
+              <div>
+                <ButtonLink
+                  href={`${base}/demandes/${visit.inquiryId}`}
+                  variant="secondary"
+                  icon="message"
+                >
+                  {text.openInquiry}
+                </ButtonLink>
+              </div>
+            </Panel>
+          )}
+        </DetailMain>
+      </DetailGrid>
     </Stack>
   );
 });

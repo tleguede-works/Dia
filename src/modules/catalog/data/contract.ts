@@ -18,6 +18,8 @@ export type CatalogData = {
   /** Biens publiés ou réservés à reconfirmer (périmés), selon la portée de `property.confirm`. */
   listPropertiesToConfirm(ctx: Ctx): Promise<PropertyListItem[]>;
   getCounts(ctx: Ctx): Promise<PropertyCounts>;
+  /** Vignette (variante `list`) de chaque bien demandé, `null` sans photo : pour les listes CRM. */
+  getPropertyPhotos(ctx: Ctx, ids: readonly string[]): Promise<Record<string, string | null>>;
   listTypes(ctx: Ctx): Promise<TypeItem[]>;
   listFeatures(ctx: Ctx): Promise<FeatureItem[]>;
   listNeighborhoods(ctx: Ctx): Promise<NeighborhoodItem[]>;
